@@ -1,0 +1,367 @@
+{
+  "schema": "requirement-set/1",
+  "set_id": "ivdr-2017-746",
+  "title": "Regulation (EU) 2017/746 (IVDR) \u2014 the QMS and post-market provisions an SOP is usually measured against",
+  "status": "In force, amended by Regulation (EU) 2024/1860. Transition for qualifying legacy devices: class D 31 December 2027, class C 31 December 2028, class B and sterile class A 31 December 2029; non-sterile class A had no extension. The extension is conditional (notified body application and signed agreement by the set dates, and an Article 10(8) QMS in place by 26 May 2025). For a non-IVD device use MDR 2017/745 instead \u2014 the article numbers differ.",
+  "citation_caution": "Article 10(8) (QMS), Articles 78-81 (post-market surveillance system, plan, report, PSUR), Articles 82-85 (serious incident and FSCA reporting, trend reporting, analysis), Article 87 (electronic system) and Annex XIII (performance evaluation, performance studies, PMPF) were confirmed. The UDI, traceability, registration and classification article numbers below are marked 'confirm' and must be checked against the EUR-Lex consolidated text before they appear in a finding.",
+  "verified": "2026-12-09",
+  "requirements": [
+    {
+      "id": "ivdr-10.8",
+      "clause": "Art. 10(8)",
+      "name": "Manufacturer's quality management system",
+      "intent": "Manufacturers must establish, document, implement, maintain, keep up to date and continually improve a QMS that ensures compliance in the most effective and proportionate manner. The article lists the aspects it must address, including: a strategy for regulatory compliance; identification of applicable general safety and performance requirements; responsibility of management; resource management including selection and control of suppliers and subcontractors; risk management; performance evaluation; product realisation including planning, design, development, production and service provision; verification of UDI assignments; setting up, implementation and maintenance of a post-market surveillance system; handling communication with authorities, notified bodies, economic operators, customers and other stakeholders; processes for reporting serious incidents and field safety corrective actions in the context of vigilance; management of corrective and preventive actions and verification of their effectiveness; and processes for monitoring and measurement of output, data analysis and product improvement.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "quality management system",
+        "regulatory compliance strategy",
+        "general safety and performance requirement",
+        "gspr",
+        "responsibility of management",
+        "supplier and subcontractor",
+        "risk management",
+        "performance evaluation",
+        "product realisation",
+        "udi assignment",
+        "post-market surveillance",
+        "vigilance",
+        "corrective and preventive action",
+        "data analysis"
+      ],
+      "ask": "Where the SOP is one of the processes Article 10(8) lists, does it say so? An EU-facing QMS should be traceable to the Article 10(8) list, not only to ISO 13485 clause numbers."
+    },
+    {
+      "id": "ivdr-10-general",
+      "clause": "Art. 10",
+      "name": "General obligations of manufacturers",
+      "intent": "The wider Article 10 obligations: GSPR conformity, risk management, performance evaluation and its update, technical documentation per Annexes II and III, conformity assessment and the EU declaration of conformity, UDI assignment, registration obligations, retention of the technical documentation and declaration (10 years after the last device covered is placed on the market), a person responsible for regulatory compliance (Article 15), and the obligation to take immediate corrective action and inform authorities where a device is suspected to be non-conforming.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "declaration of conformity",
+        "technical documentation",
+        "annex ii",
+        "annex iii",
+        "person responsible for regulatory compliance",
+        "prrc",
+        "10 years",
+        "conformity assessment",
+        "notified body",
+        "immediate corrective action"
+      ],
+      "ask": "Where the SOP produces or maintains technical documentation, does it require it to be kept up to date and retained for the regulated period?"
+    },
+    {
+      "id": "ivdr-15",
+      "clause": "Art. 15",
+      "name": "Person responsible for regulatory compliance",
+      "intent": "Manufacturers must have at least one person responsible for regulatory compliance with defined qualifications, responsible at minimum for: conformity of devices being checked before release; technical documentation and the declaration of conformity being drawn up and kept up to date; post-market surveillance obligations being met; reporting obligations under Articles 82-86 being met; and the issue of the statement for devices used in performance studies.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "person responsible for regulatory compliance",
+        "prrc",
+        "qualification",
+        "release of device",
+        "reporting obligation"
+      ],
+      "ask": "Does the SOP give the PRRC the role Article 15 requires, where the process touches release, technical documentation, PMS or reporting?"
+    },
+    {
+      "id": "ivdr-78",
+      "clause": "Art. 78",
+      "name": "Post-market surveillance system",
+      "intent": "Manufacturers must plan, establish, document, implement, maintain and update a post-market surveillance system proportionate to the risk class and appropriate to the type of device, as an integral part of the QMS. It must actively and systematically gather, record and analyse relevant data on quality, performance and safety throughout the device's lifetime, draw the necessary conclusions, and determine, implement and monitor any preventive and corrective action.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "post-market surveillance system",
+        "proportionate to the risk class",
+        "integral part of the quality management system",
+        "actively and systematically",
+        "throughout the lifetime",
+        "preventive and corrective action"
+      ],
+      "ask": "Is the PMS system described as proactive and systematic, and as part of the QMS \u2014 not as the complaint process under another name?",
+      "sop_types": [
+        "post-market-surveillance",
+        "vigilance-reporting",
+        "complaint-handling",
+        "risk-management"
+      ]
+    },
+    {
+      "id": "ivdr-79",
+      "clause": "Art. 79 + Annex III",
+      "name": "Post-market surveillance plan",
+      "intent": "The PMS system must be based on a PMS plan meeting the requirements of Annex III 1.1, which covers the information to be collected (incidents, complaints, trend data, literature, databases and registers), the indicators and threshold values used in the continuous reassessment of the benefit-risk determination, the methods and tools to investigate complaints and analyse market experience, the methods and protocols to manage the events subject to trend reporting, communication with authorities and users, the reference to procedures for the PMS obligations, the systematic procedures to identify and initiate appropriate measures including corrective actions, effective tools to trace and identify devices for which corrective action may be necessary, and the PMPF plan or a justification for why PMPF is not applicable.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "post-market surveillance plan",
+        "annex iii",
+        "indicator",
+        "threshold value",
+        "benefit-risk determination",
+        "trend reporting",
+        "pmpf plan",
+        "justification",
+        "trace and identify devices",
+        "literature",
+        "register"
+      ],
+      "ask": "Does the SOP require a PMS plan with indicators and THRESHOLD VALUES, and a PMPF plan or a documented justification for its absence? Both are commonly missing.",
+      "sop_types": [
+        "post-market-surveillance",
+        "vigilance-reporting",
+        "risk-management"
+      ]
+    },
+    {
+      "id": "ivdr-80",
+      "clause": "Art. 80",
+      "name": "Post-market surveillance report",
+      "intent": "For class A and B devices, manufacturers must prepare a post-market surveillance report summarising the results and conclusions of the analysis of the PMS data, together with a rationale and description of any preventive and corrective action taken. The report must be updated when necessary and made available to the competent authority on request.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "post-market surveillance report",
+        "class a",
+        "class b",
+        "summarise the results",
+        "updated when necessary",
+        "available on request"
+      ],
+      "ask": "Does the SOP route class A and B devices to a PMS report and class C and D to a PSUR, rather than applying one output to all classes?",
+      "sop_types": [
+        "post-market-surveillance",
+        "vigilance-reporting"
+      ]
+    },
+    {
+      "id": "ivdr-81",
+      "clause": "Art. 81",
+      "name": "Periodic safety update report (PSUR)",
+      "intent": "For class C and D devices, manufacturers must prepare a PSUR for each device (or category or group) summarising the results and conclusions of the PMS data analysis, the rationale and description of preventive and corrective actions, the conclusions of the benefit-risk determination, the main findings of PMPF, and the volume of sales with an estimate of the population using the device and, where practicable, the usage frequency. It must be updated at least annually for class D and at least every two years for class C, and handled through the relevant notified body and electronic system routes the article specifies.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "psur",
+        "periodic safety update report",
+        "class c",
+        "class d",
+        "benefit-risk determination",
+        "volume of sales",
+        "population using the device",
+        "annually",
+        "every two years",
+        "notified body"
+      ],
+      "ask": "Are the PSUR frequency and the class routing in the SOP the ones the article sets? Confirm the frequency before reporting it as wrong.",
+      "sop_types": [
+        "post-market-surveillance",
+        "vigilance-reporting"
+      ]
+    },
+    {
+      "id": "ivdr-82",
+      "clause": "Art. 82",
+      "name": "Reporting of serious incidents and field safety corrective actions",
+      "intent": "Manufacturers must report to the competent authorities any serious incident involving devices made available on the Union market (except expected erroneous results clearly documented and quantified in the product information) and any field safety corrective action, within the time limits the article sets, which are shorter where the event is a serious public health threat or a death or unanticipated serious deterioration in state of health. A field safety notice must be issued for an FSCA.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "serious incident",
+        "field safety corrective action",
+        "fsca",
+        "field safety notice",
+        "competent authority",
+        "serious public health threat",
+        "immediately",
+        "time limit",
+        "expected erroneous result"
+      ],
+      "ask": "Does the SOP define the reporting decision, the differing clocks and the field safety notice? Confirm every clock against the current article text before reporting one as wrong.",
+      "sop_types": [
+        "vigilance-reporting",
+        "complaint-handling",
+        "post-market-surveillance"
+      ]
+    },
+    {
+      "id": "ivdr-83",
+      "clause": "Art. 83",
+      "name": "Trend reporting",
+      "intent": "Manufacturers must report, through the electronic system, any statistically significant increase in the frequency or severity of incidents that are not serious incidents, or of expected erroneous results, that could have a significant impact on the benefit-risk determination and have led or may lead to unacceptable risks. The threshold and the methodology for determining the increase must be specified in the PMS plan.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "trend reporting",
+        "statistically significant increase",
+        "frequency or severity",
+        "not serious incident",
+        "expected erroneous result",
+        "threshold",
+        "methodology",
+        "benefit-risk"
+      ],
+      "ask": "Does the SOP define the statistical threshold and method for trend reporting, and tie them to the PMS plan? A trend report requirement with no defined threshold is a gap.",
+      "sop_types": [
+        "vigilance-reporting",
+        "post-market-surveillance",
+        "statistical-techniques"
+      ]
+    },
+    {
+      "id": "ivdr-84",
+      "clause": "Art. 84",
+      "name": "Analysis of serious incidents and FSCA",
+      "intent": "After reporting, manufacturers must perform the investigations of the serious incident and the devices concerned, including a risk assessment and a field safety corrective action, co-operate with the competent authority, and not carry out investigations that involve altering the device in a way that could affect a subsequent evaluation without informing the authority.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "investigation",
+        "risk assessment of the incident",
+        "co-operate with the competent authority",
+        "altering the device",
+        "root cause of the incident"
+      ],
+      "ask": "Does the SOP require the investigation and risk assessment to follow the report, and preserve the device for evaluation?",
+      "sop_types": [
+        "vigilance-reporting",
+        "complaint-handling",
+        "capa"
+      ]
+    },
+    {
+      "id": "ivdr-tech-doc",
+      "clause": "Annexes II and III",
+      "name": "Technical documentation",
+      "intent": "Annex II sets the content of the technical documentation (device description and specification, information to be supplied by the manufacturer, design and manufacturing information, GSPR checklist, benefit-risk analysis and risk management, product verification and validation including the performance evaluation report). Annex III sets the technical documentation on post-market surveillance (the PMS plan, PMS report or PSUR, and the PMPF plan and evaluation report). Both must be kept up to date.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "technical documentation",
+        "annex ii",
+        "annex iii",
+        "gspr checklist",
+        "benefit-risk",
+        "verification and validation",
+        "performance evaluation report",
+        "kept up to date"
+      ],
+      "ask": "Does the SOP say which part of the technical documentation it feeds, and who keeps that part current?",
+      "sop_types": [
+        "regulatory-affairs-registration",
+        "design-control",
+        "change-control",
+        "quality-manual-planning"
+      ]
+    },
+    {
+      "id": "ivdr-annex1",
+      "clause": "Annex I",
+      "name": "General safety and performance requirements",
+      "intent": "Chapter I sets the general requirements including the risk management requirements (1-8) and the requirement that risk control measures follow a priority order. Chapter II covers performance, design and manufacture, including analytical and clinical performance characteristics (9), devices for self-testing and near-patient testing (20 in Chapter III numbering \u2014 confirm), and the requirements for chemical, physical and biological properties, infection and microbial contamination, and software. Chapter III sets the requirements for the information supplied with the device (label, instructions for use), including language and symbol requirements.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "general safety and performance requirement",
+        "gspr",
+        "annex i",
+        "analytical performance",
+        "clinical performance",
+        "self-testing",
+        "near-patient",
+        "information supplied with the device",
+        "instructions for use",
+        "label"
+      ],
+      "ask": "Where the SOP implements a GSPR, does it cite the GSPR it implements so the GSPR checklist can point back at it?",
+      "sop_types": [
+        "design-control",
+        "labeling-udi",
+        "risk-management",
+        "method-validation",
+        "usability"
+      ]
+    },
+    {
+      "id": "ivdr-annex13",
+      "clause": "Art. 56 + Annex XIII",
+      "name": "Performance evaluation and post-market performance follow-up",
+      "intent": "Conformity with the relevant GSPRs must be based on performance evaluation: demonstration of scientific validity, analytical performance and clinical performance, planned in a performance evaluation plan, documented in a performance evaluation report, and kept up to date over the device's lifetime through post-market performance follow-up (PMPF) under Annex XIII Part B, which requires a PMPF plan and a PMPF evaluation report.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "performance evaluation",
+        "scientific validity",
+        "analytical performance",
+        "clinical performance",
+        "performance evaluation plan",
+        "performance evaluation report",
+        "pmpf",
+        "post-market performance follow-up",
+        "kept up to date"
+      ],
+      "ask": "Does the SOP treat performance evaluation as a lifecycle activity with a plan, a report and PMPF \u2014 not a one-off pre-market study?",
+      "sop_types": [
+        "method-validation",
+        "clinical-performance-study",
+        "design-control",
+        "post-market-surveillance",
+        "stability"
+      ]
+    },
+    {
+      "id": "ivdr-udi",
+      "clause": "UDI and registration articles (confirm numbers)",
+      "name": "UDI, traceability and registration",
+      "intent": "The IVDR requires assignment of a Basic UDI-DI and UDI-DIs, placing the UDI carrier on the label and packaging, submission and keeping up to date of the UDI data in the UDI database, registration of the manufacturer and devices in EUDAMED, and traceability obligations along the supply chain for economic operators. CONFIRM the article numbers (commonly cited as Articles 22-28 and Annex VI) against the consolidated text before citing them.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "basic udi-di",
+        "udi-di",
+        "udi carrier",
+        "udi database",
+        "eudamed",
+        "registration",
+        "economic operator",
+        "traceability",
+        "annex vi",
+        "srn"
+      ],
+      "ask": "Does the SOP require the UDI data to be kept up to date when the device changes, and the EUDAMED registration maintained? Confirm the article numbers before citing them in the finding.",
+      "sop_types": [
+        "labeling-udi",
+        "identification-traceability",
+        "regulatory-affairs-registration"
+      ]
+    },
+    {
+      "id": "ivdr-significant-change",
+      "clause": "Art. 10(9) / Annex IX (confirm)",
+      "name": "Changes to the device or the QMS",
+      "intent": "Changes to the approved QMS or to the device must be notified to, and where required approved by, the notified body before implementation, according to the conformity assessment route. CONFIRM the article and annex sub-clause numbers, and the notification versus approval threshold, against the consolidated text and the applicable MDCG guidance.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "significant change",
+        "notify the notified body",
+        "approval before implementation",
+        "change to the quality management system",
+        "change to the device",
+        "annex ix"
+      ],
+      "ask": "Does the change-control SOP include the notified body notification or approval decision for EU devices, with a recorded rationale?",
+      "sop_types": [
+        "change-control",
+        "design-control",
+        "regulatory-affairs-registration"
+      ]
+    }
+  ],
+  "sop_types_note": "A requirement with 'sop_types' is screened only when the SOP's subject is one of them; the others are set aside and listed in coverage.json so the reviewer can see what was left out rather than wonder. A requirement with no 'sop_types' applies to every SOP in scope of this set."
+}

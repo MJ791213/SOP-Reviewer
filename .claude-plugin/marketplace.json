@@ -1,0 +1,16 @@
+{
+  "name": "sop-reviewer",
+  "owner": {
+    "name": "MJ791213"
+  },
+  "description": "SOP standards and regulatory alignment review for medical device / IVD quality systems.",
+  "plugins": [
+    {
+      "name": "sop-reviewer",
+      "source": "./",
+      "description": "Review an SOP against the standards and regulations that apply to its subject: ISO 13485:2016 always, plus ISO 14971 for risk management, 21 CFR 820 (QMSR) and the related FDA parts for the US, IVDR / MDR for the EU, and IEC, ICH, IMDRF and the IVD-specific standards where the subject calls for them. Returns an applicability table, a clause-by-clause gap table, and errors and recommendations.",
+      "category": "documentation",
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "requirement-set/1",
+  "set_id": "qmsr-21cfr820",
+  "title": "21 CFR Part 820 \u2014 Quality Management System Regulation (QMSR), and the FDA parts that sit alongside it",
+  "status": "The QMSR final rule was published 2 February 2024 (89 FR 7496) and took effect 2 February 2026. It incorporates ISO 13485:2016 by reference and retains FDA-specific provisions. Part 820 now has a small number of active sections; the pre-2026 subpart structure (820.20-820.198) is gone.",
+  "citation_caution": "Secondary sources agree the active sections are 820.1, 820.3, 820.7, 820.10, 820.35 and 820.45, with other sections and subparts reserved. The sub-paragraph letters inside 820.35 and 820.45 were NOT confirmed against eCFR in this build. Cite the section, confirm the sub-paragraph letter on eCFR before putting it in a finding, and never state a letter you have not checked.",
+  "copyright_note": "US federal regulation is not copyrighted, but these entries are still summaries written for review purposes. Quote eCFR, not this file.",
+  "verified": "2026-12-09",
+  "requirements": [
+    {
+      "id": "820.1",
+      "clause": "820.1",
+      "name": "Scope",
+      "intent": "Sets the scope of the QMS requirements for finished devices intended for human use. Where a device is also a drug, biologic or combination product, other parts may apply in addition.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "scope",
+        "finished device",
+        "combination product",
+        "21 cfr 820",
+        "part 820"
+      ],
+      "ask": "If the SOP cites Part 820, does it cite it as the Quality Management System Regulation (QMSR) rather than the Quality System Regulation (QSR)?"
+    },
+    {
+      "id": "820.3",
+      "clause": "820.3",
+      "name": "Definitions",
+      "intent": "Definitions for Part 820. The rule relies on the definitions in ISO 13485:2016 and Clause 3 of ISO 9000:2015, with FD&C Act definitions (for example 'device' and 'labeling') taking precedence where they differ.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "definition",
+        "iso 9000",
+        "term",
+        "glossary"
+      ],
+      "ask": "Do the SOP's definitions conflict with the ISO 13485 / ISO 9000 definitions the QMSR adopts, or with the FD&C Act definitions?"
+    },
+    {
+      "id": "820.7",
+      "clause": "820.7",
+      "name": "Incorporation by reference",
+      "intent": "Incorporates ISO 13485:2016 and Clause 3 of ISO 9000:2015 into Part 820 by reference.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "incorporated by reference",
+        "iso 13485:2016",
+        "iso 9000:2015"
+      ],
+      "ask": "Does the SOP acknowledge that compliance with Part 820 now runs through ISO 13485:2016 plus the FDA-specific additions?"
+    },
+    {
+      "id": "820.10",
+      "clause": "820.10",
+      "name": "Quality management system requirements",
+      "intent": "Requires a QMS that complies with ISO 13485:2016 (as incorporated) and with the additional FDA requirements in Part 820, and makes clear that the QMS requirements do not displace the obligations in 21 CFR Part 803 (medical device reporting), Part 806 (corrections and removals), Part 821 (medical device tracking) and Part 830 (unique device identification).",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "quality management system",
+        "comply with iso 13485",
+        "part 803",
+        "part 806",
+        "part 821",
+        "part 830",
+        "additional requirements"
+      ],
+      "ask": "Where the SOP covers reporting, field actions, tracking or UDI, does it cite the governing FDA part rather than relying on ISO 13485 alone?"
+    },
+    {
+      "id": "820.35",
+      "clause": "820.35",
+      "name": "Control of records \u2014 FDA additions",
+      "intent": "Adds US-specific content requirements on top of ISO 13485 clause 4.2.5. These cover: the records of complaints (tied to ISO 13485 8.2.2), including information such as whether the device failed to meet specifications, whether it was used in treatment or diagnosis, and the device's relationship to the reported incident; the records of servicing (tied to 7.5.4); and the records relating to unique device identification (tied to 7.5.1, 7.5.8 and 7.5.9). It also carries the FDA position on record availability during inspection and on the confidentiality of certain records.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "complaint record",
+        "servicing record",
+        "udi record",
+        "record content",
+        "available for inspection",
+        "device identification",
+        "failed to meet specifications",
+        "used in treatment or diagnosis"
+      ],
+      "ask": "For a complaint, servicing or UDI SOP: does the record content meet the QMSR additions, not just ISO 13485 4.2.5? ISO 13485 does not list this content.",
+      "sop_types": [
+        "complaint-handling",
+        "servicing-installation",
+        "document-record-control",
+        "labeling-udi",
+        "identification-traceability",
+        "vigilance-reporting"
+      ]
+    },
+    {
+      "id": "820.45",
+      "clause": "820.45",
+      "name": "Device labeling and packaging controls",
+      "intent": "Adds US-specific labeling and packaging control requirements on top of ISO 13485 clause 7.5.1: label integrity and legibility under expected conditions of processing, storage, handling and use; inspection of labeling for correct content including the correct expiration date, control number, storage instructions and handling instructions, with the inspection recorded; control of labeling storage so that only current, correct labeling is available; control of labeling and packaging operations to prevent mix-up; and the record of the label and labeling used for each production unit, lot or batch.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "label integrity",
+        "labeling inspection",
+        "correct content",
+        "expiration date",
+        "control number",
+        "storage instruction",
+        "handling instruction",
+        "labeling storage",
+        "mix-up",
+        "label used for each lot",
+        "packaging operation"
+      ],
+      "ask": "Does the labeling SOP require the labeling inspection to be recorded, labeling storage to be controlled against mix-up, and the label used for each lot to be recorded? ISO 13485 7.5.1 j) alone does not cover these.",
+      "sop_types": [
+        "labeling-udi",
+        "production-process-control",
+        "storage-distribution"
+      ]
+    },
+    {
+      "id": "803",
+      "clause": "21 CFR 803",
+      "name": "Medical Device Reporting (related part)",
+      "intent": "Manufacturer reporting of deaths, serious injuries and malfunctions to FDA, with the reporting clocks, the eMDR submission route, the MDR event files and the written MDR procedures required by the part. ISO 13485 8.2.3 requires a procedure; Part 803 sets the US content and clocks.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "medical device report",
+        "mdr",
+        "emdr",
+        "30 calendar day",
+        "5 work day",
+        "serious injury",
+        "malfunction",
+        "mdr event file",
+        "written mdr procedure",
+        "baseline report"
+      ],
+      "ask": "Does the reporting SOP cite Part 803 for the US clocks and the MDR event file, and are the clocks confirmed against the current part rather than copied from an old SOP?",
+      "sop_types": [
+        "vigilance-reporting",
+        "complaint-handling",
+        "post-market-surveillance"
+      ]
+    },
+    {
+      "id": "806",
+      "clause": "21 CFR 806",
+      "name": "Reports of corrections and removals (related part)",
+      "intent": "Requires reporting of corrections and removals undertaken to reduce a risk to health or to remedy a violation, within the period the part specifies, and requires records of corrections and removals that are not reported.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "correction",
+        "removal",
+        "recall",
+        "risk to health",
+        "report within",
+        "records of corrections not reported",
+        "field action"
+      ],
+      "ask": "Does the SOP distinguish a reportable correction or removal from one that only needs a retained record, and cite Part 806 for the decision?",
+      "sop_types": [
+        "vigilance-reporting",
+        "nonconforming-product",
+        "change-control",
+        "post-market-surveillance"
+      ]
+    },
+    {
+      "id": "821",
+      "clause": "21 CFR 821",
+      "name": "Medical device tracking (related part)",
+      "intent": "Tracking requirements for devices subject to a tracking order, including the tracking system, the data collected and the audits of the system.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "tracking",
+        "tracked device",
+        "tracking order",
+        "patient tracking"
+      ],
+      "ask": "Does the SOP claim or disclaim tracking? If the product is not subject to a tracking order, saying so is better than silence.",
+      "sop_types": [
+        "identification-traceability",
+        "storage-distribution",
+        "vigilance-reporting"
+      ]
+    },
+    {
+      "id": "830",
+      "clause": "21 CFR 830 + GUDID",
+      "name": "Unique device identification (related part)",
+      "intent": "UDI requirements: labeller obligations, the form of the UDI, direct marking, the GUDID data submission and the records to be maintained.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "udi",
+        "unique device identifier",
+        "gudid",
+        "device identifier",
+        "production identifier",
+        "direct marking",
+        "labeler",
+        "issuing agency"
+      ],
+      "ask": "Does the UDI SOP cover both the label carrier and the GUDID data submission and its update on change?",
+      "sop_types": [
+        "labeling-udi",
+        "identification-traceability",
+        "regulatory-affairs-registration"
+      ]
+    },
+    {
+      "id": "part11",
+      "clause": "21 CFR Part 11",
+      "name": "Electronic records and electronic signatures (related part)",
+      "intent": "Applies where records required by a predicate rule are kept electronically or signed electronically and the company relies on them in that form: system validation, accurate and complete copies, record protection and retrieval through the retention period, limited system access, secure computer-generated time-stamped audit trails, operational and authority checks, training, and the signature manifestation and linkage requirements.",
+      "documented_procedure": true,
+      "records_required": true,
+      "keywords": [
+        "electronic record",
+        "electronic signature",
+        "audit trail",
+        "time-stamped",
+        "limited system access",
+        "accurate and complete copies",
+        "signature manifestation",
+        "part 11",
+        "closed system",
+        "open system"
+      ],
+      "ask": "If the SOP's records are electronic, does it state which predicate rule they satisfy and address audit trail, access control, copies and signature manifestation?",
+      "sop_types": [
+        "computer-system-validation",
+        "document-record-control"
+      ]
+    }
+  ],
+  "sop_types_note": "A requirement with 'sop_types' is screened only when the SOP's subject is one of them; the others are set aside and listed in coverage.json so the reviewer can see what was left out rather than wonder. A requirement with no 'sop_types' applies to every SOP in scope of this set."
+}

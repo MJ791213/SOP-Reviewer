@@ -1,0 +1,349 @@
+{
+  "schema": "requirement-set/1",
+  "set_id": "sop-structure",
+  "title": "SOP quality criteria \u2014 is this a usable, auditable procedure?",
+  "status": "Not a standard. These are the structural and drafting criteria an auditor applies in practice, anchored to ISO 13485 4.2.1, 4.2.4 and 4.2.5 and to the general expectation that a documented procedure is implementable and verifiable.",
+  "note": "A failure here is usually an error only when it makes the procedure unusable, unverifiable or self-contradictory. Vague wording that a trained user would still follow correctly is a recommendation. Decide per finding; do not default to error.",
+  "verified": "2026-12-09",
+  "requirements": [
+    {
+      "id": "sop-id",
+      "clause": "SOP-1",
+      "name": "Identification",
+      "intent": "The document carries a controlled document number, a title, a revision and an effective or approval date, and the page header or footer repeats enough of them to identify a loose page.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "document number",
+        "sop-",
+        "revision",
+        "effective date",
+        "page",
+        "title"
+      ],
+      "ask": "Can a single page torn out of this SOP be identified by document number and revision?"
+    },
+    {
+      "id": "sop-purpose",
+      "clause": "SOP-2",
+      "name": "Purpose",
+      "intent": "A purpose section states what the procedure achieves, in terms a user can act on.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "purpose",
+        "objective",
+        "intent of this procedure"
+      ],
+      "ask": "Does the purpose say what the procedure is for, rather than restating the title?"
+    },
+    {
+      "id": "sop-scope",
+      "clause": "SOP-3",
+      "name": "Scope",
+      "intent": "A scope section states what the procedure applies to and what it does not: which products, processes, sites, departments and activities, and any explicit exclusions. Exclusions of a standard's requirements need a justification (ISO 13485 4.2.2).",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "scope",
+        "applies to",
+        "does not apply",
+        "exclusion",
+        "out of scope",
+        "all sites",
+        "all products"
+      ],
+      "ask": "Is it clear who and what this SOP binds, and is any exclusion justified?"
+    },
+    {
+      "id": "sop-responsibility",
+      "clause": "SOP-4",
+      "name": "Responsibilities",
+      "intent": "Roles are defined by function, not by individual name, and the SOP says who performs, who reviews or verifies, and who approves each activity. The verifier or approver is not the same role as the performer where independence is required (ISO 13485 5.5.1, 8.2.4).",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "responsibility",
+        "responsibilities",
+        "role",
+        "accountable",
+        "performs",
+        "reviews",
+        "approves",
+        "owner",
+        "designee",
+        "quality assurance"
+      ],
+      "ask": "For every step that needs approval, is the approving role named \u2014 and is it independent of the performer where the standard requires it?"
+    },
+    {
+      "id": "sop-definitions",
+      "clause": "SOP-5",
+      "name": "Definitions and abbreviations",
+      "intent": "Terms and abbreviations used in a special sense are defined, and the definitions do not conflict with the definitions in the standards or regulations the SOP is written to (ISO 13485 clause 3 / ISO 9000 clause 3, QMSR 820.3, IVDR Art. 2).",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "definition",
+        "abbreviation",
+        "acronym",
+        "glossary",
+        "terms used"
+      ],
+      "ask": "Does any definition contradict the definition in the governing standard or regulation? A redefined 'complaint', 'nonconformity', 'validation' or 'serious incident' is an error, not a style point."
+    },
+    {
+      "id": "sop-references",
+      "clause": "SOP-6",
+      "name": "References",
+      "intent": "Referenced standards, regulations, procedures, work instructions and forms are listed by controlled number and title. Standards are cited with the edition where the edition matters. References resolve to documents that exist.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "reference",
+        "related document",
+        "applicable document",
+        "see sop",
+        "refer to",
+        "iso ",
+        "iec ",
+        "21 cfr",
+        "annex"
+      ],
+      "ask": "Does every reference resolve, and is every standard cited with an edition where the edition changes the requirement?"
+    },
+    {
+      "id": "sop-procedure",
+      "clause": "SOP-7",
+      "name": "Procedure steps",
+      "intent": "The procedure is written as actionable steps in the order they are performed, each with an actor, and with the decision points and their criteria stated. Steps are specific enough that two trained users would do the same thing.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "procedure",
+        "step",
+        "shall",
+        "must",
+        "complete the",
+        "process flow",
+        "if ",
+        "then ",
+        "decision"
+      ],
+      "ask": "Could two trained users follow this and produce the same result? Where a step says 'as appropriate' or 'as needed', is the criterion given anywhere?"
+    },
+    {
+      "id": "sop-criteria",
+      "clause": "SOP-8",
+      "name": "Acceptance criteria and timeframes are defined",
+      "intent": "Where the procedure requires something to be acceptable, timely, periodic, significant or representative, the criterion, interval or threshold is stated or pointed to. Undefined qualifiers are unverifiable and an auditor cannot sample against them.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "acceptance criteria",
+        "timely",
+        "periodically",
+        "as appropriate",
+        "as necessary",
+        "as applicable",
+        "significant",
+        "adequate",
+        "sufficient",
+        "promptly",
+        "regularly",
+        "where required",
+        "representative",
+        "threshold",
+        "within"
+      ],
+      "ask": "List every undefined qualifier. Each one that governs a decision (timeliness of a complaint, significance of a change, adequacy of a sample) is a gap; each one that is merely descriptive is a recommendation."
+    },
+    {
+      "id": "sop-records",
+      "clause": "SOP-9",
+      "name": "Records",
+      "intent": "The SOP identifies the records it creates, where they are kept, who keeps them and for how long, consistent with the records control procedure and ISO 13485 4.2.5.",
+      "documented_procedure": false,
+      "records_required": true,
+      "keywords": [
+        "record",
+        "records generated",
+        "retention",
+        "retained",
+        "filed",
+        "stored in",
+        "archive",
+        "form"
+      ],
+      "ask": "Does the SOP name the records it produces and their retention, or at least point to the records control procedure?"
+    },
+    {
+      "id": "sop-forms",
+      "clause": "SOP-10",
+      "name": "Forms, templates and attachments",
+      "intent": "Every form, template, checklist or log the procedure requires is identified by controlled number and revision-independent reference, and exists. Forms embedded as appendices are controlled with the SOP.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "form",
+        "template",
+        "checklist",
+        "attachment",
+        "appendix",
+        "log",
+        "worksheet",
+        "frm-"
+      ],
+      "ask": "Does every form the steps require exist and carry a controlled number?"
+    },
+    {
+      "id": "sop-training",
+      "clause": "SOP-11",
+      "name": "Training requirement",
+      "intent": "The SOP states the training required before the activity may be performed, consistent with ISO 13485 6.2, where the activity needs it.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "training",
+        "trained",
+        "qualified personnel",
+        "competent",
+        "read and understand",
+        "training requirement"
+      ],
+      "ask": "Is it stated who must be trained on this SOP before performing the work?"
+    },
+    {
+      "id": "sop-revision-history",
+      "clause": "SOP-12",
+      "name": "Revision history",
+      "intent": "A revision history records each revision, the change made and the reason, in enough detail to be checked against the body of the document.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "revision history",
+        "change history",
+        "version history",
+        "revision",
+        "reason for change",
+        "dcr"
+      ],
+      "ask": "Is there a revision history, and does the current revision in the header match its latest row? (The doc-revision-review skill checks this in depth.)"
+    },
+    {
+      "id": "sop-approval",
+      "clause": "SOP-13",
+      "name": "Approval and effective date",
+      "intent": "The SOP shows evidence of review and approval before issue (signatures or an electronic approval reference) and an effective date, per ISO 13485 4.2.4.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "approved by",
+        "approval",
+        "signature",
+        "reviewed by",
+        "effective date",
+        "released",
+        "electronically approved"
+      ],
+      "ask": "Is approval before issue evidenced, with an effective date?"
+    },
+    {
+      "id": "sop-normative-language",
+      "clause": "SOP-14",
+      "name": "Normative language used consistently",
+      "intent": "Requirements are written with 'shall' or 'must'; recommendations with 'should'; permissions with 'may'. A requirement written as 'should' is not enforceable, and a recommendation written as 'shall' creates a finding the company cannot meet.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "shall",
+        "must",
+        "should",
+        "may",
+        "will",
+        "is required to",
+        "it is recommended"
+      ],
+      "ask": "Is any requirement the standard makes mandatory written here as 'should'? That weakens a mandatory requirement and is an error, not a style point."
+    },
+    {
+      "id": "sop-no-placeholders",
+      "clause": "SOP-15",
+      "name": "No placeholders or draft markup",
+      "intent": "No TBD, TBC, XXX, highlighted text, tracked changes, lorem text, 'insert here' or draft watermark survives into an approved revision.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "tbd",
+        "tbc",
+        "xxx",
+        "to be determined",
+        "insert",
+        "placeholder",
+        "draft",
+        "track changes",
+        "highlight",
+        "to be confirmed"
+      ],
+      "ask": "Does any placeholder survive in a released revision?"
+    },
+    {
+      "id": "sop-internal-consistency",
+      "clause": "SOP-16",
+      "name": "Internal consistency",
+      "intent": "Sections do not contradict each other: the same interval, limit, role, record or criterion appears the same way everywhere, the flowchart matches the narrative, and cross-references point at the right section.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "see section",
+        "refer to section",
+        "as described in",
+        "flowchart",
+        "figure",
+        "table"
+      ],
+      "ask": "Do two sections state the same requirement differently? Quote both and let the reviewer choose which controls."
+    },
+    {
+      "id": "sop-no-weakening",
+      "clause": "SOP-17",
+      "name": "The SOP does not weaken what the standard requires",
+      "intent": "The procedure does not make a mandatory requirement conditional, optional or subject to a discretion the standard does not allow (for example 'a risk assessment may be performed where the team considers it useful' against a clause that requires one, or a retention period shorter than the regulated minimum).",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "may be",
+        "if deemed",
+        "at the discretion",
+        "optional",
+        "not required when",
+        "exempt",
+        "waive",
+        "unless otherwise"
+      ],
+      "ask": "Does any discretion in the SOP reach a requirement the standard does not allow to be waived? That is always an error, and the most consequential finding this review can make."
+    },
+    {
+      "id": "sop-safety",
+      "clause": "SOP-18",
+      "name": "Safety and handling statements",
+      "intent": "Where the work involves biological, chemical, radiological or physical hazards, the SOP states the precautions, the protective equipment and the handling and disposal requirements, consistent with ISO 13485 6.4 and the applicable national requirements.",
+      "documented_procedure": false,
+      "records_required": false,
+      "keywords": [
+        "safety",
+        "ppe",
+        "personal protective equipment",
+        "biohazard",
+        "hazard",
+        "spill",
+        "disposal",
+        "waste",
+        "msds",
+        "sds",
+        "precaution"
+      ],
+      "ask": "Where the task is hazardous, are the precautions and disposal requirements stated?"
+    }
+  ]
+}
