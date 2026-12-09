@@ -23,6 +23,29 @@ controlled standards list, Attachment 1 (the risk acceptability matrix),
 Attachment 2 (the hazard prompt list), or QSP-0011, so some of what follows may
 be covered in those documents rather than missing.
 
+### Document control
+
+| Area | Check | Result | Evidence |
+|---|---|---|---|
+| Header | Page header present | PASS | QSP-0042 \| Risk Management Procedure \| Rev. 3 |
+| Header | One document id, agreeing with footer and file name | PASS | QSP-0042 in the header and the file name |
+| Header | Header title matches the document title | PASS | header and page 1: "Risk Management Procedure" |
+| Header | Revision shown in header | PASS | Rev. 3 |
+| Header | Header revision = latest revision history entry | PASS | header Rev. 3; latest entry Rev 3 |
+| Header | Page x of y | REVIEW | no PAGE / NUMPAGES fields and no page numbering in the header or footer |
+| Header | Effective date shown | PASS | footer: "Effective date: 2025-12-01" |
+| Footer | Page footer present | PASS | "Controlled document - printed copies are uncontrolled. Effective date: 2025-12-01" |
+| Footer | Controlled-copy statement | PASS | "printed copies are uncontrolled" |
+| Footer | Template / form id | REVIEW | none found |
+| Footer | Footer agrees with header | N/A | the footer repeats no id or revision |
+| Revision history | Table present, columns complete | PASS | §8.0: Rev \| Date \| Author \| Description of Change \| DCR, 3 entries |
+| Revision history | Revisions unique and in sequence | PASS | 1, 2, 3 |
+| Revision history | Entries complete; dates valid and in order | PASS | 2019-03-14, 2022-07-01, 2025-11-20 |
+| Revision history | Latest entry approvable; DCR reference | PASS | Rev 3, 2025-11-20, DCR-000562 |
+| Revision history | Descriptions specific; first entry the initial release | PASS | Rev 1: "Initial release." |
+| Revision history | Effective date not before the latest entry | PASS | effective 2025-12-01; Rev 3 dated 2025-11-20 |
+| Revision history | Latest entry's changes present in the body | PASS | "Updated section 5.4 to require verification of risk control implementation": §5.4 says "The implementation of each risk control measure shall be verified" |
+
 ### Applicability
 
 | Standard / regulation | Applied because | Status |
@@ -94,7 +117,9 @@ be covered in those documents rather than missing.
 - **21 CFR Part 11** was not applied: it is not known whether the risk management file is maintained electronically and relied on in that form.
 - The **current editions** in the citation findings come from this skill's currency register and a search at the time of review. Confirm each against the company's controlled standards list before acting.
 - **QSP-0011** (Design and Development Control) and **QSP-0004** (Control of Records) were referenced but not provided, so the handover of risk management outputs into design inputs (ISO 13485 7.3.3 e) and the retention rule could not be verified.
-- No **previous revision** was supplied, so nothing here says what changed in Rev. 3 or whether the revision history is accurate. Use the `doc-revision-review` skill for that.
+- **Page numbering**: no "Page x of y" was found in the header or footer. Confirm whether the template numbers pages; if it does, the fields are missing.
+- **Template id**: the footer carries none. Confirm whether the company template puts one there.
+- No **previous revision** was supplied, so the Rev 3 entry was checked against the body only, not against what actually changed between Rev 2 and Rev 3.
 
 These are findings for the reviewer, not approved content. Every clause,
 edition and retention period above needs confirming against the controlled copy
@@ -119,3 +144,51 @@ from reading.
 
 Six requirements, six different relationships between the screen and the truth.
 Never report a screen result as a verdict.
+
+
+## Document control defects — QSP-0043
+
+`make_fixture.py` also builds **QSP-0043 Training Procedure** with every
+document-control defect the checks can find (`CONTROL_PLANTED`), judged with
+`--today 2026-12-09`. Its Document control table, and the Errors rows those
+FAILs become:
+
+| Area | Check | Result | Evidence |
+|---|---|---|---|
+| Header | One document id in every header part | FAIL | header: QSP-0043; first-page header: QSP-0034 |
+| Header | Header title matches the document title | FAIL | header "Training Procedure"; first-page header "Equipment Calibration Procedure" |
+| Header | Word title property | FAIL | "Old Training SOP" vs page 1 "Training Procedure" |
+| Header | Header revision = latest revision history entry | FAIL | header Rev. 4; latest entry Rev 3 |
+| Header | Page x of y | FAIL | "Page 1 of 3" typed into the footer; no PAGE / NUMPAGES fields |
+| Footer | Controlled-copy statement | REVIEW | none found |
+| Footer | Template / form id | REVIEW | none found |
+| Footer | Footer agrees with header | FAIL | footer Rev. 3; header Rev. 4 |
+| Revision history | Revisions unique and in sequence | FAIL | table order 1, 3, 2 |
+| Revision history | Dates valid and in order | FAIL | Rev 2 (03/04/2021) before Rev 1 (2022-01-10); Rev 3 dated 2027-02-01, after today; 03/04/2021 ambiguous |
+| Revision history | Descriptions specific | REVIEW | Rev 2: "Updated." |
+| Revision history | Change-order reference on the latest entry | FAIL | DCR No. blank for Rev 3 |
+| Revision history | Sections cited in the history exist | FAIL | Rev 3 cites section 7.3; the SOP has sections 1.0 to 4.0 |
+| Revision history | Effective date not before the latest entry | FAIL | effective 2026-01-15; Rev 3 dated 2027-02-01 |
+
+| Section | Error |
+|---|---|
+| First-page header | The first-page header identifies a different document: "QSP-0034 \| Equipment Calibration Procedure", where every other page reads "QSP-0043 \| Training Procedure". Page 1 cannot be identified as part of this SOP (ISO 13485:2016 clause 4.2.4). Correct the first-page header. |
+| Page header | The header says Rev. 4, but the highest revision in §4.0 Revision History is Rev 3, and the footer also says Rev. 3. Either the Rev 4 entry is missing from the history or the header is wrong; the author must say which (ISO 13485:2016 clause 4.2.4: current revision status identified). |
+| Footer | "Page 1 of 3" is typed text and will read "Page 1 of 3" on every page. Replace it with PAGE and NUMPAGES fields. |
+| §4.0 Revision History | The entries are in the order 1, 3, 2, and Rev 2 is dated 03/04/2021, before Rev 1 (2022-01-10). Put the entries in revision order and correct the dates; write dates unambiguously (2021-04-03 or 03-Apr-2021). |
+| §4.0 Revision History | Rev 3 is dated 2027-02-01, after the review date, and after the effective date in the footer (2026-01-15). Correct the date. |
+| §4.0 Revision History | Rev 3 has no change-order reference: "DCR No." is blank. Add the DCR that authorised the change, or [TBD – author to confirm]. |
+| §4.0 Revision History | Rev 3 says "Revised section 7.3 retraining interval", but the SOP has no section 7.3 and states no retraining interval anywhere. The change is claimed but not present. Add it, or correct the entry. |
+
+| Section | Recommendation |
+|---|---|
+| File properties | The Word Title property reads "Old Training SOP". Update it to "Training Procedure"; it shows in search results and some eQMS indexes. |
+| §4.0 Revision History | Rev 2's description, "Updated.", says nothing a reader can check. Future entries should name the section and the change. Do not rewrite the approved Rev 2 entry unless the document control procedure allows it. |
+
+**QSP-0044 Internal Audit Procedure** is the opposite case: correct document
+control written the way real templates write it. The revision is a bare "2" in
+a header cell, next to a cell holding a PAGE field that shows "1" (which is
+also a revision in the history). The footer reads "Uncontrolled when printed.
+Template FRM-0001 Rev 5." with PAGE / NUMPAGES fields. The checks must read
+Rev 2, not 1 or 5. They must treat FRM-0001 as the template, not a second
+document id. They must raise no FAIL.

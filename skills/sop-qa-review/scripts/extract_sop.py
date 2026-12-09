@@ -2,7 +2,7 @@
 """Read an SOP and write everything the review needs as extract.json.
 
 Usage:
-    python3 extract_sop.py <file.docx|file.pdf> --out <dir>
+    python3 extract_sop.py <file.docx|file.pdf|file.md> --out <dir> [--today YYYY-MM-DD]
 
 What it produces, and why each part is there:
 
@@ -12,6 +12,10 @@ What it produces, and why each part is there:
   sections         the numbered section tree, with the heading numbers Word
                    displays rebuilt from numbering.xml (most controlled
                    templates keep them out of the text entirely).
+  document_control header, footer and revision history checks (doc_control.py):
+                   PASS / FAIL / REVIEW / N/A per check, with the evidence,
+                   plus the claims of the latest revision entry for the
+                   reviewer to find in the body.
   canonical_parts  which of the standard SOP parts (purpose, scope,
                    responsibilities, definitions, procedure, records,
                    references, revision history, training) were found, and in
@@ -55,6 +59,8 @@ from docx_common import (  # noqa: E402
     table_text_rows,
     text_of,
 )
+
+import doc_control  # noqa: E402
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPE_MAP = os.path.join(SKILL_DIR, "assets", "sop-type-map.json")
@@ -192,10 +198,22 @@ def collect_headers_footers(document):
                 xml = part._element.xml
             except Exception:
                 continue
-            has_fields = bool(re.search(r"\b(PAGE|NUMPAGES)\b", xml))
-            if t.strip() or has_fields:
+            fields = sorted(set(re.findall(r"\b(PAGE|NUMPAGES|SECTIONPAGES)\b", xml)))
+            # Cells whose text comes from a page field: their digits are page
+            # numbers, never a revision.
+            page_field_cells = []
+            try:
+                for tbl in part.tables:
+                    for row in tbl.rows:
+                        for cell in row.cells:
+                            if re.search(r"\b(PAGE|NUMPAGES|SECTIONPAGES)\b", cell._tc.xml):
+                                page_field_cells.append(normalise(cell.text))
+            except Exception:
+                pass
+            if t.strip() or fields:
                 bucket.append(
-                    {"section": i, "type": kind, "text": t, "has_page_fields": has_fields}
+                    {"section": i, "type": kind, "text": t, "has_page_fields": bool(fields),
+                     "fields": fields, "page_field_cells": page_field_cells}
                 )
     return headers, footers
 
@@ -318,6 +336,7 @@ def read_pdf(path):
         }
     head, foot = running_lines(pages)
     running = set(head) | set(foot)
+    page_numbers_seen = 0
     sections = []
     current = {"number": None, "heading": "(front matter)", "title": "(front matter)",
                "level": 0, "number_source": "pdf-text", "paragraphs": [], "tables": []}
@@ -328,6 +347,8 @@ def read_pdf(path):
             if not line or line in running:
                 continue
             if re.fullmatch(r"(?:Page\s*)?\d+(\s*(?:of|/)\s*\d+)?", line, re.I):
+                if re.search(r"of|/", line, re.I):
+                    page_numbers_seen += 1
                 continue
             m = HEADING_NUM_RE.match(line)
             is_heading = bool(m) and len(line) < 120 and not re.match(
@@ -352,6 +373,7 @@ def read_pdf(path):
         "title_paragraph": title_paragraph,
         "core_title": None,
         "heading_number_source": "pdf-text",
+        "page_numbers_seen": page_numbers_seen,
     }
 
 
@@ -467,13 +489,15 @@ def identify_document(raw):
     """Doc id, title, revision and effective date, preferring the page header."""
     header_text = "\n".join(h["text"] for h in raw["headers"])
     footer_text = "\n".join(f["text"] for f in raw["footers"])
+    # "Template FRM-0001 Rev 5" in a footer is the template's revision.
+    footer_doc_text = doc_control.strip_template(footer_text)
     front = ""
     for s in raw["sections"][:2]:
         front += "\n" + section_text(s)
 
     doc_ids, seen = [], set()
     hint = raw.get("filename_hint")
-    sources = [(header_text, "header"), (front, "body"), (footer_text, "footer")]
+    sources = [(header_text, "header"), (front, "body"), (footer_doc_text, "footer")]
     if hint:
         # "SOP-0099_MDR_Reporting": the underscore is a word character, so the
         # id's closing word boundary is never found unless it is split off.
@@ -486,7 +510,7 @@ def identify_document(raw):
                 doc_ids.append({"id": key, "found_in": where})
 
     revision, rev_conf, rev_where = None, "not found", None
-    for blob, where in ((header_text, "header"), (footer_text, "footer"), (front, "body")):
+    for blob, where in ((header_text, "header"), (footer_doc_text, "footer"), (front, "body")):
         m = REV_RE.search(blob or "")
         if m:
             revision, rev_conf, rev_where = m.group(1), "labelled", where
@@ -494,8 +518,11 @@ def identify_document(raw):
     if revision is None:
         # A header table cell holding a bare number is the usual template.
         for h in raw["headers"]:
+            page_cells = {normalise(c) for c in h.get("page_field_cells") or []}
             for cell in re.split(r"[|\n]", h["text"] or ""):
                 cell = cell.strip()
+                if cell in page_cells:
+                    continue
                 if re.fullmatch(r"\d{1,2}(?:\.\d{1,2})?|[A-Z]", cell):
                     revision, rev_conf, rev_where = cell, "uncorroborated", "header"
                     break
@@ -653,7 +680,13 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("document")
     ap.add_argument("--out", required=True, help="directory for extract.json")
+    ap.add_argument("--today", help="YYYY-MM-DD to judge 'dated in the future' against "
+                                    "(default: today)")
     args = ap.parse_args()
+    today = None
+    if args.today:
+        import datetime
+        today = datetime.date.fromisoformat(args.today)
 
     path = args.document
     if not os.path.isfile(path):
@@ -675,6 +708,14 @@ def main():
     sections = raw["sections"]
     document = identify_document(raw)
     type_map = json.load(open(TYPE_MAP))
+    control = doc_control.run(raw, document, sections, today=today,
+                              filename=os.path.basename(path))
+    # A bare header value the revision history corroborates is a revision.
+    if (control["header_revision_confidence"] == "inferred-corroborated"
+            and document["revision_confidence"] in ("uncorroborated", "not found")):
+        document["revision"] = control["header_revision"]
+        document["revision_confidence"] = "inferred-corroborated"
+        document["revision_found_in"] = "header"
 
     if not raw["headers"]:
         if raw["format"] == "markdown":
@@ -723,6 +764,7 @@ def main():
             }
             for s in sections
         ],
+        "document_control": control,
         "canonical_parts": find_canonical_parts(sections),
         "normative": harvest_normative(sections),
         "vague_terms": harvest_vague(sections),
@@ -751,6 +793,12 @@ def main():
                                 (document["title"] or document["header_title"] or "(no title)")[:70]))
     print("  %d sections, %d words, %d citations, %d vague terms"
           % (len(sections), body_words, len(out["citations"]), len(out["vague_terms"])))
+    dc = control["summary"]
+    print("  document control: %s" % ", ".join(
+        "%d %s" % (dc[k], k) for k in ("FAIL", "REVIEW", "PASS", "N/A") if dc.get(k)))
+    for c in control["checks"]:
+        if c["result"] == "FAIL":
+            print("    FAIL %s %s" % (c["id"], c["check"]))
     missing = [k for k, v in out["canonical_parts"].items() if not v["found"]]
     if missing:
         print("  canonical parts not found by heading: %s" % ", ".join(missing))

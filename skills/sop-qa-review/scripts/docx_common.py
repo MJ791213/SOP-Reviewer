@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared .docx traversal helpers for the sop-standards-review scripts.
+"""Shared .docx traversal helpers for the sop-qa-review scripts.
 
 Shared verbatim with the pillar-doc-review `doc-revision-review` skill so that
 both skills read a Word document the same way: same section tree, same heading

@@ -5,7 +5,10 @@
 
 Writes QSP-0042_Risk_Management_Rev3.docx: a plausible risk management SOP
 carrying the defects listed in PLANTED below, one per kind of finding the
-review is supposed to make. The planted list is the self-test's baseline, so
+review is supposed to make. Also writes two document-control fixtures:
+QSP-0043 (every header / footer / revision history defect in CONTROL_PLANTED)
+and QSP-0044 (correct document control in the awkward ways real templates
+write it: a bare revision cell, page fields, a template id). The planted list is the self-test's baseline, so
 changing the fixture means changing selftest.py with it.
 """
 import argparse
@@ -165,6 +168,168 @@ def build(dest):
     return dest
 
 
+# --------------------------------------------------------------------------
+# Document-control fixtures: the header, footer and revision history checks.
+# --------------------------------------------------------------------------
+
+#: QSP-0043: every check in doc_control.py that can fail, fails once. Judged
+#: with --today 2026-12-09 so the "dated in the future" check is stable.
+CONTROL_PLANTED = [
+    "HDR-2   first-page header carries QSP-0034, default header QSP-0043",
+    "HDR-3   first-page header title differs from the default header title",
+    "HDR-3b  Word title property is stale ('Old Training SOP')",
+    "HDR-5   header Rev. 4, latest revision history entry Rev 3",
+    "HDR-6   'Page 1 of 3' typed into the footer instead of PAGE/NUMPAGES fields",
+    "FTR-2   no controlled-copy statement (REVIEW: template-dependent)",
+    "FTR-3   no template id (REVIEW: template-dependent)",
+    "FTR-4   footer says Rev. 3, header Rev. 4",
+    "REV-3   entries in the order 1, 3, 2",
+    "REV-5   Rev 2 dated before Rev 1; Rev 3 dated after today; Rev 2 date ambiguous",
+    "REV-7   Rev 2 description is just 'Updated.'",
+    "REV-8   latest entry has no change-order reference",
+    "REV-9   latest entry cites section 7.3, which does not exist",
+    "REV-10  effective date 2026-01-15 is before the latest entry's date",
+]
+
+CONTROL_HISTORY = [
+    ["Revision", "Effective Date", "Description of Change", "Author", "DCR No."],
+    ["1", "2022-01-10", "Initial release.", "A. Patel", "DCR-000100"],
+    ["3", "2027-02-01", "Revised section 7.3 retraining interval.", "L. Nguyen", ""],
+    ["2", "03/04/2021", "Updated.", "L. Nguyen", "DCR-000200"],
+]
+
+
+def _three_cell_header(doc, part, values):
+    table = part.add_table(rows=1, cols=len(values), width=doc.sections[0].page_width)
+    for cell, value in zip(table.rows[0].cells, values):
+        cell.text = value
+    return table
+
+
+def _body(doc, title, sections, history):
+    t = doc.add_paragraph(title)
+    t.style = doc.styles["Title"]
+    for number, heading, paragraphs in sections:
+        h = doc.add_paragraph("%s %s" % (number, heading))
+        h.style = doc.styles["Heading 1"]
+        for p in paragraphs:
+            doc.add_paragraph(p)
+    tbl = doc.add_table(rows=0, cols=len(history[0]))
+    tbl.style = "Table Grid"
+    for row in history:
+        cells = tbl.add_row().cells
+        for i, value in enumerate(row):
+            cells[i].text = value
+
+
+CONTROL_SECTIONS = [
+    ("1.0", "Purpose", ["This procedure defines how personnel are trained and how "
+                        "their competence is evaluated and recorded."]),
+    ("2.0", "Scope", ["It applies to all personnel whose work affects product quality."]),
+    ("3.0", "Procedure", ["Managers shall identify the training needs of each role. "
+                          "Training effectiveness shall be evaluated within 90 days."]),
+    ("4.0", "Revision History", []),
+]
+
+
+def build_control_defects(dest):
+    doc = Document()
+    doc.core_properties.title = "Old Training SOP"
+    sec = doc.sections[0]
+    sec.different_first_page_header_footer = True
+    _three_cell_header(doc, sec.header, ["QSP-0043", "Training Procedure", "Rev. 4"])
+    _three_cell_header(doc, sec.first_page_header,
+                       ["QSP-0034", "Equipment Calibration Procedure", "Rev. 4"])
+    for part in (sec.footer, sec.first_page_footer):
+        part.paragraphs[0].text = "QSP-0043 Rev. 3    Effective date: 2026-01-15    Page 1 of 3"
+    _body(doc, "Training Procedure", CONTROL_SECTIONS, CONTROL_HISTORY)
+    doc.save(dest)
+    return dest
+
+
+def _field(paragraph, instr, shown):
+    """Append a simple Word field (PAGE, NUMPAGES) showing `shown`."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    fld = OxmlElement("w:fldSimple")
+    fld.set(qn("w:instr"), instr)
+    r = OxmlElement("w:r")
+    t = OxmlElement("w:t")
+    t.text = shown
+    r.append(t)
+    fld.append(r)
+    paragraph._p.append(fld)
+
+
+def _complex_field(paragraph, instr, shown):
+    """A field written as begin / instrText / separate / result / end runs.
+
+    Unlike fldSimple, its displayed result is an ordinary run, so the cell's
+    text reads "1" - exactly what a checker can mistake for a revision.
+    """
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    def run_with(child):
+        r = OxmlElement("w:r")
+        r.append(child)
+        paragraph._p.append(r)
+
+    def fld_char(kind):
+        e = OxmlElement("w:fldChar")
+        e.set(qn("w:fldCharType"), kind)
+        return e
+
+    run_with(fld_char("begin"))
+    it = OxmlElement("w:instrText")
+    it.set(qn("xml:space"), "preserve")
+    it.text = " %s " % instr
+    run_with(it)
+    run_with(fld_char("separate"))
+    paragraph.add_run(shown)
+    run_with(fld_char("end"))
+
+
+def build_control_clean(dest):
+    """QSP-0044: correct document control, written the way real templates are.
+
+    The revision sits in a header cell as a bare "2" with no 'Rev' label, next
+    to a cell holding only a PAGE field that shows "1" - which is a revision in
+    the history too, so a checker that does not exclude page-field cells reads
+    the wrong one. Page numbering is PAGE/NUMPAGES fields; the footer carries a
+    controlled-copy statement and a template id.
+    """
+    doc = Document()
+    sec = doc.sections[0]
+    table = sec.header.add_table(rows=1, cols=4, width=sec.page_width)
+    cells = table.rows[0].cells
+    cells[0].text = "QSP-0044"
+    cells[1].text = "Internal Audit Procedure"
+    _complex_field(cells[2].paragraphs[0], "PAGE", "1")
+    cells[3].text = "2"
+    p = sec.footer.paragraphs[0]
+    p.text = "Uncontrolled when printed. Template FRM-0001 Rev 5. Page "
+    _field(p, "PAGE", "1")
+    p.add_run(" of ")
+    _field(p, "NUMPAGES", "1")
+    sections = [
+        ("1.0", "Purpose", ["This procedure defines how internal audits are planned and "
+                            "conducted."]),
+        ("2.0", "Scope", ["It applies to every process of the quality management system."]),
+        ("3.0", "Audit Programme", ["The audit programme shall be approved annually."]),
+        ("4.0", "Revision History", []),
+    ]
+    history = [
+        ["Rev", "Date", "Description of Change", "Author", "Change Order"],
+        ["1", "12-Mar-2023", "Initial release.", "A. Patel", "CO-0101"],
+        ["2", "2025-06-30", "Section 3.0: audit programme approved annually, not "
+                            "quarterly.", "L. Nguyen", "CO-0188"],
+    ]
+    _body(doc, "Internal Audit Procedure", sections, history)
+    doc.save(dest)
+    return dest
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -172,6 +337,10 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     dest = build(os.path.join(args.out, "QSP-0042_Risk_Management_Rev3.docx"))
     print("wrote %s" % dest)
+    print("wrote %s" % build_control_defects(
+        os.path.join(args.out, "QSP-0043_Training_Rev4.docx")))
+    print("wrote %s" % build_control_clean(
+        os.path.join(args.out, "QSP-0044_Internal_Audit_Rev2.docx")))
     print("planted defects:")
     for p in PLANTED:
         print("  - %s" % p)

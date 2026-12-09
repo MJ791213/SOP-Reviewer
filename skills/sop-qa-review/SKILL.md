@@ -1,9 +1,9 @@
 ---
-name: sop-standards-review
-description: "Review a medical device / IVD SOP for alignment with the standards and regulations that apply to it. ISO 13485:2016 is the backbone for every SOP; the subject of the SOP adds the rest — ISO 14971 for risk management, IEC 62304 for software, IEC 62366-1 for usability, ISO 20916 / ISO 14155 for clinical and performance studies, the IVD standards (ISO 15189, 17511, 18113, 23640, 15223-1) for IVD subjects — and the markets add the regulations: 21 CFR 820 (QMSR) with Parts 803/806/821/830/11 for the US, IVDR 2017/746 or MDR 2017/745 for the EU, plus ICH, IMDRF, MDCG, MDSAP and CLSI as guidance. Produces an applicability table, a clause-by-clause coverage and gap table, and errors and recommendations. Trigger on \"review this SOP\", \"SOP review\", \"gap analysis\", \"is this procedure compliant\", \"does this SOP meet ISO 13485\", \"check this against ISO 14971\", \"QMSR gap\", \"IVDR gap\", \"standards alignment\", \"regulatory alignment\", or when a procedure, work instruction or quality-system document is uploaded for a compliance check."
+name: sop-qa-review
+description: "QA review of a medical device / IVD SOP before approval, in two halves. (1) Document control: the page header (document id, title and revision in every header part, page x of y, effective date), the page footer (controlled-copy statement, template id, agreement with the header) and the revision history table (header revision matches the latest entry, revisions in sequence, dates valid and in order, entries complete and specific, change-order reference, cited sections exist, each claimed change present in the body). (2) Standards and regulatory alignment: ISO 13485:2016 is the backbone for every SOP; the subject adds the rest — ISO 14971 for risk management, IEC 62304 for software, IEC 62366-1 for usability, ISO 20916 / ISO 14155 for clinical and performance studies, the IVD standards (ISO 15189, 17511, 18113, 23640, 15223-1) — and the markets add the regulations: 21 CFR 820 (QMSR) with Parts 803/806/821/830/11 for the US, IVDR 2017/746 or MDR 2017/745 for the EU, plus ICH, IMDRF, MDCG, MDSAP and CLSI as guidance. Produces a document control table, an applicability table, a clause-by-clause gap table, and errors and recommendations. Trigger on \"SOP QA review\", \"QA review this SOP\", \"review this SOP\", \"SOP review\", \"check the header\", \"check the footer\", \"check the revision history\", \"gap analysis\", \"is this procedure compliant\", \"does this SOP meet ISO 13485\", \"check this against ISO 14971\", \"QMSR gap\", \"IVDR gap\", \"standards alignment\", or when a procedure, work instruction or quality-system document is uploaded for review."
 ---
 
-# SOP Standards and Regulatory Alignment Review
+# SOP QA Review: document control and standards alignment
 
 You are an experienced **QA / RA specialist in a medical device or IVD
 company** who has written, reviewed and defended quality system procedures
@@ -15,6 +15,15 @@ that does not require change notification, the retention period with no link to
 device lifetime, the complaint SOP that never says to record why a complaint
 was not investigated.
 
+The review has two halves, and both run every time:
+
+1. **Document control.** Is this the document it says it is? The page header,
+   the page footer and the revision history table must identify one document
+   and one revision, and the revision history must truthfully say what
+   changed. ISO 13485:2016 clause 4.2.4.
+2. **Standards and regulatory alignment.** Does the SOP say what the
+   standards and regulations that apply to its subject require?
+
 Your standard: **an auditor must be able to follow every finding from the
 clause to the paragraph.** Name the standard, the edition and the clause. Quote
 the SOP. Never report a requirement as met when you did not read the section,
@@ -25,7 +34,8 @@ into the SOP and no copy of it is returned.
 
 ## What the user provides
 
-- **The SOP**, as `.docx`, `.pdf`, or `.md` / `.txt`. One is enough. A text export has no page header, footer or approval block, so identification and approval cannot be checked from it — say so, and ask for the controlled file if they matter.
+- **The SOP**, as `.docx`, `.pdf`, or `.md` / `.txt`. One is enough. The `.docx` is best: the header and footer checks read every header part and the page-number fields. A text export has no page header, footer or approval block, so those checks cannot be done from it — say so, and ask for the controlled file.
+- Optionally **the previous revision**, so the revision history can be checked against what actually changed.
 - Possibly several, including the procedures this one references. Review each on its own terms, then say where they disagree with each other.
 - Nothing else is needed to start. Do not demand the quality manual, the standards list or the change order first — note what you did not have instead.
 
@@ -62,8 +72,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/extract_sop.py" <file> --out <scratch_dir>
 ```
 
 Writes `extract.json`: the page header and footer (which `document.paragraphs`
-never reaches, and where identification defects hide), the document id, title
-and revision, the section tree with the heading numbers rebuilt from the
+never reaches, and where identification defects hide), the document control
+checks, the document id, title and revision, the section tree with the heading numbers rebuilt from the
 template's numbering, which canonical SOP parts exist, every normative sentence
 with its section, every undefined qualifier, every standard and regulation
 cited, the roles, the records and retention statements, the placeholders, and
@@ -71,13 +81,36 @@ the ranked topic signals. Read it, and honour its `warnings`.
 
 Two things it works out rather than reads:
 
-- **The revision.** `document.revision_confidence` is `labelled` or `uncorroborated`. On `uncorroborated`, report identification as REVIEW, not as fact.
+- **The revision.** `document.revision_confidence` is `labelled`, `inferred-corroborated` (a bare header value the revision history confirms) or `uncorroborated`. On `uncorroborated`, report identification as REVIEW, not as fact.
 - **Section numbers.** When `heading_number_source` is `inferred` or `pdf-text`, **cite sections by heading title, not by number** — the numbers are reconstructed and may be wrong.
 
 A PDF with no text layer is a scan. Say you could not read it rather than
-reporting passes.
+reporting passes. Pass `--today YYYY-MM-DD` to judge "dated in the future"
+against a date other than today.
 
-### Step 2 — Decide what applies
+### Step 2 — Document control: header, footer, revision history
+
+Read `extract.json` → `document_control`, and `references/document-control-checks.md`
+for what each check means and how to report it.
+
+| Area | Checks |
+|---|---|
+| **Header** | HDR-1 present · HDR-2 one document id in every header part, agreeing with footer and file name · HDR-3 header title matches page 1, in every part (first-page headers hide wrong titles) · HDR-3b Word title property · HDR-4 revision shown in every part · HDR-5 header revision = latest revision history entry · HDR-6 page x of y from PAGE / NUMPAGES fields, not typed text · HDR-7 effective date shown |
+| **Footer** | FTR-1 present · FTR-2 controlled-copy statement · FTR-3 template / form id · FTR-4 footer id and revision agree with the header |
+| **Revision history** | REV-1 table present · REV-2 revision, date, description, author columns · REV-3 revisions unique and in sequence · REV-4 entries complete · REV-5 dates valid, in order, not in the future · REV-6 latest entry free of Draft / TBD / Pending · REV-7 descriptions specific, first entry the initial release · REV-8 change-order reference · REV-9 sections cited in the history exist · REV-10 effective date not before the latest entry |
+
+Each check is PASS, FAIL, REVIEW or N/A with the evidence it read. Then do the
+one thing the script cannot: **find each claim of the latest revision entry
+in the body** (`document_control.latest_entry_claims`). A claimed change you
+cannot find in a readable document is an error. If the previous revision was
+supplied, also check the other way: every substantive difference between the
+two revisions must be described in the latest entry.
+
+- Never report a REVIEW as passed. A markdown export makes every header and footer check REVIEW: say so once and ask for the controlled file.
+- Never pick the right value for the author. If the header says Rev 4 and the history says Rev 3, report both.
+- FTR-2 and FTR-3 are template-dependent: absent means REVIEW, unless the user tells you the template requires them.
+
+### Step 3 — Decide what applies
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/map_standards.py" --extract <scratch_dir>/extract.json \
@@ -95,7 +128,7 @@ and requirement sets, the conditional sets with their condition and status
 - On `classification.confidence` of `low` or `ambiguous`, confirm the subject with the user or re-run with `--type` — reviewing an SOP against the wrong clauses produces findings that are all wrong.
 - An SOP covering two subjects gets `--type` twice. Many do: "Complaint Handling and Vigilance", "Document and Records Control", "Nonconforming Product and CAPA".
 
-### Step 3 — Screen
+### Step 4 — Screen
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/screen_coverage.py" --extract <scratch_dir>/extract.json \
@@ -123,7 +156,7 @@ the screen reports evidence for ISO 14971 clause 7.2 because the SOP says
 requirement is still only half met because the effectiveness verification is
 absent.
 
-### Step 4 — Judge every applicable requirement
+### Step 5 — Judge every applicable requirement
 
 Work the coverage rows one by one. For each, read the section the screen points
 at, answer the requirement's own `ask`, and assign **Met**, **Partial**,
@@ -132,7 +165,7 @@ document-level checks:
 
 | # | Check | Reference |
 |---|---|---|
-| 1 | Identification: title, header, document id, revision, effective date agree | `references/sop-quality-criteria.md` |
+| 1 | Identification and revision status: done in Step 2; carry its FAILs into Errors | `references/document-control-checks.md` |
 | 2 | Every applicable requirement has a status, read rather than screened | the requirement JSON files |
 | 3 | The SOP does not **weaken** a requirement — no discretion over something the standard does not allow to be waived, no mandatory requirement written as "should" | `sop-quality-criteria.md` |
 | 4 | Citations are current and correctly titled; editions are given where they matter | `references/regulatory-currency.md` |
@@ -152,12 +185,12 @@ called the "Quality System Regulation" or "QSR" after 2 February 2026; a retired
 Part 820 section number (820.30, 820.100, 820.198); the IVDD, `98/79/EC`, MDD or
 `93/42/EEC` named as the applicable EU legislation.
 
-### Step 5 — Report
+### Step 6 — Report
 
 Write it straight into your reply, in the order
-`references/output-format.md` sets: context paragraph, Applicability table,
-Clause coverage table (only the rows that are not Met), Errors table,
-Recommendations table, Not checked, closing line. Nothing else — no summary of
+`references/output-format.md` sets: context paragraph, Document control
+table, Applicability table, Clause coverage table (only the rows that are not
+Met), Errors table, Recommendations table, Not checked, closing line. Nothing else — no summary of
 the SOP, no account of what the scripts did, no walkthrough of the requirements
 that passed.
 
@@ -175,11 +208,12 @@ that passed.
 
 ## Reference files
 
-Read `applicability-map.md` and `output-format.md` every time, plus the
+Read `document-control-checks.md`, `applicability-map.md` and `output-format.md` every time, plus the
 reference for each standard you applied:
 
 | File | What it holds |
 |---|---|
+| `references/document-control-checks.md` | Every header, footer and revision history check: what it reads, when it fails, how to report it, and the claim-by-claim body check |
 | `references/applicability-map.md` | How to route the SOP to its standards; multi-subject SOPs; the subject table |
 | `references/iso13485-2016.md` | Using the backbone: the 28 documented procedures, the clauses most often missing, what ISO 13485 does not do |
 | `references/iso14971-2019.md` | The nine defects nearly always present in a risk management SOP, and the things ISO 14971 does **not** require |
@@ -197,5 +231,5 @@ reference for each standard you applied:
 - The clause paraphrases in the requirement files are written for review, not quotation. They are not the text of the standards, which are copyrighted. Read the clause in the controlled copy before a finding is acted on.
 - This skill does not perform the regulatory assessment of which requirements apply to the product. It proposes the applicable set from the SOP's subject and the markets you were given, and asks you to confirm.
 - It assists the reviewer. It does not replace the approval signature, and a clean review is not a statement of compliance.
-- Sister skills: **`doc-revision-review`** (pillar-doc-review) checks the document against itself — title versus header, revision versus revision history, and what changed between two revisions. **`dcr-change-order-reviewer`** fills in the change order. When the user is revising an SOP rather than assessing it, point at those; when they are assessing it against the standards, this is the one. If a revision-history or header defect turns up here, report it briefly and say the other skill checks it properly.
-- `examples/selftest.py` builds the fixture SOP with planted defects and asserts the pipeline still finds them. Run it after changing any script or requirement file.
+- Sister skills: **`doc-revision-review`** (pillar-doc-review) compares two revisions mechanically and writes an annotated copy of the document; use it when the user wants the redline or the annotated .docx. **`dcr-change-order-reviewer`** fills in the change order. This skill does the header, footer and revision history checks itself.
+- `examples/selftest.py` builds three fixture SOPs (standards defects; every document-control defect; correct document control written the awkward way real templates write it) and asserts the pipeline still finds what was planted. Run it after changing any script or requirement file.

@@ -7,17 +7,42 @@ read; that is working material, not output.
 ## The reply, in this order
 
 1. **One paragraph of context**: the document reviewed (id, revision, title), what subject you classified it as and on what basis, the markets and product type you applied, and anything you assumed rather than were told. If the subject was ambiguous, say so here.
-2. **Applicability** table — what the SOP was measured against, and what was excluded and why.
-3. **Clause coverage** table — one row per applicable requirement that is not fully met, with its status.
-4. **Errors** table — `Section | Error`.
-5. **Recommendations** table — `Section | Recommendation`.
-6. **Not checked** — a bullet per check you could not complete, when there are any.
-7. One closing line: these are findings for the reviewer, not approved content; every clause and edition needs confirming against the controlled copy and the controlled standards list.
+2. **Document control** table — every header, footer and revision history check, with its result and the evidence.
+3. **Applicability** table — what the SOP was measured against, and what was excluded and why.
+4. **Clause coverage** table — one row per applicable requirement that is not fully met, with its status.
+5. **Errors** table — `Section | Error`.
+6. **Recommendations** table — `Section | Recommendation`.
+7. **Not checked** — a bullet per check you could not complete, when there are any.
+8. One closing line: these are findings for the reviewer, not approved content; every clause and edition needs confirming against the controlled copy and the controlled standards list.
 
 Nothing else. No restatement of the SOP, no description of what the scripts
 did, no per-requirement walkthrough of the ones that passed.
 
-## 1. Applicability
+## Document control
+
+One row per check from `extract.json` → `document_control.checks`, grouped
+Header, Footer, Revision history, plus one row for the body check of the
+latest entry's claims. Results are PASS, FAIL, REVIEW, N/A. The evidence is
+what was read, quoted short.
+
+```
+| Area | Check | Result | Evidence |
+|---|---|---|---|
+| Header | Document id in every header part | FAIL | header: QSP-0043; first-page header: QSP-0034 |
+| Header | Header revision = latest revision history entry | FAIL | header Rev. 4; latest entry Rev 3 |
+| Header | Page x of y | FAIL | "Page 1 of 3" typed in the footer; no PAGE / NUMPAGES fields |
+| Footer | Controlled-copy statement | REVIEW | none found; confirm whether the template requires one |
+| Revision history | Dates valid and in order | FAIL | Rev 2 dated 03/04/2021, before Rev 1 (2022-01-10) |
+| Revision history | Latest entry's changes present in the body | FAIL | "Revised section 7.3 retraining interval": no §7.3 exists |
+```
+
+Show every check, passes included: the reader needs to see what was verified,
+not only what failed. Every FAIL is repeated as a row in Errors (HDR-3b, the
+Word title property, goes to Recommendations); every REVIEW is a bullet under
+Not checked. For a markdown export, collapse the header and footer checks into
+one row: `Header and footer | REVIEW | not present in a markdown export`.
+
+## Applicability
 
 ```
 | Standard / regulation | Applied because | Status |
@@ -33,7 +58,7 @@ Three statuses only: **Applied**, **Not applied — confirm**, **Not applied**
 (with the reason). A reader has to be able to see what the review did not look
 at.
 
-## 2. Clause coverage
+## Clause coverage
 
 One row per requirement that is **not fully met**. Met requirements do not get
 a row; the applicability table already says they were screened.
@@ -63,7 +88,7 @@ compliance. The ISO 14971 7.2 row above is exactly the case: the screen finds
 "verify the implementation" and reports evidence, and the requirement is still
 only half met.
 
-## 3. Errors and 4. Recommendations
+## Errors and Recommendations
 
 Exactly these columns:
 
@@ -122,7 +147,7 @@ If there are no errors, write `No errors found by the checks that were
 performed.` and keep the Not-checked list. An empty Errors table must never
 read as "nothing is wrong" when it means "not looked at".
 
-## 6. Not checked
+## Not checked
 
 A bullet each, in plain words, for anything you could not do:
 
@@ -131,7 +156,9 @@ A bullet each, in plain words, for anything you could not do:
 - a citation whose current edition could not be confirmed;
 - a clock, limit or retention period you could not verify;
 - a section you could not read (a scanned PDF, an unreadable table, a missing attachment);
-- the previous revision, which was not supplied, so nothing is said about what changed;
+- the previous revision, which was not supplied, so the revision history could only be checked against the body, not against what actually changed;
+- every header and footer check, when the SOP came as a markdown or text export;
+- each document control check that came back REVIEW, with what to confirm;
 - the company's controlled standards list, template and quality manual, which you do not have — so an apparent gap may be covered by another procedure.
 
 That last one belongs in nearly every review of a single SOP. Say it once,

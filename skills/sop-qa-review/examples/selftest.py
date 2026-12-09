@@ -3,8 +3,10 @@
 
     python3 examples/selftest.py [--keep]
 
-Builds the fixture SOP (make_fixture.py), runs extract -> map -> screen, and
-asserts the baseline in expected-findings.md: every planted defect visible,
+Builds the fixture SOPs (make_fixture.py), runs extract -> map -> screen, and
+asserts the baseline in expected-findings.md: the header, footer and revision
+history checks finding every planted document-control defect and raising no
+false ones, every planted defect visible,
 the source file untouched, the scripts refusing rather than guessing on bad
 input, and the data files internally consistent.
 
@@ -112,9 +114,9 @@ def test_data_files():
 
 def test_skill_files():
     skill_md = open(os.path.join(SKILL, "SKILL.md")).read()
-    check("SKILL.md has frontmatter name", "name: sop-standards-review" in skill_md)
+    check("SKILL.md has frontmatter name", "name: sop-qa-review" in skill_md)
     check("SKILL.md has a description", "description:" in skill_md)
-    for ref in ("applicability-map", "iso13485-2016", "iso14971-2019", "us-qmsr",
+    for ref in ("document-control-checks", "applicability-map", "iso13485-2016", "iso14971-2019", "us-qmsr",
                 "eu-ivdr-mdr", "iec-ich-imdrf", "ivd-and-lab-standards",
                 "regulatory-currency", "sop-quality-criteria", "output-format"):
         path = os.path.join(SKILL, "references", ref + ".md")
@@ -135,6 +137,97 @@ def test_running_lines():
     check("pdf: page-number footer family found", any("Page" in f for f in foot), str(foot))
     check("pdf: body text is not treated as running", not any("body" in h for h in head + foot))
     check("pdf: single page has no running lines", running_lines(["only one page"]) == ([], []))
+
+
+def control(extract):
+    return {c["id"]: c for c in extract["document_control"]["checks"]}
+
+
+def test_document_control(work):
+    """Header, footer and revision history checks on the two control fixtures."""
+    sys.path.insert(0, SCRIPTS)
+    from doc_control import parse_date
+
+    import datetime
+    check("dates: ISO", parse_date("2025-06-30") == (datetime.date(2025, 6, 30), False))
+    check("dates: 12-Mar-2023", parse_date("12-Mar-2023") == (datetime.date(2023, 3, 12), False))
+    check("dates: March 12, 2023", parse_date("March 12, 2023")[0] == datetime.date(2023, 3, 12))
+    check("dates: 25/12/2024 read day-first", parse_date("25/12/2024") ==
+          (datetime.date(2024, 12, 25), False))
+    check("dates: 03/04/2021 flagged ambiguous", parse_date("03/04/2021")[1] is True)
+    check("dates: 'Pending approval' is not a date", parse_date("Pending approval")[0] is None)
+
+    # ------------------------------------------------ QSP-0043: every defect
+    out = os.path.join(work, "c43")
+    run([os.path.join(SCRIPTS, "extract_sop.py"),
+         os.path.join(work, "QSP-0043_Training_Rev4.docx"), "--out", out,
+         "--today", "2026-12-09"])
+    c = control(json.load(open(os.path.join(out, "extract.json"))))
+    expect = {
+        "HDR-1": "PASS", "HDR-2": "FAIL", "HDR-3": "FAIL", "HDR-3b": "FAIL",
+        "HDR-4": "PASS", "HDR-5": "FAIL", "HDR-6": "FAIL", "HDR-7": "PASS",
+        "FTR-1": "PASS", "FTR-2": "REVIEW", "FTR-3": "REVIEW", "FTR-4": "FAIL",
+        "REV-1": "PASS", "REV-2": "PASS", "REV-3": "FAIL", "REV-4": "PASS",
+        "REV-5": "FAIL", "REV-6": "PASS", "REV-7": "REVIEW", "REV-8": "FAIL",
+        "REV-9": "FAIL", "REV-10": "FAIL",
+    }
+    for cid, result in expect.items():
+        got = c.get(cid, {}).get("result")
+        check("control QSP-0043: %s is %s" % (cid, result), got == result,
+              "%s: %s" % (got, c.get(cid)))
+    check("control QSP-0043: both header ids quoted",
+          "QSP-0034" in str(c["HDR-2"]) and "QSP-0043" in str(c["HDR-2"]))
+    check("control QSP-0043: first-page header title named",
+          "Equipment Calibration" in str(c["HDR-3"]["evidence"]))
+    check("control QSP-0043: header Rev 4 vs latest Rev 3",
+          c["HDR-5"].get("header_revision") == "4" and c["HDR-5"].get("history_latest") == "3",
+          str(c["HDR-5"]))
+    check("control QSP-0043: latest is the highest revision, not the last row",
+          c["HDR-5"].get("history_latest") == "3")
+    check("control QSP-0043: typed page number quoted", "Page 1 of 3" in c["HDR-6"]["note"])
+    check("control QSP-0043: footer revision conflict named",
+          "footer ['3']" in c["FTR-4"]["note"], c["FTR-4"].get("note"))
+    note5 = c["REV-5"]["note"]
+    check("control QSP-0043: date before an earlier revision", "before Rev 1" in note5, note5)
+    check("control QSP-0043: future date against --today", "after today (2026-12-09)" in note5,
+          note5)
+    check("control QSP-0043: ambiguous date flagged", "03/04/2021" in note5 and
+          "day/month" in note5, note5)
+    check("control QSP-0043: vague description quoted", "Updated." in str(c["REV-7"]), str(c["REV-7"]))
+    check("control QSP-0043: missing section 7.3 named", "7.3" in str(c["REV-9"]["evidence"]))
+    ex43 = json.load(open(os.path.join(out, "extract.json")))
+    claims = ex43["document_control"]["latest_entry_claims"]
+    check("control QSP-0043: latest claim listed for the body check",
+          claims and claims[0]["sections_cited"] == ["7.3"]
+          and claims[0]["sections_exist"] is False, str(claims))
+
+    # ------------------------------------- QSP-0044: correct, awkwardly written
+    out = os.path.join(work, "c44")
+    run([os.path.join(SCRIPTS, "extract_sop.py"),
+         os.path.join(work, "QSP-0044_Internal_Audit_Rev2.docx"), "--out", out,
+         "--today", "2026-12-09"])
+    ex44 = json.load(open(os.path.join(out, "extract.json")))
+    c = control(ex44)
+    fails = [k for k, v in c.items() if v["result"] == "FAIL"]
+    check("control QSP-0044: no false FAIL", not fails,
+          str({k: c[k] for k in fails}))
+    check("control QSP-0044: bare header revision corroborated",
+          c["HDR-4"]["result"] == "PASS" and c["HDR-4"].get("confidence") == "inferred-corroborated",
+          str(c["HDR-4"]))
+    check("control QSP-0044: page-field cell '1' not read as the revision",
+          ex44["document"]["revision"] == "2", str(ex44["document"]))
+    check("control QSP-0044: template 'Rev 5' not read as the document revision",
+          ex44["document"]["revision"] != "5")
+    check("control QSP-0044: template id not read as a second document id",
+          c["HDR-2"]["result"] == "PASS", str(c["HDR-2"]))
+    check("control QSP-0044: PAGE/NUMPAGES fields recognised", c["HDR-6"]["result"] == "PASS",
+          str(c["HDR-6"]))
+    check("control QSP-0044: controlled-copy statement found", c["FTR-2"]["result"] == "PASS")
+    check("control QSP-0044: template id found", c["FTR-3"]["result"] == "PASS" and
+          "FRM-0001" in str(c["FTR-3"]["evidence"]))
+    check("control QSP-0044: 'Change Order' column recognised", c["REV-8"]["result"] == "PASS",
+          str(c["REV-8"]))
+    check("control QSP-0044: 12-Mar-2023 read", c["REV-5"]["result"] == "PASS", str(c["REV-5"]))
 
 
 def main():
@@ -166,6 +259,18 @@ def main():
         check("extract: title read", "Risk Management" in (doc["title"] or ""), str(doc["title"]))
         check("extract: effective date from the footer",
               (doc["effective_date"] or "").startswith("2025-12"), str(doc["effective_date"]))
+
+        c = control(ex)
+        check("control QSP-0042: no FAIL on a correctly controlled document",
+              not [k for k, v in c.items() if v["result"] == "FAIL"],
+              str({k: v for k, v in c.items() if v["result"] == "FAIL"}))
+        check("control QSP-0042: header revision = latest entry",
+              c["HDR-5"]["result"] == "PASS" and c["HDR-5"].get("exact_match") is True)
+        check("control QSP-0042: missing page fields is REVIEW, not PASS",
+              c["HDR-6"]["result"] == "REVIEW", str(c["HDR-6"]))
+        check("control QSP-0042: DCR on latest entry", c["REV-8"]["result"] == "PASS")
+        check("control QSP-0042: claim cites §5.4, which exists",
+              ex["document_control"]["latest_entry_claims"][0]["sections_exist"] is True)
 
         parts = ex["canonical_parts"]
         for part in ("purpose", "scope", "definitions", "responsibilities", "procedure",
@@ -399,6 +504,22 @@ def main():
               mx["normative"]["counts"]["may"] == 0, str(mx["normative"]["counts"]))
         check("vague: 'promptly' flagged", any(v["term"] == "promptly"
                                                for v in mx["vague_terms"]))
+
+        c = control(mx)
+        hf = [k for k in c if k.startswith(("HDR", "FTR"))]
+        check("markdown: every header/footer check is REVIEW, never PASS",
+              hf and all(c[k]["result"] == "REVIEW" for k in hf),
+              str({k: c[k]["result"] for k in hf}))
+        check("markdown: revision history still checked from the body",
+              c["REV-1"]["result"] == "PASS", str(c["REV-1"]))
+        check("markdown: 'Draft' is not a revision", c["REV-3"]["result"] == "FAIL",
+              str(c["REV-3"]))
+        check("markdown: 'Pending approval' is not a date", c["REV-5"]["result"] == "FAIL",
+              str(c["REV-5"]))
+        check("markdown: draft latest entry cannot be approved",
+              c["REV-6"]["result"] == "FAIL", str(c["REV-6"]))
+
+        test_document_control(work)
 
         check("source file still untouched at the end", sha(sop) == before)
     finally:

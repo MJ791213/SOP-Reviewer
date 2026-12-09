@@ -1,16 +1,27 @@
-# SOP Reviewer — standards and regulatory alignment
+# SOP Reviewer — SOP QA review
 
-A Claude Code plugin that reviews a medical device / IVD **SOP** against the
-standards and regulations that actually apply to it.
+A Claude Code plugin that gives a medical device / IVD **SOP** a QA review
+before approval: its document control, and its alignment with the standards
+and regulations that actually apply to it.
 
 ## What it does
 
-`sop-standards-review` acts as a QA / RA specialist and answers two questions:
+`sop-qa-review` acts as a QA / RA specialist and answers three questions:
 
-1. **What is this SOP measured against?** ISO 13485:2016 is the backbone for
+1. **Is this the document it says it is?** The page header, the page footer
+   and the revision history table are checked against each other and against
+   the body. Every header part (first-page headers included) must carry the
+   same document id, title and revision. The header revision must match the
+   latest revision history entry. Page x of y must come from fields, not
+   typed text. The footer must agree with the header and carry the
+   controlled-copy statement and template id. The revision history entries
+   must be in sequence, dated in order, complete, free of Draft / TBD /
+   Pending, and carry a change-order reference. Each change the latest entry
+   claims must be present in the body. ISO 13485:2016 clause 4.2.4.
+2. **What is this SOP measured against?** ISO 13485:2016 is the backbone for
    every SOP. The subject of the SOP adds the rest, and the markets add the
    regulations.
-2. **Does it meet them, clause by clause?** Every applicable requirement gets a
+3. **Does it meet them, clause by clause?** Every applicable requirement gets a
    status — Met, Partial, Not addressed, Conflict or Not checked — with the
    section and the sentence behind it.
 
@@ -28,8 +39,9 @@ method validation, stability, clinical performance studies and cybersecurity.
 Each carries its ISO 13485 clauses, its extra standards, and the defect that
 subject is known for.
 
-The output is **tables in the reply**: an applicability table (including what
-was *not* applied and why), a clause coverage table, an Errors table, a
+The output is **tables in the reply**: a document control table (every
+header, footer and revision history check with its result and evidence), an
+applicability table (including what was *not* applied and why), a clause coverage table, an Errors table, a
 Recommendations table, and an explicit Not-checked list. No file is produced
 and the SOP is never modified.
 
@@ -46,12 +58,17 @@ and the SOP is never modified.
 Then upload an SOP and ask for a review, or invoke it directly:
 
 ```
-/sop-reviewer:sop-standards-review
+/sop-reviewer:sop-qa-review
 ```
 
 ## Use
 
-Upload the SOP (`.docx`, `.pdf`, or a `.md` / `.txt` export) and say which markets it covers. The review
+Upload the SOP and say which markets it covers. A `.docx` gives the fullest
+document control check, because every header part and the page-number fields
+can be read. A `.pdf` is checked from the text repeated on every page. A
+`.md` / `.txt` export has no header or footer at all, so only the revision
+history can be checked. Add the previous revision to have the revision
+history checked against what actually changed. The review
 is better for knowing four things, and will ask or state its assumption for
 each: the SOP's subject, the markets, whether the product is an IVD or a
 device, and whether the records are electronic.
@@ -80,15 +97,17 @@ python3 scripts/map_standards.py --list-types
 .claude-plugin/
   plugin.json                      plugin manifest
   marketplace.json                 marketplace manifest
-skills/sop-standards-review/
+skills/sop-qa-review/
   SKILL.md                         the review workflow
   scripts/
     docx_common.py                 shared .docx traversal (headers, heading numbers, tables)
     extract_sop.py                 header/title/revision, section tree, normative sentences,
                                    vague terms, citations, roles, records, topic signals
+    doc_control.py                 header, footer and revision history checks (HDR/FTR/REV)
     map_standards.py               subject -> applicable standards; conditional sets by market
     screen_coverage.py             keyword/phrase screen of every applicable requirement
   references/
+    document-control-checks.md     every header / footer / revision history check, and how to report it
     applicability-map.md           how to route an SOP to its standards
     iso13485-2016.md               the 28 documented procedures; the clauses most often missing
     iso14971-2019.md               the nine defects always present; what 14971 does NOT require
@@ -109,8 +128,9 @@ skills/sop-standards-review/
       iec62304.json                16 requirements, clauses 4-9
       sop-structure.json           18 SOP quality criteria
   examples/
-    make_fixture.py                a risk management SOP with 13 planted defects
-    selftest.py                    asserts the whole pipeline (1505 assertions)
+    make_fixture.py                a risk management SOP with 13 planted defects, plus two
+                                   document-control fixtures (every defect; none, written awkwardly)
+    selftest.py                    asserts the whole pipeline (1567 assertions)
     expected-findings.md           the worked example review, and the format to follow
 ```
 
@@ -129,10 +149,14 @@ claude plugin validate .
 Run the self-test after changing any script or data file:
 
 ```bash
-cd skills/sop-standards-review && python3 examples/selftest.py
+cd skills/sop-qa-review && python3 examples/selftest.py
 ```
 
-It makes 1505 assertions. It checks the data files against each other (every
+It makes 1567 assertions. It checks the document control checks (every
+planted header, footer and revision history defect found; no false FAIL on a
+correct document whose revision is a bare header cell beside a page-number
+field and whose footer names a template; every header check REVIEW, never
+PASS, on a markdown export), the data files against each other (every
 subject's clauses exist in the ISO 13485 set, every `sop_types` value is a real
 subject, requirement ids are unique, keywords are usable), the extractor
 (header revision, canonical parts, citations with editions, placeholders, vague
@@ -145,7 +169,7 @@ requirements set aside rather than dropped), and that the scripts refuse rather
 than guess on bad input and never touch the source file.
 
 ```bash
-cd skills/sop-standards-review && python3 examples/selftest.py --keep
+cd skills/sop-qa-review && python3 examples/selftest.py --keep
 ```
 
 keeps the generated files to look at.
@@ -170,10 +194,7 @@ Requires `python-docx`; PDF input also needs `pdfplumber`.
 
 | Skill | Question it answers |
 |---|---|
-| **`sop-standards-review`** (this one) | Does this SOP say what the standards and regulations require? |
-| **`doc-revision-review`** (pillar-doc-review) | Does this document agree with itself — title versus header, revision versus revision history — and what changed between two revisions? |
+| **`sop-qa-review`** (this one) | Is this SOP correctly identified and revision-controlled, and does it say what the standards and regulations require? |
+| **`doc-revision-review`** (pillar-doc-review) | What exactly changed between two revisions, written as an annotated copy of the document? |
 | **`dcr-change-order-reviewer`** | What goes in the change order for this change? |
 | **`label-spec-review`** | Does this label specification match its artwork and the ISO 15223-1 symbols? |
-
-Use this one to assess an SOP against the standards; use `doc-revision-review`
-when revising it.

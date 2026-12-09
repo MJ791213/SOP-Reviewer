@@ -20,7 +20,7 @@ flowchart — is a recommendation.
 
 | Part | Error if |
 |---|---|
-| Identification (number, title, revision, date, header) | A page cannot be identified, or the header disagrees with the body. |
+| Identification (number, title, revision, date, header, footer) | A page cannot be identified, or the header disagrees with the body. Checked in detail by HDR-1 to HDR-7 and FTR-1 to FTR-4: see `document-control-checks.md`. |
 | Purpose | Absent, or so vague the SOP's own scope cannot be derived. |
 | Scope | Absent, or it is unclear which products, sites or activities are bound. An exclusion of a clause with no justification is an error (ISO 13485 4.2.2). |
 | Responsibilities | A step requires approval and no role is named; or the approver is the performer where the standard requires independence. |
@@ -30,7 +30,7 @@ flowchart — is a recommendation.
 | Records | The SOP creates records and never says which, where or for how long. |
 | Forms | A step requires a form that does not exist or has no controlled number. |
 | Training | Absent where the activity plainly requires qualified personnel. |
-| Revision history | Absent, or the header revision does not match its latest row. |
+| Revision history | Absent, or the header revision does not match its latest row, or an entry claims a change the body does not contain. Checked in detail by REV-1 to REV-10 and the claim-by-claim body check: see `document-control-checks.md`. |
 | Approval | No evidence of approval before issue; no effective date. |
 | Safety | Hazardous work with no precautions, PPE or disposal requirements. |
 

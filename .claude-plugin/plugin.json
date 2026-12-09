@@ -1,7 +1,7 @@
 {
   "name": "sop-reviewer",
-  "description": "Review a medical device / IVD SOP for alignment with the standards and regulations that apply to it: ISO 13485:2016 as the backbone, plus ISO 14971, the US QMSR, IVDR/MDR, IEC, ICH, IMDRF and the IVD-specific standards, selected by what the SOP is about.",
-  "version": "0.1.0",
+  "description": "QA review of a medical device / IVD SOP: document control (page header, page footer, revision history table) and alignment with the standards and regulations that apply to it \u2014 ISO 13485:2016 as the backbone, plus ISO 14971, the US QMSR, IVDR/MDR, IEC, ICH, IMDRF and the IVD-specific standards, selected by what the SOP is about.",
+  "version": "0.2.0",
   "author": {
     "name": "MJ791213"
   },
@@ -18,6 +18,8 @@
     "qmsr",
     "ivdr",
     "gap-analysis",
-    "regulatory-compliance"
+    "regulatory-compliance",
+    "document-control",
+    "revision-history"
   ]
 }
