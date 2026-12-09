@@ -25,7 +25,7 @@ into the SOP and no copy of it is returned.
 
 ## What the user provides
 
-- **The SOP**, as `.docx` or `.pdf`. One is enough.
+- **The SOP**, as `.docx`, `.pdf`, or `.md` / `.txt`. One is enough. A text export has no page header, footer or approval block, so identification and approval cannot be checked from it — say so, and ask for the controlled file if they matter.
 - Possibly several, including the procedures this one references. Review each on its own terms, then say where they disagree with each other.
 - Nothing else is needed to start. Do not demand the quality manual, the standards list or the change order first — note what you did not have instead.
 

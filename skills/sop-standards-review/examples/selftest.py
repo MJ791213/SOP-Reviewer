@@ -341,12 +341,64 @@ def main():
                     os.path.join(work, "nope.docx"), "--out", work], expect_fail=True)
         check("extract: missing file is refused", proc.returncode != 0)
 
-        txt = os.path.join(work, "notes.txt")
+        txt = os.path.join(work, "notes.rtf")
         open(txt, "w").write("not a document")
         proc = run([os.path.join(SCRIPTS, "extract_sop.py"), txt, "--out", work],
                    expect_fail=True)
         check("extract: unsupported file type is refused", proc.returncode != 0)
-        check("extract: refusal names the supported types", ".docx" in proc.stderr)
+        check("extract: refusal names the supported types",
+              ".docx" in proc.stderr and ".md" in proc.stderr, proc.stderr)
+
+        # --------------------------------------------- markdown / text input
+        md = os.path.join(work, "SOP-0099_MDR_Reporting.md")
+        open(md, "w").write(
+            "## 1.0 Purpose and Scope\n\n"
+            "This procedure defines how events are assessed for reportability under "
+            "21 CFR Part 803.\n\n"
+            "## 2.0 Responsibilities\n\n"
+            "| Activity | Regulatory | Quality |\n|---|---|---|\n"
+            "| Assess reportability | Accountable | Responsible |\n\n"
+            "## 3.0 Reportability\n\n"
+            "3.1 Assess whether the device **may have caused or contributed** to a death.\n\n"
+            "3.2 Escalate promptly to Regulatory.\n\n"
+            "## 4.0 Position\n\n"
+            "| Measure | Value |\n|---|---|\n"
+            "| MDRs filed | Pending verification |\n\n"
+            "[NEEDS INFORMATION: What are the verified MDR counts, and what period "
+            "do those figures cover? (position)]\n\n"
+            "## 5.0 Revision History\n\n"
+            "| Rev | Date |\n|---|---|\n| Draft | Pending approval |\n")
+        run([os.path.join(SCRIPTS, "extract_sop.py"), md, "--out", work])
+        mx = json.load(open(os.path.join(work, "extract.json")))
+        check("markdown: read as markdown", mx["format"] == "markdown", mx["format"])
+        check("markdown: headings become numbered sections",
+              [s["number"] for s in mx["sections"] if s["number"]] ==
+              ["1.0", "2.0", "3.0", "4.0", "5.0"],
+              str([s["number"] for s in mx["sections"]]))
+        check("markdown: tables read as tables, not prose",
+              any(s["tables"] and s["tables"][0][0][0] == "Activity" for s in mx["sections"]),
+              str([s["tables"] for s in mx["sections"]][:3]))
+        check("markdown: bold markup stripped from quoted text",
+              "**" not in " ".join(s["text"] for s in mx["sections"]))
+        check("markdown: document id taken from the file name",
+              mx["document"]["doc_id"] == "SOP-0099", str(mx["document"]["doc_ids"]))
+        check("markdown: file name named as the id's source",
+              bool(mx["document"]["doc_ids"])
+              and mx["document"]["doc_ids"][0]["found_in"] == "file name",
+              str(mx["document"]["doc_ids"]))
+        check("markdown: warns that header and approval cannot be checked",
+              any("no page header" in w for w in mx["warnings"]), str(mx["warnings"]))
+        ph = {p["value"].lower() for p in mx["placeholders"]}
+        check("markdown: [NEEDS INFORMATION: ...] caught as a placeholder",
+              any(v.startswith("[needs information") for v in ph), str(ph))
+        check("markdown: 'Pending verification' caught as a placeholder",
+              "pending verification" in ph, str(ph))
+        check("markdown: 'Pending approval' caught as a placeholder",
+              "pending approval" in ph, str(ph))
+        check("normative: 'may have caused or contributed' is not counted as permission",
+              mx["normative"]["counts"]["may"] == 0, str(mx["normative"]["counts"]))
+        check("vague: 'promptly' flagged", any(v["term"] == "promptly"
+                                               for v in mx["vague_terms"]))
 
         check("source file still untouched at the end", sha(sop) == before)
     finally:

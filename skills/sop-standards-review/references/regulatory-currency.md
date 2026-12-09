@@ -11,7 +11,13 @@
 > invent an edition year, and never report a standard as superseded on the
 > strength of this file alone.
 
-Rows marked **2026-12-09** were verified for this skill. Rows marked
+Rows marked **2026-12-09** were verified for this skill.
+
+**How to confirm a US citation from a cloud session:** the eCFR API returns the
+current full text of a part, and needs a compression header —
+`curl -sSL --compressed "https://www.ecfr.gov/api/versioner/v1/full/<YYYY-MM-DD>/title-21.xml?part=803"`.
+The host has to be allowed by the session's network policy; some fetch tools
+resolve DNS outside the proxy and fail even when `curl` succeeds. Rows marked
 **2026-11-13** are carried forward from the `pillar-doc-review` register and
 were not re-checked here.
 
@@ -40,7 +46,8 @@ were not re-checked here.
 |---|---|---|---|---|---|
 | 21 CFR Part 820 | **Quality Management System Regulation (QMSR)**, effective **2 February 2026** | "Quality System Regulation" / "QSR" as the title; retired sections 820.30, 820.40, 820.100, 820.180, 820.198 and the rest of the old subpart structure | Final rule published 2 February 2024 (89 FR 7496). Incorporates ISO 13485:2016 and ISO 9000:2015 clause 3 by reference. Active sections: 820.1, 820.3, 820.7, 820.10, 820.35, 820.45; others reserved. **Sub-paragraph letters inside 820.35 and 820.45 not verified against eCFR — check before citing one.** | High (sections, date, incorporation); Medium (internal lettering) | 2026-12-09 |
 | QSIT | Retired with the QMSR | "QSIT" as the current inspection method | Inspections follow a compliance programme instead; secondary sources give 7382.845 / 7382.850. **Confirm the programme number before citing it.** | Medium | 2026-11-13 |
-| 21 CFR 803, 806, 821, 830 | Current | — | Still apply alongside the QMSR; 820.10 says so. Individual section content **unverified** — check eCFR. | Unverified | — |
+| 21 CFR 803 | Current (79 FR 8846, 2014, as amended) | — | Content of 803.12, 803.17, 803.18, 803.20(c), 803.50, 803.53 and 803.56 verified against the eCFR full text; summarised in `us-qmsr.md`. 803.58 is stayed indefinitely. | High | 2026-12-09 |
+| 21 CFR 806, 821, 830 | Current | — | Still apply alongside the QMSR; 820.10 says so. Individual section content **unverified** — check eCFR. | Unverified | — |
 | 21 CFR 11 | Current | — | **Unverified.** | Unverified | — |
 | 21 CFR 809.10 | Current (IVD labelling) | — | **Unverified**; the February 2026 technical amendments touched neighbouring parts. | Unverified | — |
 

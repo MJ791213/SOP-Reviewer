@@ -125,7 +125,14 @@ CITATION_PATTERNS = [
 PLACEHOLDER_RE = re.compile(
     r"(\bTBD\b|\bTBC\b|\bXXX+\b|\bTO BE (?:DETERMINED|DEFINED|CONFIRMED|ADDED)\b|"
     r"\bINSERT\s+(?:TEXT|DATE|NAME|HERE)\b|\bPLACEHOLDER\b|\bLOREM IPSUM\b|"
-    r"\[\s*\?+\s*\]|\?\?\?+|<<[^>]{0,40}>>|\bDRAFT\b)",
+    r"\[\s*\?+\s*\]|\?\?\?+|<<[^>]{0,40}>>|\bDRAFT\b|"
+    # Template and generator markers: "[NEEDS INFORMATION: ...]", "[INSERT ...]",
+    # "Pending verification", "Pending approval", "Pending assignment".
+    # Matched on the opening marker alone: a generator's question inside the
+    # brackets often ends in "?", which splits the sentence before the "]".
+    r"\[\s*(?:NEEDS?|INSERT|ADD|CONFIRM|VERIFY|TODO|FIXME)\b[^\]\n]{0,80}|"
+    r"\bPending\s+(?:verification|approval|assignment|confirmation|review|input)\b|"
+    r"\bTODO\b|\bFIXME\b)",
     re.I,
 )
 
@@ -349,6 +356,95 @@ def read_pdf(path):
 
 
 # --------------------------------------------------------------------------
+# .md / .txt
+# --------------------------------------------------------------------------
+
+MD_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
+MD_TABLE_ROW_RE = re.compile(r"^\s*\|(.+)\|\s*$")
+MD_TABLE_RULE_RE = re.compile(r"^\s*\|[\s:\-\|]+\|\s*$")
+
+
+def strip_md(text):
+    """Drop the markup that would otherwise end up quoted in a finding."""
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    t = re.sub(r"(?<!\w)[*_](\S.*?\S)[*_](?!\w)", r"\1", t)
+    t = re.sub(r"`([^`]+)`", r"\1", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    t = re.sub(r"^\s*[-*+]\s+", "", t)
+    t = re.sub(r"^\s*>\s?", "", t)
+    return normalise(t)
+
+
+def read_markdown(path):
+    """An SOP pasted or exported as markdown or plain text.
+
+    No page header exists in such a file, so document identification has to
+    come from the body and from the file name, and the review has to say so:
+    a markdown export cannot evidence what the controlled document's header
+    says. Markdown tables are read as tables, so a responsibility matrix or a
+    records table is not flattened into prose.
+    """
+    lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    sections = []
+    current = {"number": None, "heading": "(front matter)", "title": "(front matter)",
+               "level": 0, "number_source": "markdown", "paragraphs": [], "tables": []}
+    title_paragraph = None
+    pending_table = []
+
+    def flush_table():
+        if len(pending_table) >= 1:
+            current["tables"].append([list(r) for r in pending_table])
+        del pending_table[:]
+
+    for raw in lines:
+        line = raw.rstrip()
+        if MD_TABLE_RULE_RE.match(line):
+            continue
+        m_tbl = MD_TABLE_ROW_RE.match(line)
+        if m_tbl:
+            cells = [strip_md(c) for c in m_tbl.group(1).split("|")]
+            pending_table.append(cells)
+            continue
+        if pending_table:
+            flush_table()
+        m = MD_HEADING_RE.match(line)
+        if m:
+            hashes, text = m.group(1), strip_md(m.group(2))
+            sections.append(current)
+            num = HEADING_NUM_RE.match(text)
+            if num:
+                number, inner = num.group(1), num.group(2)
+            else:
+                number, inner = None, text
+            level = len(hashes)
+            if level == 1 and number is None and title_paragraph is None:
+                title_paragraph = inner
+            current = {"number": number, "heading": text, "title": inner,
+                       "level": level, "number_source": "markdown" if number else None,
+                       "paragraphs": [], "tables": []}
+            continue
+        text = strip_md(line)
+        if text:
+            current["paragraphs"].append(text)
+    if pending_table:
+        flush_table()
+    sections.append(current)
+
+    # The file name often carries the only document id a markdown export has.
+    stem = os.path.splitext(os.path.basename(path))[0]
+    return {
+        "format": "markdown",
+        "headers": [],
+        "footers": [],
+        "sections": sections,
+        "title_paragraph": title_paragraph,
+        "core_title": None,
+        "heading_number_source": "markdown",
+        "filename_hint": stem,
+    }
+
+
+# --------------------------------------------------------------------------
 # Analysis
 # --------------------------------------------------------------------------
 
@@ -376,7 +472,13 @@ def identify_document(raw):
         front += "\n" + section_text(s)
 
     doc_ids, seen = [], set()
-    for blob, where in ((header_text, "header"), (front, "body"), (footer_text, "footer")):
+    hint = raw.get("filename_hint")
+    sources = [(header_text, "header"), (front, "body"), (footer_text, "footer")]
+    if hint:
+        # "SOP-0099_MDR_Reporting": the underscore is a word character, so the
+        # id's closing word boundary is never found unless it is split off.
+        sources.append((re.sub(r"[_.]+", " ", hint), "file name"))
+    for blob, where in sources:
         for m in DOC_ID_RE.finditer(blob or ""):
             key = m.group(0)
             if key not in seen:
@@ -454,6 +556,12 @@ def harvest_normative(sections):
         for sent in sentences(section_text(s)):
             for m in NORMATIVE_RE.finditer(sent):
                 word = m.group(1).lower()
+                # "may have caused or contributed" is the reporting threshold
+                # in 21 CFR 803 and the IVDR, not a permission. Counting it as
+                # "may" would make every vigilance SOP look permissive.
+                if word == "may" and re.match(r"\s+(?:have|not\s+have)\b",
+                                              sent[m.end():], re.I):
+                    continue
                 if word.startswith("is required") or word.startswith("are required"):
                     word = "must"
                 counts[word] = counts.get(word, 0) + 1
@@ -555,8 +663,10 @@ def main():
         raw = read_docx(path)
     elif ext == ".pdf":
         raw = read_pdf(path)
+    elif ext in (".md", ".markdown", ".txt"):
+        raw = read_markdown(path)
     else:
-        sys.exit("unsupported file type %r - give a .docx or a .pdf" % ext)
+        sys.exit("unsupported file type %r - give a .docx, a .pdf or a .md" % ext)
 
     warnings = []
     if raw.get("fatal"):
@@ -567,8 +677,17 @@ def main():
     type_map = json.load(open(TYPE_MAP))
 
     if not raw["headers"]:
-        warnings.append("No page header could be read. Document identification "
-                        "(check 1) cannot be completed from this file.")
+        if raw["format"] == "markdown":
+            warnings.append(
+                "This is a markdown or plain-text file, so it has no page header, "
+                "footer, approval block or page numbering to read. Document "
+                "identification, approval and the header/footer checks cannot be "
+                "performed on this file - say so rather than reporting them as "
+                "passed or failed, and ask for the controlled .docx or .pdf if they "
+                "matter.")
+        else:
+            warnings.append("No page header could be read. Document identification "
+                            "cannot be completed from this file.")
     if document["revision_confidence"] == "uncorroborated":
         warnings.append("The revision was inferred from a bare number in the page "
                         "header, not from a 'Rev.' label. Report it as REVIEW, not as fact.")

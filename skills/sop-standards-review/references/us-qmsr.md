@@ -61,6 +61,22 @@ against 820.45 specifically.
 | **21 CFR Part 11** | Electronic records and signatures | Only where records required by a predicate rule are kept or signed electronically and relied on in that form. |
 | **21 CFR 50 / 56 / 812** | Informed consent, IRB, IDE | Clinical and performance study SOPs. |
 
+### Part 803 — verified against the eCFR text, 2026-12-09
+
+| Section | What it requires of a manufacturer |
+|---|---|
+| **803.17** | Written MDR procedures for (a)(1) timely and effective identification, communication and evaluation of events; (a)(2) a standardized review process for deciding reportability; (a)(3) timely transmission of complete reports; (b)(1) records of the information evaluated; (b)(2) all reports submitted; (b)(4) systems ensuring access to information for timely follow-up and **FDA inspection**. ((b)(3) concerns annual reports, which manufacturers do not submit.) |
+| **803.50(a)** | Report **no later than 30 calendar days** after becoming aware of information that reasonably suggests a marketed device may have caused or contributed to a death or serious injury, or has malfunctioned and would be likely to cause or contribute to one if the malfunction recurred. |
+| **803.50(b)(3)** | Investigate each event and evaluate its cause. Where a report is incomplete, **state why, and the steps taken to obtain the information**. |
+| **803.53** | A 5-day report **no later than 5 work days** after becoming aware that **(a)** a reportable event necessitates remedial action to prevent an unreasonable risk of substantial harm to the public health — awareness may come from any information, **including trend analysis** — or **(b) FDA has made a written request**. After a written request, all subsequent events of the same nature involving substantially similar devices are 5-day reported for the period FDA specifies, without further request. |
+| **803.56** | Supplemental or follow-up reports **within 30 calendar days** of receiving the new information; marked as supplemental, carrying the identification numbers of the report being updated, containing only new, changed or corrected information. |
+| **803.18** | MDR event files holding the deliberations and decision-making for both reportable **and non-reportable** determinations, copies of all reports, and **copies of FDA's electronic acknowledgments**; authorized FDA employees may access, copy and verify them. Manufacturer retention: **2 years from the date of the event or the expected life of the device, whichever is greater**, continuing after the device is no longer distributed. |
+| **803.20(c)(2)** | An event need not be reported where information would lead a **person qualified to make a medical judgment** (physicians, nurses, risk managers, biomedical engineers) reasonably to conclude the device did not cause or contribute, or that a malfunction would not be likely to; the information that person used must be kept in the MDR event file. |
+| **803.12(a)** | Initial and supplemental reports are submitted **electronically**. |
+| **803.58** | Foreign manufacturers' US agents — **stayed indefinitely**; do not cite it as in force. |
+
+The two gaps found most often against this table: the **FDA written request** 5-day trigger is missing (SOPs list only remedial action), and supplemental reports have **no 30-day clock**.
+
 **Never state a reporting clock from memory.** The 30-day and 5-day MDR
 timeframes, the 806 window and the IVDR timeframes are the single most
 error-prone numbers in a QMS SOP, and they are also the easiest for an SOP

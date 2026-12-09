@@ -51,7 +51,7 @@ Then upload an SOP and ask for a review, or invoke it directly:
 
 ## Use
 
-Upload the SOP (`.docx` or `.pdf`) and say which markets it covers. The review
+Upload the SOP (`.docx`, `.pdf`, or a `.md` / `.txt` export) and say which markets it covers. The review
 is better for knowing four things, and will ask or state its assumption for
 each: the SOP's subject, the markets, whether the product is an IVD or a
 device, and whether the records are electronic.
@@ -110,7 +110,7 @@ skills/sop-standards-review/
       sop-structure.json           18 SOP quality criteria
   examples/
     make_fixture.py                a risk management SOP with 13 planted defects
-    selftest.py                    asserts the whole pipeline (1493 assertions)
+    selftest.py                    asserts the whole pipeline (1505 assertions)
     expected-findings.md           the worked example review, and the format to follow
 ```
 
@@ -132,7 +132,7 @@ Run the self-test after changing any script or data file:
 cd skills/sop-standards-review && python3 examples/selftest.py
 ```
 
-It makes 1493 assertions. It checks the data files against each other (every
+It makes 1505 assertions. It checks the data files against each other (every
 subject's clauses exist in the ISO 13485 set, every `sop_types` value is a real
 subject, requirement ids are unique, keywords are usable), the extractor
 (header revision, canonical parts, citations with editions, placeholders, vague

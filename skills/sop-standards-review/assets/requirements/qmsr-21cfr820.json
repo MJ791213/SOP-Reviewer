@@ -128,7 +128,7 @@
       "id": "803",
       "clause": "21 CFR 803",
       "name": "Medical Device Reporting (related part)",
-      "intent": "Manufacturer reporting of deaths, serious injuries and malfunctions to FDA, with the reporting clocks, the eMDR submission route, the MDR event files and the written MDR procedures required by the part. ISO 13485 8.2.3 requires a procedure; Part 803 sets the US content and clocks.",
+      "intent": "Verified against the eCFR text on 2026-12-09. 803.17: written MDR procedures covering (a)(1) timely and effective identification, communication and evaluation of events, (a)(2) a standardized review process for deciding reportability, (a)(3) timely transmission of complete reports, and (b) documentation and recordkeeping for the information evaluated, all reports submitted, and (b)(4) systems that ensure access to information for timely follow-up and FDA inspection. 803.50(a): report no later than 30 calendar days after becoming aware of information reasonably suggesting the device may have caused or contributed to a death or serious injury, or malfunctioned in a way likely to cause or contribute to one if it recurred. 803.50(b)(3): investigate each event and evaluate its cause; if information is incomplete, state why and the steps taken to obtain it. 803.53: a 5-day report no later than 5 work days after becoming aware that (a) a reportable event necessitates remedial action to prevent an unreasonable risk of substantial harm to the public health (awareness may come from trend analysis), or (b) FDA has made a written request - after which all subsequent events of the same nature involving substantially similar devices are 5-day reported for the period FDA specifies, without further request. 803.56: supplemental reports within 30 calendar days of receiving the new information, identified as supplemental, carrying the identification numbers of the report updated, and containing only new, changed or corrected information. 803.18: MDR event files containing the deliberations and decision-making for reportable AND non-reportable determinations, copies of all reports, and copies of FDA's electronic acknowledgments; FDA access to copy and verify; for a manufacturer, retention of 2 years from the date of the event or the expected life of the device, whichever is greater, continuing after distribution ends. 803.20(c)(2): an event need not be reported where information would lead a person qualified to make a medical judgment (physicians, nurses, risk managers, biomedical engineers) reasonably to conclude the device did not cause or contribute - and the information that person used must be kept in the MDR event file. 803.12(a): manufacturers must submit initial and supplemental reports electronically.",
       "documented_procedure": true,
       "records_required": true,
       "keywords": [
@@ -141,14 +141,23 @@
         "malfunction",
         "mdr event file",
         "written mdr procedure",
-        "baseline report"
+        "baseline report",
+        "written request",
+        "supplemental report",
+        "mdr event file",
+        "expected life of the device",
+        "qualified to make a medical judgment",
+        "remedial action",
+        "trend analysis",
+        "acknowledgment"
       ],
-      "ask": "Does the reporting SOP cite Part 803 for the US clocks and the MDR event file, and are the clocks confirmed against the current part rather than copied from an old SOP?",
+      "ask": "Does the SOP state BOTH 5-work-day triggers (remedial action, and an FDA written request), the 30-calendar-day supplemental clock and content, the 803.18(c) retention rule, FDA access to the event file, and who is qualified to make a non-reportable medical judgment?",
       "sop_types": [
         "vigilance-reporting",
         "complaint-handling",
         "post-market-surveillance"
-      ]
+      ],
+      "verified": "2026-12-09 against eCFR Title 21 Part 803 (API full text)"
     },
     {
       "id": "806",
