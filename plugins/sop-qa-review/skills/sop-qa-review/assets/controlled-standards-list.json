@@ -1,16 +1,1743 @@
 {
-  "schema": "controlled-standards-list/1",
-  "name": "Pillar Biosciences controlled standards list",
-  "status": "NOT PROVIDED",
-  "source_document": null,
-  "source_revision": null,
-  "loaded": null,
-  "how_to_fill": "Replace 'entries' with the rows of Pillar's controlled list of applicable standards and regulations, or pass the list file to check_citations.py with --controlled-list. One entry per standard or regulation: designation without the year, the edition Pillar works to, the title, and status (active / withdrawn). Set source_document and source_revision to the list's own document number and revision, and status to PROVIDED.",
-  "example_entry": {
-    "designation": "ISO 13485",
-    "edition": "2016",
-    "title": "Medical devices - Quality management systems - Requirements for regulatory purposes",
-    "status": "active"
+ "schema": "controlled-standards-list/2",
+ "name": "Pillar Biosciences controlled standards list",
+ "status": "PROVIDED",
+ "source_document": "FM-4.2.4-02 - STANDARDS LOG",
+ "source_revision": "9",
+ "source_date": "2026-09-21",
+ "entries": [
+  {
+   "line": "1",
+   "as_listed": "ANSI / AAMI HE75",
+   "title": "Human factors engineering – Design of medical devices",
+   "edition": "2025",
+   "editions": [
+    "2025"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2025",
+   "status": "active",
+   "category": "Usability and HF",
+   "notes": null,
+   "designation": "ANSI/AAMI HE75",
+   "kind": "other"
   },
-  "entries": []
+  {
+   "line": "2",
+   "as_listed": "ANSI / AAMI / IEC 62304",
+   "title": "Medical device software – Software life cycle processes",
+   "edition": "2006",
+   "editions": [
+    "2006"
+   ],
+   "amendments": [
+    "A1:2016"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2006 and A1:2016",
+   "status": "active",
+   "category": "Software",
+   "notes": null,
+   "designation": "IEC 62304",
+   "kind": "standard"
+  },
+  {
+   "line": "3",
+   "as_listed": "ANSI / AAMI / IEC 62366-1",
+   "title": "Medical devices – Part 1: Application of usability engineering to medical devices",
+   "edition": "2015",
+   "editions": [
+    "2015"
+   ],
+   "amendments": [
+    "AMD1:2020"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2015(R2021)+AMD1:2020",
+   "status": "active",
+   "category": "Usability and HF",
+   "notes": null,
+   "designation": "IEC 62366-1",
+   "kind": "standard"
+  },
+  {
+   "line": "4",
+   "as_listed": "ANSI / AAMI / ISO 15223-2",
+   "title": "Medical devices - Symbols to be used with medical device labels, labeling, and information to be supplied - Part 2: Symbol development, selection and validation",
+   "edition": "2010",
+   "editions": [
+    "2010"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2010(R2016)",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": null,
+   "designation": "ISO 15223-2",
+   "kind": "standard"
+  },
+  {
+   "line": "5",
+   "as_listed": "ANSI / AAMI / ISO (EN) 15223-1",
+   "title": "Medical devices - Symbols to be used with medical device labels, labeling and information to be supplied - Part 1: General requirements",
+   "edition": "2022",
+   "editions": [
+    "2022",
+    "2021"
+   ],
+   "amendments": [
+    "A1:2025"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2022; (EN) 2021+A1:2025",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": "Amd 1:2025 changes EC REP symbol to region-agnostic EU REP. Transition by June 2031. Update labels/IFUs.",
+   "designation": "ISO 15223-1",
+   "kind": "standard",
+   "aliases": [
+    "EN 15223-1"
+   ]
+  },
+  {
+   "line": "6",
+   "as_listed": "ANSI / ASSP Z9.5",
+   "title": "Laboratory Ventilation",
+   "edition": "2022",
+   "editions": [
+    "2022"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2022",
+   "status": "active",
+   "category": "Ventilation",
+   "notes": null,
+   "designation": "ANSI/ASSP Z9.5",
+   "kind": "other"
+  },
+  {
+   "line": "7",
+   "as_listed": "ASTM D4169-23e1",
+   "title": "Standard Practice for Performance Testing of Shipping Containers and systems",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2023",
+   "status": "active",
+   "category": "Shipping",
+   "notes": null,
+   "designation": "ASTM D4169",
+   "kind": "standard"
+  },
+  {
+   "line": "8",
+   "as_listed": "CLSI EP05",
+   "title": "Evaluation of Precision of Quantitative Measurement Procedures",
+   "edition": "2025",
+   "editions": [
+    "2025"
+   ],
+   "amendments": [],
+   "edition_ordinal": 4,
+   "edition_text": "4th ed. 2025",
+   "status": "active",
+   "category": "Quantitative Measurement Procedures",
+   "notes": null,
+   "designation": "CLSI EP05",
+   "kind": "standard"
+  },
+  {
+   "line": "9",
+   "as_listed": "CLSI EP12",
+   "title": "User Protocol for Evaluation of Qualitative Test Performance",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": 3,
+   "edition_text": "3rd ed. 2023",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI EP12",
+   "kind": "standard"
+  },
+  {
+   "line": "10",
+   "as_listed": "CLSI EP 17",
+   "title": "Evaluation of Detection Capability for Clinical Laboratory Measurement Procedures; Approved Guideline_Second Edition",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI EP17",
+   "kind": "standard"
+  },
+  {
+   "line": "11",
+   "as_listed": "CLSI EP25",
+   "title": "Evaluation of Stability of In Vitro Diagnostic Reagents; Approved Guideline",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": 2,
+   "edition_text": "2nd ed. 2023",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI EP25",
+   "kind": "standard"
+  },
+  {
+   "line": "12",
+   "as_listed": "CLSI MM01",
+   "title": "Molecular Methods for clinical genetics and oncology testing;approved guideline_Third Edition",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": 4,
+   "edition_text": "4th ed. 2023",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI MM01",
+   "kind": "standard"
+  },
+  {
+   "line": "13",
+   "as_listed": "CLSI MM09",
+   "title": "Nucleic Acid sequencing methods in diagnostic laboratory medicine; Approoved Guideline_Second Edition",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": 3,
+   "edition_text": "3rd ed. 2023",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI MM09",
+   "kind": "standard"
+  },
+  {
+   "line": "14",
+   "as_listed": "CLSI MM13",
+   "title": "Collection, Transport, Preparation, and Storage of Specimens for Molecular Methods",
+   "edition": "2020",
+   "editions": [
+    "2020"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2020",
+   "status": "active",
+   "category": "Specimens Management for Molecular Methods",
+   "notes": null,
+   "designation": "CLSI MM13",
+   "kind": "standard"
+  },
+  {
+   "line": "15",
+   "as_listed": "CLSI MM 23",
+   "title": "Molecular Diagnostic Methods for Solid Tumors (Nonhematological Neoplasms)_First Edition",
+   "edition": "2025",
+   "editions": [
+    "2025"
+   ],
+   "amendments": [],
+   "edition_ordinal": 2,
+   "edition_text": "2nd ed. 2025",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "CLSI MM23",
+   "kind": "standard"
+  },
+  {
+   "line": "17",
+   "as_listed": "EN 13975",
+   "title": "Sampling procedures used for acceptance testing of in vitro diagnostic medical devices - statistical aspects",
+   "edition": "2003",
+   "editions": [
+    "2003"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2003",
+   "status": "active",
+   "category": "Statistics and Sampling",
+   "notes": null,
+   "designation": "EN 13975",
+   "kind": "standard"
+  },
+  {
+   "line": "18",
+   "as_listed": "EN 62366-1",
+   "title": "Medical devices — Part 1: Application of usability engineering to medical devices",
+   "edition": "2015",
+   "editions": [
+    "2015"
+   ],
+   "amendments": [
+    "A1:2020"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2015+A1:2020",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": "EN 62366-1",
+   "kind": "standard"
+  },
+  {
+   "line": "19",
+   "as_listed": "European Commission EudraLex Volume 4",
+   "title": "EU guidelines for good manufacturing practice for medicinal products for human and veterinary use",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current web guidance",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "EUROPEAN COMMISSION EUDRALEX VOLUME 4",
+   "kind": "other"
+  },
+  {
+   "line": "20",
+   "as_listed": "European Regulation IVDR 2017/746",
+   "title": "REGULATION (EU) 2017/746 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL on in vitro diagnostic medical devices and repealing Directive 98/79/EC and Commission Decision 2010/227/EU",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "active",
+   "category": "European Regulations for Medical Devices",
+   "notes": "2024 Amendment (2024/1860)",
+   "designation": "IVDR",
+   "kind": "standard"
+  },
+  {
+   "line": "21",
+   "as_listed": "European Regulation Directive 98/79/EC / IVDD",
+   "title": "Directive 98/79/EC of the European Parliament and of the Council of 27 October 1998 on in vitro diagnostic medical devices",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "1998",
+   "status": "legacy",
+   "category": "European Directive for Medical Devices",
+   "notes": "Legacy",
+   "designation": "IVDD",
+   "kind": "standard"
+  },
+  {
+   "line": "22",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Risk Management Cybersecurity Report",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "23",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Recommended Content and Format of Non-Clinical Bench Performance Testing Information in Premarket Submissions",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2023",
+   "status": "active",
+   "category": "Formatting of protocol and reports",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "24",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Factors to Consider When Making Benefit-Risk Determinations in Medical Device Premarket Approval and De Novo Classifications",
+   "edition": "2020",
+   "editions": [
+    "2020"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2020",
+   "status": "active",
+   "category": "Risk management summary report",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "25",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Acceptance and Filing Reviews for Premarket Approval Applications (PMAs)",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2019",
+   "status": "active",
+   "category": "FDA PMA and Supplement Submissions",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "26",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Software as a Medical Device (SaMD): Clinical Evaluation",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "legacy",
+   "category": "Legacy; FDA withdraw on 2026",
+   "notes": "Legacy",
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "27",
+   "as_listed": "FDA Guidance N/A",
+   "title": "In Vitro Companion Diagnostic Devices",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Development guidance",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "28",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Distribution of In Vitro Diagnostic Products Labeled for Research Use Only or Investigational Use Only",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "29",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Guidance on Informed Consent for In Vitro Diagnostic Device Studies Using Leftover Human Specimens that are Not Individually Identifiable",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Use of remnant samples in studies",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "30",
+   "as_listed": "FDA Guidance N/A",
+   "title": "General Principles of Software Validation; Final Guidance for Industry and FDA Staff",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2024",
+   "status": "active",
+   "category": "Verification and Validation protocols and reports",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "31",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Guidance for the Content of Premarket Submissions for Software Contained in Medical Devices",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2023",
+   "status": "active",
+   "category": "FDA PMA and Supplement Submissions",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "32",
+   "as_listed": "FDA Guidance N/A",
+   "title": "PMA Guidance documents from the FDA website",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2023",
+   "status": "active",
+   "category": "FDA PMA and Supplement submissions",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "33",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Use of Public Human Genetic Variant Databases to Support Clinical Validity for Genetic and Genomic-Based IVDs",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Decision on use of variant databases",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "34",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Considerations for Design Development, and Analytical Validation of Next Generation Sequencing (NGS) – Based IVDs Intended to Aid in the Diagnosis of Suspected Germline Diseases",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Analytical validation studies",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "35",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Applying Human Factors and Usability Engineering to Medical Devices_Guidance for Industry and Food and Drug Adminitration Staff",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Usability protocols and reports",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "36",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Design Control Guidance For Medical Device Manufacturers",
+   "edition": "1997",
+   "editions": [
+    "1997"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "1997",
+   "status": "legacy",
+   "category": "Legacy: Withdrawn by FDA on February 2, 2026 (QMSR effective date).",
+   "notes": "Legacy; currently not active",
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "37",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Global Unique Device Identification Database (GUDID)",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Updated 2024-12-17",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "38",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Premarket Approval Application Modular Review",
+   "edition": "2025",
+   "editions": [
+    "2025"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Updated 2025",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "39",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Off-The-Shelf Software Use in Medical Devices",
+   "edition": "2023",
+   "editions": [
+    "2023"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2023",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "40",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Part 11, Electronic Records; Electronic Signatures - Scope and Application",
+   "edition": "2003",
+   "editions": [
+    "2003"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2003",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "41",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Medical Device Accessories - Describing Accessories and Classification Pathways",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "42",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Postmarket Surveillance Under Section 522 of the Federal Food, Drug, and Cosmetic Act",
+   "edition": "2022",
+   "editions": [
+    "2022"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2022",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "43",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Quality System Information for Certain Premarket Application Reviews",
+   "edition": "2003",
+   "editions": [
+    "2003"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2003",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "44",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Unique Device Identification_Convenience Kits",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2019",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "45",
+   "as_listed": "FDA Guidance N/A",
+   "title": "Unique Device Identifier System_Frequently Asked Questions Vol_1",
+   "edition": "2014",
+   "editions": [
+    "2014"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2014",
+   "status": "active",
+   "category": null,
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "46",
+   "as_listed": "FDA Guidance FDA-2015-D-5105",
+   "title": "Postmarket Management of Cybersecurity in Medical Devices",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current as of 2018/10/01",
+   "status": "active",
+   "category": "Postmarket Surviellance",
+   "notes": null,
+   "designation": null,
+   "kind": "guidance"
+  },
+  {
+   "line": "47",
+   "as_listed": "FDA Regulations 21 CFR 820",
+   "title": "Quality Management System Regulation (QMSR)",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current; effective 2026-02-02",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "21 CFR 820",
+   "kind": "standard"
+  },
+  {
+   "line": "48",
+   "as_listed": "FDA Regulations 21 CFR 803",
+   "title": "Medical Device Reporting",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current as of 20Mar 2026",
+   "status": "active",
+   "category": "Medical Device Reporting (US)",
+   "notes": null,
+   "designation": "21 CFR 803",
+   "kind": "standard"
+  },
+  {
+   "line": "49",
+   "as_listed": "FDA Regulations 21 CFR 806",
+   "title": "Medical Devices: Reports of Corrections and Removals",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current as of 20Mar 2026",
+   "status": "active",
+   "category": "Corrections and Removals (US)",
+   "notes": null,
+   "designation": "21 CFR 806",
+   "kind": "standard"
+  },
+  {
+   "line": "50",
+   "as_listed": "FDA Regulations 21 CFR 807",
+   "title": "Establishment Registration and Device Listing for Manufacturers and Initial Importers of Devices",
+   "edition": null,
+   "editions": [],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "Current as of 20Mar 2026",
+   "status": "active",
+   "category": "Registration Requirments (US)",
+   "notes": null,
+   "designation": "21 CFR 807",
+   "kind": "standard"
+  },
+  {
+   "line": "51",
+   "as_listed": "Guidance MEDDEV MEDDEV 2.1/6",
+   "title": "Qualification and classification of stand-alone software",
+   "edition": "2016",
+   "editions": [
+    "2016"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2016",
+   "status": "legacy",
+   "category": "Product development",
+   "notes": "Legacy: Developed under MDD; largely obsolete under EU MDR. Reference MDCG guidance as applicable.",
+   "designation": "MEDDEV 2.1/6",
+   "kind": "standard"
+  },
+  {
+   "line": "52",
+   "as_listed": "Guidance MEDDEV MEDDEV 2.7/1",
+   "title": "rev.4 Clinical evaluation: Guide for manufacturers and notified bodies",
+   "edition": "2016",
+   "editions": [
+    "2016"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2016",
+   "status": "active",
+   "category": "Evaluation design",
+   "notes": "Developed under MDD. Remains influential for CER methodology under MDR but should be used alongside MDCG 2020-5, 2020-6, and 2020-13.",
+   "designation": "MEDDEV 2.7/1",
+   "kind": "standard"
+  },
+  {
+   "line": "53",
+   "as_listed": "Guidance MEDDEV MEDDEV 2.14/3 rev.1",
+   "title": "Supply of instructions for use (IFU) and other information for in-vitro diagnostic (IVD) medical devices",
+   "edition": "2007",
+   "editions": [
+    "2007"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2007",
+   "status": "legacy",
+   "category": "Labeling requirements",
+   "notes": "Legacy: Developed under IVDD; largely obsolete under IVDR 2017/746. Reference MDCG guidance as applicable.",
+   "designation": "MEDDEV 2.14/3",
+   "kind": "standard"
+  },
+  {
+   "line": "54",
+   "as_listed": "ICH Q7",
+   "title": "ICH Harmonized tripartite guideline - Good Manufacturing Practice Guide for active pharmaceutical ingredients",
+   "edition": "2000",
+   "editions": [
+    "2000"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2000",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ICH Q7",
+   "kind": "standard"
+  },
+  {
+   "line": "55",
+   "as_listed": "IEC 62304",
+   "title": "Medical device software - software life-cycle processes",
+   "edition": "2006",
+   "editions": [
+    "2006"
+   ],
+   "amendments": [
+    "A1:2015"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2006+A1:2015",
+   "status": "active",
+   "category": "Software",
+   "notes": null,
+   "designation": "IEC 62304",
+   "kind": "standard"
+  },
+  {
+   "line": "56",
+   "as_listed": "IEC 82304-1",
+   "title": "Health software - Part : General requirements for product safety",
+   "edition": "2016",
+   "editions": [
+    "2016"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2016",
+   "status": "active",
+   "category": "Software",
+   "notes": null,
+   "designation": "IEC 82304-1",
+   "kind": "standard"
+  },
+  {
+   "line": "57",
+   "as_listed": "IEC / TR 62366-2",
+   "title": "Medical devices -- Part 2: Guidance on the application of usability engineering to medical devices",
+   "edition": "2016",
+   "editions": [
+    "2016"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2016",
+   "status": "active",
+   "category": "Usability and HF",
+   "notes": null,
+   "designation": "IEC/TR 62366-2",
+   "kind": "standard"
+  },
+  {
+   "line": "58",
+   "as_listed": "IEC / TR 80002-1",
+   "title": "Medical device software - Guidance on the application of ISO 14971 to medical device software",
+   "edition": "2009",
+   "editions": [
+    "2009"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2009",
+   "status": "active",
+   "category": "Risk Management",
+   "notes": null,
+   "designation": "IEC/TR 80002-1",
+   "kind": "standard"
+  },
+  {
+   "line": "59",
+   "as_listed": "IMDRF RPS WG/N13 FINAL:2024",
+   "title": "In Vitro Diagnostic Medical Device Market Authorization Table of Contents",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": 4,
+   "edition_text": "Edition 4 (2024)",
+   "status": "active",
+   "category": "Device",
+   "notes": null,
+   "designation": "IMDRF N13",
+   "kind": "standard"
+  },
+  {
+   "line": "60",
+   "as_listed": "IMDRF SaMD WG/N23FINAL:2015",
+   "title": "Software as a Medical Device (SaMD) Application of Quality",
+   "edition": "2015",
+   "editions": [
+    "2015"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2015",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "IMDRF N23",
+   "kind": "standard"
+  },
+  {
+   "line": "61",
+   "as_listed": "IMDRF SaMD WG/N41FINAL:2017",
+   "title": "Software as a Medical Device (SaMD): Clinical Evaluation",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "IMDRF N41",
+   "kind": "standard"
+  },
+  {
+   "line": "62",
+   "as_listed": "IMDRF N47, RPS WG/N13 FINAL:2024",
+   "title": "Essential Principles of Safety and Performance of Medical Devices and IVD Medical Devices",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": 4,
+   "edition_text": "Edition 4, 2024",
+   "status": "active",
+   "category": "Device",
+   "notes": null,
+   "designation": "IMDRF N47",
+   "kind": "standard"
+  },
+  {
+   "line": "63",
+   "as_listed": "IMDRF GRRP WG/N52 FINAL:2024",
+   "title": "Principles of Labelling for Medical Devices and IVD Medical Devices",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": 2,
+   "edition_text": "Edition 2 (2024)",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": null,
+   "designation": "IMDRF N52",
+   "kind": "standard"
+  },
+  {
+   "line": "64",
+   "as_listed": "IMDRF SG3/N17",
+   "title": "Quality management system - Medical devices - Guidence on the control of products and Services Obtained from Suppliers",
+   "edition": "2008",
+   "editions": [
+    "2008"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2008",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "GHTF SG3/N17",
+   "kind": "standard"
+  },
+  {
+   "line": "65",
+   "as_listed": "IMDRF SG3/N18",
+   "title": "Quality management system - Medical devices - Guidence on corrective action and preventive action and related QMS processes",
+   "edition": "2010",
+   "editions": [
+    "2010"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2010",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "GHTF SG3/N18",
+   "kind": "standard"
+  },
+  {
+   "line": "66",
+   "as_listed": "IMDRF SG3/N99-10",
+   "title": "Quality management systems - Process Validation Guidance",
+   "edition": "2004",
+   "editions": [
+    "2004"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2004",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "GHTF SG3/N99-10",
+   "kind": "standard"
+  },
+  {
+   "line": "67",
+   "as_listed": "IMDRF MDCE WG/N56FINAL:2019",
+   "title": "Clinical Evaluation",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2019",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "IMDRF N56",
+   "kind": "standard"
+  },
+  {
+   "line": "68",
+   "as_listed": "IMDRF MDCE WG/N57FINAL:2019",
+   "title": "Clinical Investigation",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2019",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "IMDRF N57",
+   "kind": "standard"
+  },
+  {
+   "line": "69",
+   "as_listed": "IMDRF MDCE WG/N65FINAL:2021",
+   "title": "Post-Market Clinical Follow-Up Studies",
+   "edition": "2021",
+   "editions": [
+    "2021"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2021",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "IMDRF N65",
+   "kind": "standard"
+  },
+  {
+   "line": "70",
+   "as_listed": "IMDRF SG5/N5",
+   "title": "Reportable Events During Pre-Market Clinical Investigations",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "GHTF SG5/N5",
+   "kind": "standard"
+  },
+  {
+   "line": "71",
+   "as_listed": "IMDRF SG5/N6",
+   "title": "Clinical Evidence for IVD medical devices – Key Definitions and Concepts",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "GHTF SG5/N6",
+   "kind": "standard"
+  },
+  {
+   "line": "72",
+   "as_listed": "IMDRF SG5/N7",
+   "title": "Scientific Validity Determination and Performance Evaluation",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "GHTF SG5/N7",
+   "kind": "standard"
+  },
+  {
+   "line": "73",
+   "as_listed": "IMDRF SG5/N8",
+   "title": "Clinical Performance Studies for In Vitro Diagnostic Medical Devices",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "active",
+   "category": "Clinical Considerations",
+   "notes": null,
+   "designation": "GHTF SG5/N8",
+   "kind": "standard"
+  },
+  {
+   "line": "74",
+   "as_listed": "IMDRF N68",
+   "title": "Essential Principles of Safety and Performance of Medical Devices",
+   "edition": "2012",
+   "editions": [
+    "2012"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2012",
+   "status": "legacy",
+   "category": "Devices safety and performance",
+   "notes": "Legacy: Superseded by N47 / RPS WG/N13 FINAL:2024 (see Line 62).",
+   "designation": "IMDRF N68",
+   "kind": "standard"
+  },
+  {
+   "line": "75",
+   "as_listed": "ISO 8601-1",
+   "title": "Date and time — Representations for information interchange — Part 1: Basic rules",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [
+    "Amd1:2022"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2019+Amd1:2022",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": null,
+   "designation": "ISO 8601-1",
+   "kind": "standard"
+  },
+  {
+   "line": "76",
+   "as_listed": "ISO 9000",
+   "title": "Quality management systems — Fundamentals and vocabulary",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 9000",
+   "kind": "standard"
+  },
+  {
+   "line": "77",
+   "as_listed": "ISO 9004",
+   "title": "Quality management — Quality of an organization — Guidance to achieve sustained success",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 9004",
+   "kind": "standard"
+  },
+  {
+   "line": "78",
+   "as_listed": "ISO 10004",
+   "title": "Quality management - Customer Satisfaction - guidelines for monitoring and measuring",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10004",
+   "kind": "standard"
+  },
+  {
+   "line": "79",
+   "as_listed": "ISO 10005",
+   "title": "Quality Management systems - Guidelines for quality plans",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10005",
+   "kind": "standard"
+  },
+  {
+   "line": "80",
+   "as_listed": "ISO 10007",
+   "title": "Quality Management systems - Guidelines for configuration management",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10007",
+   "kind": "standard"
+  },
+  {
+   "line": "81",
+   "as_listed": "ISO 10012",
+   "title": "Measurement management systems - Requirements for measurement processes and measuring equipment",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10012",
+   "kind": "standard"
+  },
+  {
+   "line": "82",
+   "as_listed": "ISO 10013",
+   "title": "Quality management systems — Guidance for documented information",
+   "edition": "2021",
+   "editions": [
+    "2021"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2021",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10013",
+   "kind": "standard"
+  },
+  {
+   "line": "83",
+   "as_listed": "ISO 10015",
+   "title": "Quality management — Guidelines for competence management and people development",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2019",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 10015",
+   "kind": "standard"
+  },
+  {
+   "line": "84",
+   "as_listed": "ISO 16269",
+   "title": "Statistical interpretation of data",
+   "edition": "2005",
+   "editions": [
+    "2005"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2005",
+   "status": "active",
+   "category": "Statistics and Sampling",
+   "notes": "ISO 16269-6:2014 (determination of statistical tolerance intervals); ISO 16269-4:2010 (Outlier); ISO 16269-7:2001 (Median)",
+   "designation": "ISO 16269",
+   "kind": "standard"
+  },
+  {
+   "line": "85",
+   "as_listed": "ISO 19011",
+   "title": "Guidelines for auditing management systems",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Auditing",
+   "notes": null,
+   "designation": "ISO 19011",
+   "kind": "standard"
+  },
+  {
+   "line": "86",
+   "as_listed": "ISO 16142-2",
+   "title": "Medical device - Recognized essential principles of safety and performance of medical devices_Part 2_General essential principles and additional specific essential principles for all IVD medical devices and guidance on the selection of standards",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "legacy",
+   "category": "Device",
+   "notes": "Lagacy  as ISO 16142-2:2017 ( was formally withdrawn on August 18, 2023",
+   "designation": "ISO 16142-2",
+   "kind": "standard"
+  },
+  {
+   "line": "87",
+   "as_listed": "ISO 2859-1",
+   "title": "Sampling procedures for inspection by attributes — Part 1",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Statistics and Sampling",
+   "notes": null,
+   "designation": "ISO 2859-1",
+   "kind": "standard"
+  },
+  {
+   "line": "88",
+   "as_listed": "ISO (EN) 14971",
+   "title": "international standard for applying risk management to medical devices",
+   "edition": "2019",
+   "editions": [
+    "2019"
+   ],
+   "amendments": [
+    "A11:2021"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2019; (EN: 2019+A11:2021)",
+   "status": "active",
+   "category": "Risk Management",
+   "notes": null,
+   "designation": "ISO 14971",
+   "kind": "standard",
+   "aliases": [
+    "EN 14971"
+   ]
+  },
+  {
+   "line": "89",
+   "as_listed": "ISO (EN) 13485",
+   "title": "Medical Devices – Quality management systems – Requirements for regulatory purposes",
+   "edition": "2016",
+   "editions": [
+    "2016"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2016",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO 13485",
+   "kind": "standard",
+   "aliases": [
+    "EN 13485"
+   ]
+  },
+  {
+   "line": "90",
+   "as_listed": "ISO (EN) 23640",
+   "title": "In vitro diagnostic medical devices - Evaluation of stability of in vitro diagnostic reagents",
+   "edition": "2011",
+   "editions": [
+    "2011",
+    "2015"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2011; (EN) 2015",
+   "status": "active",
+   "category": "Chemistry",
+   "notes": null,
+   "designation": "ISO 23640",
+   "kind": "standard",
+   "aliases": [
+    "EN 23640"
+   ]
+  },
+  {
+   "line": "91",
+   "as_listed": "ISO (EN) 13612",
+   "title": "Performance evaluation of in vitro diagnostic medical devices",
+   "edition": "2002",
+   "editions": [
+    "2002"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2002",
+   "status": "active",
+   "category": "Performance evaluation of IVD",
+   "notes": null,
+   "designation": "ISO 13612",
+   "kind": "standard",
+   "aliases": [
+    "EN 13612"
+   ]
+  },
+  {
+   "line": "92",
+   "as_listed": "ISO (EN) 15223-1",
+   "title": "Medical devices. Symbols to Be Used with Medical Device Labels, Labelling and Information to Be Supplied. General requirements",
+   "edition": "2021",
+   "editions": [
+    "2021"
+   ],
+   "amendments": [
+    "A1:2025"
+   ],
+   "edition_ordinal": null,
+   "edition_text": "2021+A1:2025; (EN) 2021+A1:2025",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": "Amd 1:2025 — EC REP symbol updated to EU REP (region-agnostic). 5-year transition period to June 2031.",
+   "designation": "ISO 15223-1",
+   "kind": "standard",
+   "aliases": [
+    "EN 15223-1"
+   ]
+  },
+  {
+   "line": "93",
+   "as_listed": "ISO / IEC 17025",
+   "title": "General requirements for the competance of testing and calibration laboratories",
+   "edition": "2017",
+   "editions": [
+    "2017"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2017",
+   "status": "active",
+   "category": "Laboratory",
+   "notes": null,
+   "designation": "ISO/IEC 17025",
+   "kind": "standard"
+  },
+  {
+   "line": "94",
+   "as_listed": "ISO / IEC / IEEE 29148",
+   "title": "Systems and software engineering — Life cycle processes — Requirements engineering",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": null,
+   "designation": "ISO/IEC/IEEE 29148",
+   "kind": "standard"
+  },
+  {
+   "line": "95",
+   "as_listed": "ISO / IEC / IEEE 90003",
+   "title": "Software engineering - guidelines for the application of ISO 9001:2015 to computer software",
+   "edition": "2018",
+   "editions": [
+    "2018"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2018",
+   "status": "active",
+   "category": "Software",
+   "notes": null,
+   "designation": "ISO/IEC/IEEE 90003",
+   "kind": "standard"
+  },
+  {
+   "line": "96",
+   "as_listed": "ISO / TR 14969",
+   "title": "Medical devices - quality management systems - guidance on the application of ISO 13485:2003",
+   "edition": "2004",
+   "editions": [
+    "2004"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2004",
+   "status": "legacy",
+   "category": "Risk Management",
+   "notes": "Lagacy",
+   "designation": "ISO/TR 14969",
+   "kind": "standard"
+  },
+  {
+   "line": "97",
+   "as_listed": "ISO/ EN ISO 18113-1",
+   "title": "In Vitro Diagnostic Medical Devices - Information Supplied by the Manufacturer (Labelling) - Part 1: Terms, Definitions and General Requirements",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2024",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": null,
+   "designation": "ISO 18113-1",
+   "kind": "standard",
+   "aliases": [
+    "EN 18113-1"
+   ]
+  },
+  {
+   "line": "98",
+   "as_listed": "ISO/ EN ISO 18113-2",
+   "title": "In Vitro Diagnostic Medical Devices - Information Supplied by the Manufacturer (Labelling) - Part 2: In Vitro Diagnostic Reagents for Professional Use",
+   "edition": "2024",
+   "editions": [
+    "2024"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2024",
+   "status": "active",
+   "category": "Symbols and Labels",
+   "notes": null,
+   "designation": "ISO 18113-2",
+   "kind": "standard",
+   "aliases": [
+    "EN 18113-2"
+   ]
+  },
+  {
+   "line": "99",
+   "as_listed": "ISTA 7D",
+   "title": "Temperature Test for Transport Packaging",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026 ISTA Resource Book v3.0",
+   "status": "active",
+   "category": "Shipping",
+   "notes": null,
+   "designation": "ISTA 7D",
+   "kind": "other"
+  },
+  {
+   "line": "100",
+   "as_listed": "MIL / STD 105E",
+   "title": "Military standard-Sampling procedures and tables for inspection by attributes",
+   "edition": "1989",
+   "editions": [
+    "1989"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "1989",
+   "status": "legacy",
+   "category": "Statistics and Sampling",
+   "notes": "Lagacy: Superseded: MIL-STD-105E was cancelled; ANSI/ASQ Z1.4 is the closest current commercial replacement for general attribute sampling use.",
+   "designation": "MIL/STD 105E",
+   "kind": "other"
+  },
+  {
+   "line": "101",
+   "as_listed": "ISO 9001",
+   "title": "Quality management systems — Requirements",
+   "edition": "2026",
+   "editions": [
+    "2026"
+   ],
+   "amendments": [],
+   "edition_ordinal": null,
+   "edition_text": "2026",
+   "status": "active",
+   "category": "Quality Management",
+   "notes": "Referenced by ISO 13485; underpins QMS framework. 3-year transition period from publication (~Sept 2029). Evaluate impact on ISO 13485 alignment.",
+   "designation": "ISO 9001",
+   "kind": "standard"
+  }
+ ],
+ "problems": [
+  "line 16: the body column holds 'D4169-23e1', not an issuing body - the row could not be used"
+ ],
+ "loaded": "2026-12-10",
+ "how_to_update": "When the standards log is revised: attach the new log to the review and it is used instead of this copy (check_citations.py --controlled-list <log.xlsx>), or rebuild this file with check_citations.py --dump-list <log.xlsx> --out <dir>."
 }
