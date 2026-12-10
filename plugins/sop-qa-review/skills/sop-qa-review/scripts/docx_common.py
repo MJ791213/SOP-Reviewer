@@ -56,7 +56,7 @@ def document_ids(text):
             prefix, number = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
             if prefix in STANDARD_PREFIXES:
                 continue
-            key = "%s-%s" % (prefix, number)
+            key = "%s-%s" % ("Form" if prefix == "FORM" else prefix, number)
         if key not in out:
             out.append(key)
     return out

@@ -78,6 +78,18 @@ def fails(c):
     return sorted(k for k, v in c.items() if v["result"] == "FAIL")
 
 
+def test_form_ids():
+    if SCRIPTS not in sys.path:
+        sys.path.insert(0, SCRIPTS)
+    from docx_common import document_ids
+    check("ids: FORM-0235, Form-0235 and Form 0235 are one document",
+          document_ids("FORM-0235, Form-0235 and Form 0235") == ["Form-0235"],
+          str(document_ids("FORM-0235, Form-0235 and Form 0235")))
+    check("ids: a clause-numbered id is read whole",
+          document_ids("see WI-7.4.3-01 and FM-4.2.4-02") == ["WI-7.4.3-01", "FM-4.2.4-02"])
+    check("ids: a standard is not a document id", document_ids("ISO-13485 and IEC-62304") == [])
+
+
 # --------------------------------------------------------------------- files
 def test_skill_files():
     skill_md = open(os.path.join(SKILL, "SKILL.md")).read()
@@ -693,6 +705,7 @@ def main():
     work = tempfile.mkdtemp(prefix="sop-qa-selftest-")
     try:
         test_skill_files()
+        test_form_ids()
         test_units()
         run([os.path.join(HERE, "make_fixture.py"), "--out", work])
         for name in ("QSP-0043_Training_Rev4.docx",
