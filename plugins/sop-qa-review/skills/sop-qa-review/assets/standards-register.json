@@ -96,16 +96,17 @@
   {
    "designation": "ISO 19011",
    "kind": "standard",
-   "current": "2018",
+   "current": "2026",
    "amendments": [],
    "superseded": [
+    "2018",
     "2011",
     "2002"
    ],
    "title": "Auditing management systems",
    "confidence": "Medium",
-   "verified": "2026-11-13",
-   "note": null
+   "verified": "2026-12-10",
+   "note": "4th edition published May 2026, replacing :2018."
   },
   {
    "designation": "IEC 62304",
@@ -466,6 +467,85 @@
    "confidence": "Medium",
    "verified": "2026-11-13",
    "note": null
+  },
+  {
+   "designation": "ISO 9000",
+   "kind": "standard",
+   "current": "2026",
+   "amendments": [],
+   "superseded": [
+    "2015",
+    "2005"
+   ],
+   "title": "Quality management - fundamentals and vocabulary",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "5th edition published May 2026, replacing :2015."
+  },
+  {
+   "designation": "ISO 10012",
+   "kind": "standard",
+   "current": "2026",
+   "amendments": [],
+   "superseded": [
+    "2003"
+   ],
+   "title": "Quality management - requirements for measurement management systems",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "2nd edition published February 2026; :2003 withdrawn 12 February 2026."
+  },
+  {
+   "designation": "ISO 2859-1",
+   "kind": "standard",
+   "current": "2026",
+   "amendments": [],
+   "superseded": [
+    "1999"
+   ],
+   "title": "Sampling procedures for inspection by attributes - part 1",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "3rd edition published January 2026; :1999 and Amd 1:2011 withdrawn 22 January 2026."
+  },
+  {
+   "designation": "ISO 18113-2",
+   "kind": "standard",
+   "current": "2022",
+   "amendments": [],
+   "superseded": [
+    "2009"
+   ],
+   "title": "IVD - information supplied by the manufacturer - IVD reagents for professional use",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "EN ISO 18113-2:2024 adopts the 2022 text."
+  },
+  {
+   "designation": "ISO 16142-2",
+   "kind": "standard",
+   "current": null,
+   "amendments": [],
+   "superseded": [
+    "2017"
+   ],
+   "title": "Recognized essential principles of safety and performance - IVD medical devices",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "Withdrawn 18 August 2023 with no ISO replacement. IMDRF/GRRP WG/N47 FINAL:2024 is the current essential principles document."
+  },
+  {
+   "designation": "ISO/TR 14969",
+   "kind": "standard",
+   "current": null,
+   "amendments": [],
+   "superseded": [
+    "2004"
+   ],
+   "title": "Guidance on the application of ISO 13485:2003",
+   "confidence": "Medium",
+   "verified": "2026-12-10",
+   "note": "Withdrawn 24 February 2016. ISO points to the handbook 'ISO 13485:2016 - Medical devices - A practical guide'."
   }
  ]
 }

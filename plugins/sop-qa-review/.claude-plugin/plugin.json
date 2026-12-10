@@ -1,6 +1,6 @@
 {
   "name": "sop-qa-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pre-publication QA review of a Pillar Biosciences SOP: file name against header, header revision against the revision history, every listed update verified in the content, no internal contradictions, and every cited standard and regulation checked against the controlled standards list.",
   "author": {
     "name": "MJ791213"

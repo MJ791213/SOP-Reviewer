@@ -1,6 +1,6 @@
 {
   "name": "sop-compliance-content-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compliance and content review of a draft or generic medical device SOP: a clause-by-clause gap analysis against ISO 13485:2016 and the standards and regulations for the SOP's subject, a check that the SOP works for each kind of device company (IVD, electrical, software, patient-contacting, sterile, implantable, reusable, combination), and proposed wording to close the gaps.",
   "author": {
     "name": "MJ791213"
@@ -8,5 +8,15 @@
   "homepage": "https://github.com/MJ791213/SOP-Reviewer",
   "repository": "https://github.com/MJ791213/SOP-Reviewer",
   "license": "MIT",
-  "keywords": ["sop", "gap-analysis", "iso-13485", "iso-14971", "qmsr", "ivdr", "mdr", "medical-device", "regulatory-compliance"]
+  "keywords": [
+    "sop",
+    "gap-analysis",
+    "iso-13485",
+    "iso-14971",
+    "qmsr",
+    "ivdr",
+    "mdr",
+    "medical-device",
+    "regulatory-compliance"
+  ]
 }

@@ -19,11 +19,27 @@ identified, approved before issue, and their current revision status and the
 changes to them are identified. QMSR 21 CFR 820.10 incorporates it for the US.
 """
 import datetime
+import json
 import os
 import re
 
 from docx_common import (DOC_ID_RE, REV_RE, document_ids, major_revision, normalise,
                          revision_sort_key)
+
+SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+#: The company's own document conventions: template id and revision, what the
+#: header and footer must carry, where the effective date lives.
+CONVENTIONS = os.path.join(SKILL_DIR, "assets", "pillar-conventions.json")
+
+
+def load_conventions(path=None):
+    """The conventions file as a dict, or None when there is none."""
+    path = path or CONVENTIONS
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
 
 # --------------------------------------------------------------------------
 # Patterns
@@ -115,7 +131,7 @@ def parse_date(text):
             return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))), False
         except ValueError:
             return None, False
-    m = re.search(r"\b(\d{1,2})[-/\s.]([A-Za-z]{3,9})\.?[-/\s.,]+((?:19|20)\d{2})\b", t)
+    m = re.search(r"\b(\d{1,2})[-/\s.]*([A-Za-z]{3,9})\.?[-/\s.,]*((?:19|20)\d{2})\b", t)
     if m and m.group(2)[:3].lower() in MONTHS:
         try:
             return datetime.date(int(m.group(3)), MONTHS[m.group(2)[:3].lower()],
@@ -143,6 +159,36 @@ def parse_date(text):
         except ValueError:
             return None, False
     return None, False
+
+
+def date_style(text):
+    """How a date is written, as an example of the pattern, or None."""
+    t = normalise(text or "")
+    for rx, style in (
+            (r"\b(?:19|20)\d{2}[-/.]\d{1,2}[-/.]\d{1,2}\b", "2025-02-11"),
+            (r"\b\d{1,2}[A-Za-z]{3,9}(?:19|20)\d{2}\b", "11Feb2025"),
+            (r"\b\d{1,2}[-/\s.]+[A-Za-z]{3,9}\.?[-/\s.,]+(?:19|20)\d{2}\b", "11 Feb 2025"),
+            (r"\b[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+(?:19|20)\d{2}\b", "Feb 11, 2025"),
+            (r"\b\d{1,2}[-/.]\d{1,2}[-/.](?:19|20)\d{2}\b", "02/11/2025")):
+        if re.search(rx, t):
+            return style
+    return None
+
+
+def split_template(text):
+    """(id, revision) of a template reference such as "Form-0001 Rev. 10"."""
+    t = normalise((text or "").replace("|", " "))
+    m = re.search(r"([A-Za-z]{1,6})[\s\-]?(\d{2,6})", t)
+    if not m:
+        return None, None
+    tid = "%s-%s" % (m.group(1), m.group(2))
+    r = re.search(r"(?:rev(?:ision)?\.?|ver(?:sion)?\.?|\br)\s*[:\-]?\s*([0-9A-Z.]+)",
+                  t[m.end():], re.I)
+    return tid, (r.group(1).strip(".").upper() if r else None)
+
+
+#: A change that takes something out: the section it names may be gone.
+REMOVAL_RE = re.compile(r"\b(?:remov|delet|retir|obsolet|eliminat|withdr[ae]w)\w*", re.I)
 
 
 #: What a revision looks like: 3, 3.01, 3A, B, AB. A word such as "Draft" is not one.
@@ -242,6 +288,17 @@ def header_title_candidates(text):
     return out
 
 
+def header_full_titles(text):
+    """Header cells that name the document in full: "WI-7.4.3-01 - TITLE"."""
+    out = []
+    for chunk in re.split(r"[|\n]", text or ""):
+        c = normalise(chunk)
+        rest = normalise(DOC_ID_RE.sub("", c)).strip(" -\u2013|:,")
+        if DOC_ID_RE.search(c) and len(rest) >= 6 and not REV_RE.search(rest):
+            out.append(c)
+    return out
+
+
 # --------------------------------------------------------------------------
 # Revision history
 # --------------------------------------------------------------------------
@@ -328,13 +385,23 @@ def find_revision_history(sections):
 # --------------------------------------------------------------------------
 
 
-def run(raw, document, sections, today=None, filename=None, strict_template=False):
+def run(raw, document, sections, today=None, filename=None, strict_template=False,
+        conventions=None):
     """All file-name, header, footer and revision-history checks for one document.
 
     strict_template: the company template requires a controlled-copy statement
     and a template id in the footer, so their absence is a FAIL, not a REVIEW.
+    conventions: the company conventions (assets/pillar-conventions.json) as a
+    dict; None loads the file; False judges the document without them.
     """
     today = today or datetime.date.today()
+    conv = load_conventions() if conventions is None else (conventions or None)
+    conv_header = (conv or {}).get("header") or {}
+    conv_footer = (conv or {}).get("footer") or {}
+    conv_file = (conv or {}).get("file_name") or {}
+    if conv_footer.get("required"):
+        strict_template = True
+    props = raw.get("custom_properties") or {}
     fmt = raw["format"]
     headers = raw.get("headers") or []
     footers = raw.get("footers") or []
@@ -436,6 +503,28 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
             res, note = "REVIEW", "No title could be read from the page header."
         elif cross:
             res, note = "FAIL", "The header parts name the document differently: %s." % "; ".join(cross)
+        elif not compare_to and props.get(conv_header.get("title_property") or "##TITLE##"):
+            # No title on page 1: the eQMS title property is what the header
+            # title field is drawn from, and what it must still agree with.
+            prop_name = conv_header.get("title_property") or "##TITLE##"
+            eqms_title = props[prop_name]
+            evidence.append("eQMS title property %s: %s" % (prop_name, eqms_title))
+            stale = [part_label(h) for h in headers
+                     if header_title_candidates(h["text"])
+                     and squash(eqms_title) not in squash(h["text"])]
+            if stale:
+                res, note = "FAIL", (
+                    "The header title differs from the eQMS title property in: %s. If the "
+                    "header title is a field it is stale (update fields); otherwise one of "
+                    "the two is wrong." % ", ".join(stale))
+            else:
+                res, note = "PASS", (
+                    "The header title agrees with the eQMS title property. The template has "
+                    "no separate title on page 1.")
+        elif not compare_to and conv_header.get("title_on_page_1") is False:
+            res, note = "N/A", ("The template has no title on page 1 and the file carries no "
+                                "eQMS title property. FN-2 compares the header title with the "
+                                "file name.")
         elif not compare_to:
             res, note = "REVIEW", ("The header is the only place the document names itself "
                                    "(no title on page 1, no Word title property). Read it "
@@ -577,13 +666,66 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
         checks.append(check("HDR-7", "Header", "Effective date shown", "REVIEW",
                             note=no_pages_note))
     else:
+        in_eqms = conv_header.get("effective_date_in_document") is False
         checks.append(check("HDR-7", "Header", "Effective date shown",
-                            "PASS" if eff else "REVIEW",
+                            "PASS" if eff else ("N/A" if in_eqms else "REVIEW"),
                             evidence=["effective date: %s" % eff] if eff else None,
                             note=None if eff else (
+                                "The template shows no effective date in the document; the "
+                                "eQMS (%s) holds it." % (conv.get("eqms") or "eQMS")
+                                if in_eqms else
                                 "No effective date in the header or footer. Many templates "
                                 "show it on the approval page or in the eQMS instead; confirm "
                                 "where yours does.")))
+
+    # eQMS properties stored in the file against the header.
+    num_prop = props.get(conv_header.get("number_property") or "##NUMBER##")
+    rev_prop = props.get(conv_header.get("revision_property") or "##REVISION##")
+    if headers and (num_prop or rev_prop):
+        ev, problems, res = [], [], "PASS"
+        if num_prop:
+            ev.append("eQMS number property: %s" % num_prop)
+            h_ids8 = ids_in(header_text)
+            ev.append("header id: %s" % (", ".join(h_ids8) or "(none)"))
+            if h_ids8 and not set(ids_in(num_prop)) & set(h_ids8):
+                res = "FAIL"
+                problems.append("the header names %s, the eQMS number property %s"
+                                % (", ".join(h_ids8), num_prop))
+        if rev_prop and header_rev:
+            pub = props.get("##DATE_PUBLISHED##")
+            ev.append("eQMS revision property: %s%s" % (rev_prop, " (published %s)" % pub
+                                                         if pub else ""))
+            ev.append("header: Rev %s" % header_rev)
+            a, b = major_revision(rev_prop), major_revision(header_rev)
+            try:
+                gap = int(b) - int(a)
+            except (TypeError, ValueError):
+                gap = None
+            if gap is None:
+                if str(a) != str(b) and res == "PASS":
+                    res = "REVIEW"
+                    problems.append("the eQMS revision property (%s) and the header (Rev %s) "
+                                    "differ" % (rev_prop, header_rev))
+            elif gap < 0:
+                res = "FAIL"
+                problems.append("the header (Rev %s) is behind the revision the eQMS stored "
+                                "in the file (%s)" % (header_rev, rev_prop))
+            elif gap > 1:
+                if res == "PASS":
+                    res = "REVIEW"
+                problems.append(
+                    "the file still carries the eQMS properties of Rev %s; the header says "
+                    "Rev %s. The eQMS rewrites them on publication, so this is not a defect "
+                    "by itself - confirm the draft was started from the current published "
+                    "revision (Rev %d), not from an older copy" % (rev_prop, header_rev,
+                                                                   int(b) - 1))
+            elif gap == 1:
+                problems.append("the file carries the properties of the published Rev %s and "
+                                "the header says Rev %s: as expected for the next revision"
+                                % (rev_prop, header_rev))
+        checks.append(check("HDR-8", "Header", "eQMS properties in the file agree with the header",
+                            res, evidence=ev, note="; ".join(problems) or None,
+                            eqms_revision=rev_prop, eqms_number=num_prop))
 
     # ------------------------------------------------------------ file name
     # The file name is what the eQMS, the change order and the reader see
@@ -631,7 +773,21 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
             exact = any(squash(fname["title"]) == squash(t) for t in h_titles)
             partial = any(squash(fname["title"]) in squash(t) or squash(t) in squash(fname["title"])
                           for t in h_titles if squash(t))
-            if exact:
+            full = [t for h in headers for t in header_full_titles(h["text"])]
+            stem = normalise(re.sub(r"_+", " ", fname["stem"]))
+            if (exact and conv_file.get("equals_header_title") and full
+                    and not fname["revision"] and not fname["noise"]):
+                # The convention: the file name is the header title, to the letter.
+                if stem in full:
+                    res, note = "PASS", ("The file name is the header title, character for "
+                                         "character (underscores read as spaces).")
+                else:
+                    res, note = "REVIEW", (
+                        "Same words, but not the same string: file name \"%s\", header "
+                        "\"%s\". The file name must be the header title exactly; check "
+                        "capitals, hyphens and spacing (an upload can change them)."
+                        % (stem, full[0]))
+            elif exact:
                 res, note = "PASS", ("The match ignores case, spaces and punctuation; compare "
                                      "the wording yourself.")
             elif partial:
@@ -656,11 +812,18 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
         else:
             ok = (fname["revision"] == target
                   or major_revision(fname["revision"]) == major_revision(target))
+            res, note = ("PASS" if ok else "FAIL"), None
+            if ok and conv_file.get("carries_revision") is False:
+                res = "REVIEW"
+                note = ("The convention is \"%s\" with no revision in the file name. Confirm "
+                        "the name the file will be published under."
+                        % (conv_file.get("pattern") or "<document id> - <TITLE>"))
             checks.append(check(
-                "FN-3", area, "File name revision = header revision", "PASS" if ok else "FAIL",
+                "FN-3", area, "File name revision = header revision", res,
                 evidence=ev + ["file name revision: %s" % fname["revision"],
                                "%s revision: %s" % ("header" if header_rev else
-                                                    "revision history", target)]))
+                                                    "revision history", target)],
+                note=note))
         if fname["noise"]:
             checks.append(check("FN-4", area, "File name free of draft markers", "FAIL",
                                 evidence=ev + ["marker: %s" % ", ".join(fname["noise"])],
@@ -692,23 +855,55 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
         blob = footer_text + "\n" + header_text
         m = CONTROLLED_RE.search(blob)
         absent = "FAIL" if (strict_template and fmt == "docx") else "REVIEW"
-        checks.append(check("FTR-2", "Footer", "Controlled-copy statement",
-                            "PASS" if m else absent,
-                            evidence=["'%s'" % m.group(0)] if m else None,
-                            note=None if m else (
-                                "No controlled / uncontrolled-copy statement was found in the "
-                                "footer or header. " + (
-                                    "The template requires one." if absent == "FAIL" else
-                                    "Confirm whether the template requires one."))))
+        want = conv_footer.get("controlled_copy_statement")
+        res2, note2 = ("PASS" if m else absent), None
+        if not m:
+            note2 = ("No controlled / uncontrolled-copy statement was found in the footer or "
+                     "header. " + ("The template requires one." if absent == "FAIL" else
+                                   "Confirm whether the template requires one."))
+        elif want and squash(want) not in squash(blob):
+            res2 = "REVIEW"
+            note2 = ("A statement is there, but not in the template's words (\"%s\"). Check "
+                     "the footer was not retyped." % want)
+        checks.append(check("FTR-2", "Footer", "Controlled-copy statement", res2,
+                            evidence=["'%s'" % m.group(0)] if m else None, note=note2))
         m = TEMPLATE_RE.search(blob)
-        checks.append(check("FTR-3", "Footer", "Template / form id",
-                            "PASS" if m else absent,
-                            evidence=["'%s'" % normalise(m.group(0))] if m else None,
-                            note=("Confirm it is the current template revision; the file cannot "
-                                  "tell you that.") if m else (
-                                "No template or form id was found in the footer. " + (
-                                    "The template requires one." if absent == "FAIL" else
-                                    "Confirm whether the template puts one there."))))
+        tpl = conv_footer.get("template")
+        res3, note3, extra3 = ("PASS" if m else absent), None, {}
+        if not m:
+            note3 = ("No template or form id was found in the footer. " + (
+                "The template requires one." if absent == "FAIL" else
+                "Confirm whether the template puts one there."))
+        elif not tpl:
+            note3 = "Confirm it is the current template revision; the file cannot tell you that."
+        else:
+            fid, frev = split_template(m.group(1) or m.group(2) or m.group(0))
+            known = [tpl] + list(conv_footer.get("other_templates") or [])
+            hit = next((k for k in known if squash(k["id"]) == squash(fid)), None)
+            extra3 = {"template_id": fid, "template_revision": frev}
+            asof = conv.get("confirmed") or "the date in the conventions file"
+            if hit is None:
+                res3 = "REVIEW"
+                note3 = ("%s is not a template the conventions file knows (it lists %s). "
+                         "Confirm it is a current template for this document type."
+                         % (fid, ", ".join("%s Rev. %s" % (k["id"], k["revision"])
+                                           for k in known)))
+            elif not frev:
+                res3 = "REVIEW"
+                note3 = ("The footer names %s without a revision; the current one is Rev. %s."
+                         % (fid, hit["revision"]))
+            elif frev.lstrip("0") == str(hit["revision"]).lstrip("0"):
+                note3 = ("%s Rev. %s is the current template (conventions file, confirmed %s)."
+                         % (hit["id"], hit["revision"], asof))
+            else:
+                res3 = "FAIL"
+                note3 = ("The footer says %s Rev. %s; the current template is %s Rev. %s "
+                         "(conventions file, confirmed %s). Move the document onto the current "
+                         "template, or update the conventions file if the template has been "
+                         "revised since." % (fid, frev, hit["id"], hit["revision"], asof))
+        checks.append(check("FTR-3", "Footer", "Template / form id", res3,
+                            evidence=["'%s'" % normalise(m.group(0).replace("|", " "))]
+                            if m else None, note=note3, **extra3))
         # A template id in the footer is not the document id: leave it out.
         f_ids_doc = ids_in(strip_template(footer_text))
         f_revs_doc = revs_in(strip_template(footer_text))
@@ -817,12 +1012,20 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
             if b["date"] < a["date"]:
                 problems.append("Rev %s is dated %s, before Rev %s (%s)"
                                 % (b["rev_raw"], b["date_raw"], a["rev_raw"], a["date_raw"]))
+                # The entry being approved must be right; an old entry's date
+                # is a correction to propose, not a reason to stop.
+                if b is latest:
+                    res = "FAIL"
+                elif res == "PASS":
+                    res = "REVIEW"
         future = [e for e in entries if e["date"] and e["date"] > today.isoformat()]
         for e in future:
             problems.append("Rev %s is dated %s, after today (%s)"
                             % (e["rev_raw"], e["date_raw"], today.isoformat()))
-        if problems:
             res = "FAIL"
+        if res == "REVIEW":
+            problems.append("an earlier entry's date is wrong: correct it in this revision "
+                            "and say so in the new entry")
         if unreadable:
             problems.append("not a date: %s" % ", ".join(
                 "Rev %s '%s'" % (e["rev_raw"], e["date_raw"]) for e in unreadable))
@@ -839,10 +1042,45 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
         if not dated and not unreadable:
             res = "REVIEW" if "date" not in cols else "FAIL"
             problems.append("no dates")
+        styles = []
+        for e in entries:
+            st = date_style(e["date_raw"])
+            if st and st not in styles:
+                styles.append(st)
+        if len(styles) > 1:
+            problems.append("recommendation - the dates are written %d ways (%s); use one "
+                            "format" % (len(styles), ", ".join(styles)))
         checks.append(check("REV-5", area, "Dates valid and in order", res,
                             evidence=["%s: %s" % (e["rev_raw"], e["date_raw"] or "(blank)")
                                       for e in entries],
-                            note="; ".join(problems) or None))
+                            note="; ".join(problems) or None, date_formats=styles))
+
+        # The eQMS stamped the file when it published a revision: that
+        # revision's history date cannot be later, or long before.
+        pub_rev = props.get("##REVISION##")
+        pub_date = parse_date(props.get("##DATE_PUBLISHED##") or "")[0]
+        pub_entry = next((e for e in entries if pub_rev and e["rev"] == str(pub_rev).upper()),
+                         None)
+        if pub_entry and pub_date and pub_entry["date"]:
+            hist = datetime.date.fromisoformat(pub_entry["date"])
+            days = (pub_date - hist).days
+            ev = ["revision history: Rev %s dated %s" % (pub_entry["rev_raw"],
+                                                         pub_entry["date_raw"]),
+                  "eQMS: Rev %s published %s" % (pub_rev, props.get("##DATE_PUBLISHED##"))]
+            if days < 0:
+                res, note = ("FAIL" if pub_entry is latest else "REVIEW"), (
+                    "The revision history dates Rev %s after the eQMS published it."
+                    % pub_entry["rev_raw"])
+            elif days > 120:
+                res, note = "REVIEW", (
+                    "The revision history dates Rev %s %d days before the eQMS published it "
+                    "(%s). Check the year and the month of the history date."
+                    % (pub_entry["rev_raw"], days, pub_date.isoformat()))
+            else:
+                res, note = "PASS", None
+            checks.append(check("REV-11", area,
+                                "History date agrees with the eQMS publication date",
+                                res, evidence=ev, note=note))
 
         # The latest entry must be approvable as written.
         if latest:
@@ -884,27 +1122,70 @@ def run(raw, document, sections, today=None, filename=None, strict_template=Fals
                                 "N/A", note="The table has no change-order column."))
 
         # Sections cited by the entries exist.
-        stale, broken = [], []
+        stale, broken, by_eye = [], [], []
+        titles = [(s.get("number"), normalise(s.get("title") or "")) for s in sections
+                  if s.get("number") and len(squash(s.get("title") or "")) >= 10]
+
+        def has_children(num):
+            return any(x.startswith(num + ".") for x in section_numbers)
+
         for e in entries:
-            for m in CITED_SECTION_RE.finditer(e["description"] or ""):
+            desc = e["description"] or ""
+            seen = set()
+            for m in CITED_SECTION_RE.finditer(desc):
                 n = m.group(1).rstrip(".")
-                if n not in section_numbers and n + ".0" not in section_numbers:
-                    (broken if e is latest else stale).append(
-                        "Rev %s cites section %s, which this revision does not have"
-                        % (e["rev_raw"], n))
+                if n in seen or n in section_numbers or n + ".0" in section_numbers:
+                    continue
+                seen.add(n)
+                if e is not latest:
+                    stale.append("Rev %s cites section %s, which this revision does not have"
+                                 % (e["rev_raw"], n))
+                    continue
+                # The sentence the citation sits in says what kind of claim it is.
+                start = max(desc.rfind(". ", 0, m.start()), desc.rfind("; ", 0, m.start())) + 1
+                ends = [x for x in (desc.find(". ", m.end()), desc.find("; ", m.end()))
+                        if x != -1]
+                sentence = desc[start:min(ends) if ends else len(desc)]
+                parent = n.rsplit(".", 1)[0] if "." in n else None
+                moved = [num for num, t in titles if squash(t) in squash(sentence)]
+                if parent and parent in section_numbers and not has_children(parent):
+                    by_eye.append(
+                        "Rev %s cites %s: section %s exists but its numbered steps are not "
+                        "headings - open section %s and confirm step %s is there"
+                        % (e["rev_raw"], n, parent, parent, n))
+                elif moved:
+                    broken.append(
+                        "Rev %s cites section %s, which this revision does not have; the "
+                        "title it names is section %s here - the entry uses the previous "
+                        "revision's numbering" % (e["rev_raw"], n, ", ".join(moved)))
+                elif REMOVAL_RE.search(sentence):
+                    by_eye.append(
+                        "Rev %s says content was removed from section %s, which this revision "
+                        "does not have - consistent with a removed or renumbered section; "
+                        "confirm against the previous revision, and cite the old number as "
+                        "\"former section %s\"" % (e["rev_raw"], n, n))
+                else:
+                    broken.append("Rev %s cites section %s, which this revision does not have"
+                                  % (e["rev_raw"], n))
         if not section_numbers:
             res = "REVIEW"
         elif broken:
             res = "FAIL"
-        elif stale:
+        elif stale or by_eye:
             res = "REVIEW"
         else:
             res = "PASS"
+        note = None
+        if broken:
+            note = ("A reader must be able to find what the latest entry cites: use this "
+                    "revision's section numbers.")
+        elif stale and not by_eye:
+            note = ("Older entries record the numbering of their time: a stale number there "
+                    "is not wrong, only no longer navigable.")
         checks.append(check("REV-9", area, "Sections cited in the history exist", res,
-                            evidence=(broken + stale) or None,
-                            note=("Older entries record the numbering of their time: a stale "
-                                  "number there is not wrong, only no longer navigable.")
-                            if stale and not broken else None))
+                            evidence=(broken + by_eye + stale) or None, note=note,
+                            latest_entry_broken=len(broken), latest_entry_by_eye=len(by_eye),
+                            older_entries_stale=len(stale)))
 
         # Effective date not before the latest entry's date.
         eff_date = parse_date(eff)[0] if eff else None

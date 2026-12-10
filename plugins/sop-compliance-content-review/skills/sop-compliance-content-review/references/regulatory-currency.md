@@ -38,7 +38,12 @@ were not re-checked here.
 | ISO/TR 24971 | 2020 (guidance to ISO 14971) | — | Could not confirm whether a later edition exists. | Unverified | — |
 | ISO 9001 | **2026** (6th edition, published 16 September 2026) | `:2015` | Three-year transition from publication, so 2015 certificates run to about September 2029. A `:2015` citation is not automatically wrong but should be scheduled for update. | High | 2026-11-13 |
 | ISO/TR 20416 | 2020 (post-market surveillance for manufacturers) | — | — | Unverified | — |
-| ISO 19011 | 2018 (auditing management systems) | `:2011` | — | Medium | 2026-11-13 |
+| ISO 19011 | **2026** (4th edition, May 2026; auditing management systems) | `:2018`, `:2011` | Replaces :2018. | Medium | 2026-12-10 |
+| ISO 9000 | **2026** (5th edition, May 2026) | `:2015`, `:2005` | Title is now "Quality management - Fundamentals and vocabulary". | Medium | 2026-12-10 |
+| ISO 10012 | **2026** (2nd edition, February 2026) | `:2003` | New title "Quality management - Requirements for measurement management systems"; :2003 withdrawn 12 February 2026. | Medium | 2026-12-10 |
+| ISO 2859-1 | **2026** (3rd edition, January 2026) | `:1999`, with or without Amd 1:2011 | :1999 withdrawn 22 January 2026. | Medium | 2026-12-10 |
+| ISO 16269 | Parts only: -4:2010, -6:2014, -7:2001, -8:2004 | "ISO 16269" with no part; `-6:2005` | There is no single ISO 16269. ISO 16269-6:2005 is withdrawn and replaced by -6:2014. | Medium | 2026-12-10 |
+| ISO/TR 14969 | Withdrawn 24 February 2016 | Any citation as a current reference | Guidance on ISO 13485:2003. ISO points to the handbook "ISO 13485:2016 - A practical guide". | Medium | 2026-12-10 |
 
 ## US regulation
 
@@ -84,6 +89,21 @@ were not re-checked here.
 | ISO 20916 | **2019** | — | `EN ISO 20916:2024` adopts the 2019 text; both describe the same requirements. | High | 2026-11-13 |
 | ISO 23640 | **2011**, still listed as current (last reviewed 2018) | — | **A revision is in progress** at draft (DIS) stage and will replace the 2011 edition. Do not report `:2011` as outdated; do note the revision where the SOP depends on it. | Medium | 2026-12-09 |
 | ISO 15223-1 | **2021 (Ed. 4) + Amd 1:2025** | `:2016`, `:2012`; or `:2021` with no mention of Amd 1 where the authorised-representative symbol is used | EN ISO 15223-1:2021/A1:2025 approved by CEN 2024-09-16. | High | 2026-11-13 |
+| ISO 18113-2 | **2022** (2nd edition, October 2022) | `:2009`; "ISO 18113-2:2024" (2024 is the EN ISO year) | `EN ISO 18113-2:2024` adopts the 2022 text. | Medium | 2026-12-10 |
+| ISO 16142-2 | Withdrawn 18 August 2023, no ISO replacement | Any citation as a current reference | IMDRF/GRRP WG/N47 FINAL:2024 (Edition 2) is the current essential principles document. | Medium | 2026-12-10 |
+| EN 13612 | 2002 (+AC:2002), a CEN standard, not an ISO one | "ISO 13612" | Still listed as current at CEN; withdrawn as a British Standard in 2022. Written for the IVD Directive. | Medium | 2026-12-10 |
+| EN 13975 | 2003 | — | Still listed as current by national bodies; no successor found. | Medium | 2026-12-10 |
+| CLSI EP05 | 4th edition (EP05-Ed4), 11 December 2025 | `EP05-A3`, `EP05-A2` | Evaluation of Precision of Quantitative Measurement Procedures. | Medium | 2026-12-10 |
+| CLSI EP12 | 3rd edition, 2023 | `EP12-A2` | Title is now "Evaluation of Qualitative, Binary Output Examination Performance". | Medium | 2026-12-10 |
+| CLSI EP17 | 2nd edition (EP17-A2), 2012 | `EP17-A` | Still current; no 3rd edition found. | Medium | 2026-12-10 |
+| CLSI EP25 | 2nd edition, 2023 | `EP25-A` | Title is now "Evaluation of Stability of In Vitro Medical Laboratory Test Reagents". | Medium | 2026-12-10 |
+| CLSI MM01 | 4th edition, 2023 | `MM01-A3` | Title is now "Molecular Testing for Heritable Genetics and Specimen Identification"; the oncology content moved to MM05, MM21 and MM23. | Medium | 2026-12-10 |
+| CLSI MM09 | 3rd edition, 2023 | `MM09-A2` | Title is now "Human Genetic and Genomic Testing Using Traditional and High-Throughput Nucleic Acid Sequencing Methods". | Medium | 2026-12-10 |
+| CLSI MM13 | 2nd edition, 2020 | `MM13-A` | — | Medium | 2026-12-10 |
+| CLSI MM23 | 2nd edition, 2025 | `MM23-Ed1`, "first edition" | Molecular Diagnostic Methods for Solid Tumors (Nonhematological Neoplasms). | Medium | 2026-12-10 |
+| IMDRF/GRRP WG/N47 | FINAL:2024 (Edition 2), 26 April 2024 | `N47 FINAL:2018`; GHTF/SG1/N68:2012 as current | Essential Principles of Safety and Performance of Medical Devices and IVD Medical Devices. | Medium | 2026-12-10 |
+| IMDRF/RPS WG/N13 | FINAL:2024 (Edition 4) | Edition 3 title "…Market Authorization Table of Contents (IVD MA ToC)" | Title is now "In Vitro Diagnostic Medical Device Regulatory Submission Table of Contents (IVD ToC)". | Medium | 2026-12-10 |
+| IMDRF/GRRP WG/N52 | FINAL:2024 (Edition 2) | `N52 FINAL:2019` | Principles of Labelling for Medical Devices and IVD Medical Devices. | Medium | 2026-12-10 |
 | ISO 20417 | — | — | **Unverified.** | Unverified | — |
 | ISO 18113 parts 2-5, ISO 14644 series, ISO 11737-2, ISO 13408 series | — | — | **Unverified.** Confirm before flagging. | Unverified | — |
 
@@ -108,6 +128,20 @@ were not re-checked here.
 |---|---|---|---|---|
 | Computer Software Assurance for Production and Quality Management System Software | Final; current version dated **3 February 2026**, superseding the 24 September 2025 version | Supersedes Section 6 of "General Principles of Software Validation". For software used in production and the QMS, not device software. | High | 2026-12-10 |
 | Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions | Final; current version dated **February 2026**, superseding the 27 June 2025 version | Covers the section 524B (cyber device) content. | High | 2026-12-10 |
+
+| General Principles of Software Validation | Final, **11 January 2002** (version 2.0). Section 6 is superseded by the Computer Software Assurance guidance; the rest is current | A later year against this title is a web page date, not an issue date. | High | 2026-12-10 |
+| Content of Premarket Submissions for Device Software Functions | Final, **14 June 2023** | Replaced "Guidance for the Content of Premarket Submissions for Software Contained in Medical Devices" (11 May 2005). Flag the 2005 title. | High | 2026-12-10 |
+| Applying Human Factors and Usability Engineering to Medical Devices | Final; first issued 3 February 2016, **reissued 3 August 2026** | The reissue refers to the QMSR and ISO 13485:2016. | High | 2026-12-10 |
+| Software as a Medical Device (SaMD): Clinical Evaluation | **Withdrawn 6 January 2026** (issued 8 December 2017) | Flag as a current reference. IMDRF/SaMD WG/N41 FINAL:2017 is unaffected. | High | 2026-12-10 |
+| Design Control Guidance for Medical Device Manufacturers | **Withdrawn 2 February 2026** (issued 11 March 1997) | Flag as a current reference. | High | 2026-12-10 |
+| Distribution of In Vitro Diagnostic Products Labeled for Research Use Only or Investigational Use Only | Final, **25 November 2013** | — | High | 2026-12-10 |
+| In Vitro Companion Diagnostic Devices | Final, **6 August 2014** | — | High | 2026-12-10 |
+| Postmarket Management of Cybersecurity in Medical Devices | Final, **28 December 2016** | — | High | 2026-12-10 |
+| Quality System Information for Certain Premarket Application Reviews | Final, 3 February 2003, still posted | A replacement, "Quality Management System Information for Certain Premarket Submission Reviews", was issued as a draft in October 2025 and is not final. | High | 2026-12-10 |
+
+FDA's guidance pages show a "content current as of" date. That is the date the
+web page was last maintained, not the date the guidance was issued. Take the
+issue date from the guidance's cover page.
 
 ## MDSAP and guidance
 

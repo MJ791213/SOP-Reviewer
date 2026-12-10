@@ -34,8 +34,8 @@ draft that still needs its content built up against the standards, use
 
 - **The SOP**, as `.docx` (best) or `.pdf`. A `.docx` lets every header part, the page-number fields and the file's title property be read. A `.md` / `.txt` export has no header or footer: say so, and ask for the controlled file.
 - **The previous revision**, when there is one. With it, the revision history is checked against what actually changed. Without it, only against the current text. Ask for it once if the SOP is not an initial release; do not block on it.
-- **Pillar's controlled standards list**, if it is not already in `assets/controlled-standards-list.json`. Without it, citations are checked against the skill's own register, and every such result is a prompt to confirm, not a finding.
-- **The real file name**, if the upload renamed the file. The file name is checked, so it matters.
+- **Pillar's standards log** (FM-4.2.4-02 STANDARDS LOG), when a newer revision exists than the one in `assets/controlled-standards-list.json`. An attached log always replaces the built-in copy. If the built-in copy is empty and no log is attached, citations are checked against the skill's own register, and every such result is a prompt to confirm, not a finding.
+- **The real file name**, if the upload renamed the file. The file name is checked, so it matters. Pillar's file name is the header title exactly: `WI-7.4.3-01 - VERIFICATION OF PURCHASED PRODUCT.docx`.
 
 If no document was attached, ask for it. Never review an SOP from its title.
 
@@ -43,9 +43,9 @@ If no document was attached, ask for it. Never review an SOP from its title.
 
 | # | Check | What must be true |
 |---|---|---|
-| 1 | **File name** | The file name carries the document id, the title and (if it states one) the revision, and each is the same as in the page header. No "draft", "copy", "redline". |
-| 2 | **Header and footer** | One document id, one title and one revision in every header part, first-page headers included. Page x of y from fields. Footer carries the controlled-copy statement and the template id, and repeats nothing that disagrees with the header. |
-| 3 | **Revision** | The header revision is the latest entry of the revision history table. Entries are in sequence, dated in order, complete, and free of Draft / TBD / Pending. |
+| 1 | **File name** | The file name is the header title, to the letter: `<document id> - <TITLE>`, with no revision. No "draft", "copy", "redline". |
+| 2 | **Header and footer** | One document id, one title and one revision in every header part. The header title agrees with the eQMS title property stored in the file. Page x of y from fields. The footer carries "Distributed Electronically / Hardcopy is Uncontrolled" and the current template, **Doc. Template Form-0001 Rev. 10**. |
+| 3 | **Revision** | The header shows the major revision only (`Rev. 20`), and it is the latest entry of the revision history table. Entries are in sequence, dated in order, complete, and free of Draft / TBD / Pending. |
 | 4 | **Revision history against the content** | Every update the table lists is in the body, in the section it names, and says what the entry says. With the previous revision: every substantive difference has an entry, and no entry describes a change that was not made. |
 | 5 | **Internal consistency** | No two parts of the SOP contradict each other: quantities, limits, intervals, responsibilities, approvals, retention, definitions, cross-references, referenced documents. |
 | 6 | **Regulations and standards** | Every standard and regulation cited is correctly named, at the edition on Pillar's controlled standards list, and cited the same way throughout. Every regulatory fact the SOP states is verified. No change in this revision removes or weakens a requirement. |
@@ -58,19 +58,23 @@ scripts collect the evidence and you read it.
 ### Step 1 — Extract
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/extract_sop.py" <file> --out <scratch>/new --strict-template [--name "<real file name>"] [--today YYYY-MM-DD]
+python3 "${CLAUDE_SKILL_DIR}/scripts/extract_sop.py" <file> --out <scratch>/new [--name "<real file name>"] [--today YYYY-MM-DD]
 ```
 
 Writes `extract.json`:
 
 - `document_control` — the file name, header, footer and revision history checks, each PASS / FAIL / REVIEW / N/A with the evidence, plus `latest_entry_claims` and `file_name`.
 - `consistency` — candidates for contradictions inside the SOP.
+- `custom_properties` — what the eQMS (Qualtrax) stamped into the file: `##TITLE##`, `##NUMBER##`, `##REVISION##`, `##STATUS##`, `##DATE_PUBLISHED##`.
 - `sections`, `citations`, `placeholders`, `vague_terms`, `normative`, `roles`, `retention_statements` — the text and what was harvested from it.
 
-`--strict-template` applies Pillar's template: a footer without the
-controlled-copy statement or the template id is a FAIL. Pass `--name` whenever
-the upload changed the file name (an 8-character prefix is stripped
-automatically). Honour the `warnings`.
+Pillar's conventions are applied from `assets/pillar-conventions.json`: the
+footer statement and template revision are required, the header carries the
+major revision only, the effective date lives in the eQMS and not in the
+document. Add `--no-conventions` only for a document that is not on Pillar's
+template, and say so in the review. Pass `--name` whenever the upload changed
+the file name (an 8-character prefix is stripped automatically and `_` is read
+as a space). Honour the `warnings`.
 
 When `heading_number_source` is `inferred` or `pdf-text`, cite sections by
 heading title as well as number: the numbers were reconstructed.
@@ -78,7 +82,7 @@ heading title as well as number: the numbers were reconstructed.
 ### Step 2 — Compare with the previous revision, when supplied
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/extract_sop.py" <previous file> --out <scratch>/old --strict-template
+python3 "${CLAUDE_SKILL_DIR}/scripts/extract_sop.py" <previous file> --out <scratch>/old
 ```
 
 ```bash
@@ -93,14 +97,20 @@ claim matching is a keyword suggestion: read both lists before reporting.
 ### Step 3 — Check the citations
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/check_citations.py" --extract <scratch>/new/extract.json --out <scratch>/new [--controlled-list <Pillar standards list.xlsx|.csv|.json>]
+python3 "${CLAUDE_SKILL_DIR}/scripts/check_citations.py" --extract <scratch>/new/extract.json --out <scratch>/new [--controlled-list <attached standards log.xlsx>]
 ```
 
 Writes `citations.json`: one row per citation (OK / EDITION DIFFERS /
-NO EDITION CITED / NOT ON LIST / UNVERIFIED) with its basis, the same standard
-cited with two editions, and retired wording. If its first line says "the
-skill register only", Pillar's list was not available: say so in the review's
-first paragraph.
+NO EDITION CITED / NOT ON LIST / UNVERIFIED) with its basis and the log's line
+number, FDA guidance the log lists by title and the SOP names
+(`guidance_cited_by_title`), the same standard cited with two editions, and
+retired wording. The first line of its output names the list used and its
+revision: repeat that in the review's first paragraph. If it says "the skill
+register only", no list was available: say so.
+
+The standards log is read in its own layout (Line ID | Body | Number |
+Description | Revision | Category | Notes). A row marked Legacy is not an
+active row: an SOP that cites it is cited as legacy on the log.
 
 ### Step 4 — Read and judge
 
@@ -156,7 +166,9 @@ reach it.
 
 ## Notes and limits
 
-- `assets/controlled-standards-list.json` is where Pillar's controlled standards list goes. Until it has entries, the citation check says so and falls back to the skill's register.
+- `assets/controlled-standards-list.json` holds Pillar's standards log as loaded (its `source_document`, `source_revision` and `source_date` say which revision). It is a copy: the log in Qualtrax is the controlled one. When the user attaches a newer log, use it with `--controlled-list` and say which revision you used. If the file has no entries, the citation check says so and falls back to the skill's register.
+- `assets/pillar-conventions.json` holds the template facts the checks apply (template Form-0001 Rev. 10, confirmed 2026-12-10). When the template is revised, the file must be updated, or FTR-3 fails every document on the new template: if a document fails FTR-3 with a higher template revision than the file knows, ask whether the template was revised before reporting an error.
+- Markets: the United States and the European Union for every document. Some products also go to Japan or other regions, at present mainly as investigational use only (IUO) or research use only (RUO) products. Check another region's requirements only when the document names that region.
 - The skill's register is a convenience aid, not a controlled list. Each row carries a confidence mark and a verification date.
 - This review does not perform a clause-by-clause gap analysis of the SOP against ISO 13485 or the regulations. It checks that what the SOP cites and states is right, and that this revision did not make it worse. For a gap analysis, use `sop-compliance-content-review`.
 - Sister skills: `doc-revision-review` writes an annotated copy of a document with the differences marked; `dcr-change-order-reviewer` fills in the change order.

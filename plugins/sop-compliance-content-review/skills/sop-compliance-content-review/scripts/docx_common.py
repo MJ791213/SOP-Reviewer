@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Shared .docx traversal helpers for the SOP review scripts (kept in shared/, copied into each plugin).
 
-Shared verbatim with the pillar-doc-review `doc-revision-review` skill so that
-both skills read a Word document the same way: same section tree, same heading
-numbers rebuilt from numbering.xml, same header/footer handling. Keep the two
-copies in step; a divergence here makes two reviews of the same SOP disagree
-about which section a finding is in.
+Reads a Word document the way a reader sees it: the section tree, heading
+numbers rebuilt from numbering.xml, header and footer parts, and text that
+templates lock inside content controls and fields.
 """
 import re
 
@@ -23,25 +21,42 @@ except ImportError:  # pragma: no cover
 # Patterns shared across the skill
 # --------------------------------------------------------------------------
 
-#: Pillar document identifiers: DES-0028, UM-0106, RSK-0017, LB-0669, SRS-219 ...
-DOC_ID_RE = re.compile(r"\b([A-Z]{2,5})-(\d{3,6})\b")
+#: Controlled-document identifiers, in the forms Pillar uses:
+#:   DES-0028, UM-0106, LB-0669, SRS-219, TP-0011      prefix and number
+#:   WI-7.4.3-01, QM-4.2.2-01, FM-4.2.4-02             prefix, QMS clause, sequence
+#:   Form-0001, FORM-0255, Form 0344                   forms and templates
+DOC_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    r"([A-Z]{2,5})-(\d+(?:\.\d+){1,3}-\d{1,3})"      # WI-7.4.3-01
+    r"|([A-Z]{2,5})-(\d{3,6})"                        # DES-0028
+    r"|(F[Oo][Rr][Mm])[\s\-]?(\d{3,5})"                # Form-0001, FORM-0255, Form 0344
+    r")(?![A-Za-z0-9])")
 
 #: Prefixes that look like a document id but name a standard or a regulator:
 #: "ISO-13485", "IEC-62304", "CFR-820" are citations, not controlled documents.
 STANDARD_PREFIXES = {
     "ISO", "IEC", "EN", "BS", "DIN", "JIS", "ASTM", "AAMI", "ANSI", "CLSI", "ICH",
     "CFR", "USC", "UL", "USP", "GHTF", "IMDRF", "MDCG", "MDSAP", "FDA", "CE", "TR",
-    "TS", "NIST", "IEEE", "AMD", "CSA", "GB", "YY", "ISBN", "ISSN", "DOI",
+    "TS", "NIST", "IEEE", "AMD", "CSA", "GB", "YY", "ISBN", "ISSN", "DOI", "ISTA",
+    "MIL", "STD", "ASQ", "ASSP", "EP", "MM", "HE",
 }
 
 
 def document_ids(text):
-    """Controlled-document ids in a text, in order, without standards citations."""
+    """Controlled-document ids in a text, in order, without standards citations.
+
+    "FORM-0255", "Form 0344" and "Form-0344" are one family and come back as
+    "Form-0255", "Form-0344".
+    """
     out = []
     for m in DOC_ID_RE.finditer(text or ""):
-        if m.group(1) in STANDARD_PREFIXES:
-            continue
-        key = "%s-%s" % (m.group(1), m.group(2))
+        if m.group(5):
+            key = "Form-%s" % m.group(6)
+        else:
+            prefix, number = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+            if prefix in STANDARD_PREFIXES:
+                continue
+            key = "%s-%s" % (prefix, number)
         if key not in out:
             out.append(key)
     return out
@@ -102,18 +117,80 @@ def revision_sort_key(rev):
 # Traversal
 # --------------------------------------------------------------------------
 
+def _block_children(elm):
+    """Paragraph and table elements under a body / cell / header element, with
+    block-level content controls (w:sdt) opened. Templates lock header and
+    footer text inside content controls; without this their text is invisible."""
+    for child in elm.iterchildren():
+        if child.tag in (qn("w:p"), qn("w:tbl")):
+            yield child
+        elif child.tag == qn("w:sdt"):
+            content = child.find(qn("w:sdtContent"))
+            if content is not None:
+                for inner in _block_children(content):
+                    yield inner
+
+
 def iter_block_items(parent):
     """Yield paragraphs and tables of a body / cell / header in document order.
 
     ``document.paragraphs`` does not reach header or footer parts, and it
-    silently drops tables; this walks the XML children instead.
+    silently drops tables and anything inside a content control; this walks
+    the XML children instead.
     """
     elm = parent.element.body if hasattr(parent, "element") and hasattr(parent.element, "body") else parent._element
-    for child in elm.iterchildren():
+    for child in _block_children(elm):
         if child.tag == qn("w:p"):
             yield Paragraph(child, parent)
-        elif child.tag == qn("w:tbl"):
+        else:
             yield Table(child, parent)
+
+
+_MC_FALLBACK = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
+
+
+def para_text(p):
+    """The text of a paragraph as Word shows it.
+
+    ``paragraph.text`` reads only the runs that are direct children, so text
+    inside an inline content control, a field result inside one, or a text box
+    comes back empty. This reads every w:t below the paragraph, leaving out
+    field codes (w:instrText), deleted text (w:delText) and the fallback copy
+    of a drawing.
+    """
+    elm = p._p if hasattr(p, "_p") else p
+    out = []
+
+    def walk(node):
+        for child in node.iterchildren():
+            tag = child.tag
+            if tag == _MC_FALLBACK or tag in (qn("w:instrText"), qn("w:delText"), qn("w:pPr"),
+                                              qn("w:rPr")):
+                continue
+            if tag == qn("w:t"):
+                out.append(child.text or "")
+            elif tag == qn("w:tab"):
+                out.append("\t")
+            elif tag in (qn("w:br"), qn("w:cr")):
+                out.append("\n")
+            else:
+                walk(child)
+
+    walk(elm)
+    return "".join(out)
+
+
+def cell_text(cell):
+    """Text of a table cell, content controls and nested tables included."""
+    tc = cell._tc if hasattr(cell, "_tc") else cell
+    parts = []
+    for child in _block_children(tc):
+        if child.tag == qn("w:p"):
+            parts.append(para_text(child))
+        else:
+            for row in child.iter(qn("w:tr")):
+                parts.append(" ".join(cell_text(c) for c in row.iterchildren(qn("w:tc"))))
+    return "\n".join(parts)
 
 
 def para_level(p):
@@ -143,7 +220,7 @@ def table_rows(tbl):
 
 def table_text_rows(tbl):
     """Rows of a table as lists of plain strings."""
-    return [[c.text.strip() for c in row] for row in table_rows(tbl)]
+    return [[cell_text(c).strip() for c in row] for row in table_rows(tbl)]
 
 
 def text_of(container):
@@ -151,7 +228,7 @@ def text_of(container):
     parts = []
     for block in iter_block_items(container):
         if isinstance(block, Paragraph):
-            parts.append(block.text)
+            parts.append(para_text(block))
         else:
             for row in table_text_rows(block):
                 parts.append(" | ".join(row))
@@ -197,7 +274,7 @@ def heading_level(p, allow_text_fallback=True):
     if "list" in style.strip().lower():
         return None
 
-    text = p.text.strip()
+    text = para_text(p).strip()
     if NOT_A_HEADING_RE.match(text):
         return None
     m = HEADING_NUM_RE.match(text)
@@ -390,7 +467,7 @@ class HeadingNumberer:
     def number_for(self, paragraph, level):
         if level is None or level == 0:
             return None
-        text = (paragraph.text or "").strip()
+        text = (para_text(paragraph) or "").strip()
         if not text:
             return None
         ppr = paragraph._p.pPr

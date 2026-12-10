@@ -1,11 +1,14 @@
 # Expected findings on the fixtures
 
-`make_fixture.py` builds four SOPs with defects planted on purpose, and a
-small controlled standards list. `selftest.py` asserts that the scripts still
+`make_fixture.py` builds four SOPs on a generic template (QSP-…) and two
+work instructions on Pillar's template (WI-…) with defects planted on purpose,
+a small controlled standards list, and a standards log in Pillar's layout. `selftest.py` asserts that the scripts still
 surface every one. This file is the baseline a review of the fixtures should
 reach. If a change to the skill loses one of these, the change is wrong.
 
-Run everything with `--strict-template --today 2026-12-09`.
+Run the QSP fixtures with `--no-conventions --strict-template --today
+2026-12-09` (they are on another company's template), and the WI fixtures with
+`--today 2026-12-09` alone, so Pillar's conventions apply.
 
 ## QSP-0043_Training_Rev4.docx — every document control defect
 
@@ -28,6 +31,42 @@ Run everything with `--strict-template --today 2026-12-09`.
 | REV-10 | FAIL | Effective date before the latest entry's date |
 
 Verdict: **Not ready.**
+
+## WI-7.5.1-03 - REAGENT LABELLING.docx — correct, on Pillar's template
+
+No FAIL and no REVIEW. The header title is a `DOCPROPERTY ##TITLE##` field in a
+locked content control; the footer sits in a content control and reads
+"Distributed Electronically / Hardcopy is Uncontrolled … Doc. Template
+Form-0001 Rev. 10"; there is no title on page 1 and no effective date. The
+revision history dates are written three ways (`2023-05-02`, `03 MAR 2024`,
+`16Aug2024`): all are read, and REV-5 passes with a recommendation to use one
+format. HDR-7, FN-3, FTR-4, REV-8 and REV-10 are N/A.
+
+Verdict: **Ready to publish.**
+
+## WI-7.5.1-04 - EQUIPMENT CLEANING AND MAINTENANCE.docx — Pillar template, defects
+
+| Check | Result | What was planted |
+|---|---|---|
+| HDR-3 | FAIL | The header field still shows "EQUIPMENT CLEANING"; the eQMS title property says "EQUIPMENT CLEANING AND MAINTENANCE" |
+| FN-2 | FAIL | The file name follows the new title, the header the old one |
+| FTR-3 | FAIL | Footer says Form-0001 Rev. 9; the current template is Rev. 10 |
+| REV-9 | FAIL | The latest entry cites §5.4 for a title that is §5.3. Step §5.2.4 and a removal from §5.6 are left for the reviewer |
+| HDR-8 | REVIEW | The file carries the eQMS properties of Rev 3; the header says Rev. 6 |
+| FTR-2 | REVIEW | "Uncontrolled when printed": not the template's words |
+| REV-5 | REVIEW | Rev 3 is dated before Rev 2: an earlier entry, so a correction to propose |
+| REV-11 | REVIEW | Rev 3 is dated a year before Qualtrax published it |
+
+Verdict: **Not ready.**
+
+## standards-log.xlsx — a log in Pillar's layout
+
+Ten rows under `Line ID | Body | Number | Description | Revision | Category |
+Notes`, behind a cover sheet. Read correctly: ISO 14971 has an active row
+(2019, A11:2021) and a legacy row (2007); CLSI EP05 is a 4th edition; 21 CFR
+820 has no edition; the FDA guidance row is kept by title; "Lagacy" still
+means legacy. An SOP citing ISO 14971:2007, CLSI EP05-A3 and ISO/TR 14969 gets
+EDITION DIFFERS for each; 21 CFR 803 and IEC 62366-1 are NOT ON LIST.
 
 ## QSP-0044 Internal Audit Procedure Rev 2.docx — correct, awkwardly built
 

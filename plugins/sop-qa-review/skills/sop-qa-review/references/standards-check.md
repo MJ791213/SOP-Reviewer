@@ -18,9 +18,24 @@ revision time is narrower, and it is what this check looks for.
 
 ## A. Citations against the controlled standards list
 
-**Pillar's controlled standards list is the authority.** It lives in
-`assets/controlled-standards-list.json`, or is passed with
-`--controlled-list` as the `.xlsx` / `.csv` / `.json` the user supplies.
+**Pillar's standards log is the authority**: FM-4.2.4-02 STANDARDS LOG, kept in
+Qualtrax. A copy is loaded in `assets/controlled-standards-list.json`; its
+`source_revision` and `source_date` say which revision. A log the user attaches
+is passed with `--controlled-list` and replaces the copy. Name the revision you
+used in the review's first paragraph.
+
+The log is read in its own layout: Line ID | Body | Number | Description |
+Revision | Category | Notes. What the reader does with it:
+
+- "ISO (EN)" + "14971" + "2019; (EN: 2019+A11:2021)" is ISO 14971, edition 2019, amendment A11:2021. `EN ISO 14971:2019` and `ISO 14971:2019` both match it.
+- "2022; (EN) 2021+A1:2025" gives two acceptable editions, 2022 and 2021.
+- A CLSI row's "4th ed. 2025" is compared with the suffix the SOP cites: `EP05-A3` is the third edition, so it differs.
+- A regulation (21 CFR 820, IVDR) has no edition: the text in force is the edition.
+- A row whose Notes or Category say Legacy, superseded or withdrawn is not an active row. An SOP that cites only a legacy row is reported as EDITION DIFFERS with the log's note.
+- FDA guidance listed by title only (Number "N/A") is found in the SOP by its title, under `guidance_cited_by_title`.
+- A row the reader could not use is listed under `controlled_list.problems`. Report it as a note for the owner of the log, not as an error in the SOP.
+
+Each result carries `list_lines`: quote the log's line number in the table.
 
 | Result | Means | Report as |
 |---|---|---|
@@ -107,12 +122,12 @@ not cause, say so in one line under Recommendations and suggest a
 
 ## Markets
 
-Pillar's markets decide which regulations a citation has to satisfy. Until the
-user says otherwise, assume the United States (21 CFR 820 QMSR, 803, 806, 809,
-830, Part 11) and the European Union (IVDR). If the SOP names other markets
-(Canada, UK, Japan, China, Australia, Brazil; MDSAP), check that their
-regulations are cited, and report anything you could not verify. Do not add
-market requirements the SOP and the user have not mentioned.
+Pillar's markets decide which regulations a citation has to satisfy.
+
+- **Every document**: the United States (21 CFR 820 QMSR, 803, 806, 809, 830, Part 11) and the European Union (IVDR).
+- **Some products**: Japan and other regions, at present mainly as investigational use only (IUO) and research use only (RUO) products. Check another region's requirements only when the SOP names that region, and report anything you could not verify. Do not add a requirement for a market the SOP does not name.
+- **IUO and RUO products**: when the SOP covers them, check that it keeps them apart from the IVD products. In the US, their labelling statements are set by 21 CFR 809.10(c), and FDA's guidance "Distribution of In Vitro Diagnostic Products Labeled for Research Use Only or Investigational Use Only" (25 November 2013) describes what FDA looks at. An SOP that lets an RUO or IUO product be promoted, labelled or supported as if it were for clinical diagnostic use is an error to raise, whatever the market.
+- The standards log carries no Japanese regulation (the PMD Act, MHLW Ministerial Ordinance No. 169) at the revision loaded. If an SOP cites one, it is NOT ON LIST: report it, and do not judge the citation's edition from memory.
 
 ## Writing the table
 

@@ -57,13 +57,17 @@ from docx_common import (  # noqa: E402
     HEADING_NUM_RE,
     REV_RE,
     HeadingNumberer,
+    cell_text,
     document_ids,
     heading_level,
     iter_block_items,
     normalise,
+    para_text,
     table_text_rows,
     text_of,
 )
+
+from docx.oxml.ns import qn  # noqa: E402
 
 import consistency  # noqa: E402
 
@@ -134,7 +138,9 @@ CITATION_PATTERNS = [
     ),
     ("eu_shorthand", re.compile(r"\b(IVDR|MDR|IVDD|MDD|AIMDD)\b")),
     ("ich", re.compile(r"\bICH\s*([A-Z]\s?\d+[A-Z]?(?:\s*\(\s*R\d+\s*\))?)", re.I)),
-    ("imdrf", re.compile(r"\b(IMDRF|GHTF|MDCG|MDSAP)\b[/\s:-]*([A-Za-z0-9/\.\-]{0,24})")),
+    ("imdrf", re.compile(r"\b(IMDRF|GHTF|MDCG|MDSAP)\b[/\s:-]*([A-Za-z0-9/\.\-]{0,24}"
+                         r"(?:\s+WG\s?/\s?N\d+[A-Za-z0-9]*)?(?:\s*FINAL)?(?:\s?:\s?\d{4})?)")),
+    ("standard_en", re.compile(r"\bEN\s+(\d{3,5}(?:[-‑]\d+)*)(?:\s*[:\-]\s*(\d{4}))?")),
     ("clsi", re.compile(r"\b(?:CLSI\s*)?((?:EP|GP|MM|AUTO|POCT|QMS|C|H|M)\d{1,3}(?:-A\d?|-Ed\d)?)\b")),
     ("fda_guidance", re.compile(r"\b(510\(k\)|PMA|De Novo|QSIT|QMSR|QSR)\b")),
     ("other_standard", re.compile(r"\b(USP|Ph\.?\s?Eur\.?|WHO\s+TRS|OECD\s+GLP)\b")),
@@ -192,6 +198,30 @@ def sentences(text):
 # --------------------------------------------------------------------------
 
 
+def etree_xml(element):
+    from lxml import etree
+    return etree.tostring(element, encoding="unicode")
+
+
+def custom_properties(path):
+    """Custom document properties (docProps/custom.xml), as an eQMS stamps them:
+    Qualtrax writes ##TITLE##, ##NUMBER##, ##REVISION##, ##STATUS## ..."""
+    import zipfile
+    try:
+        with zipfile.ZipFile(path) as z:
+            xml = z.read("docProps/custom.xml").decode("utf-8", "replace")
+    except Exception:
+        return {}
+    props = {}
+    for m in re.finditer(r'<property\b[^>]*\bname="([^"]+)"[^>]*>\s*<vt:\w+>(.*?)</vt:\w+>',
+                         xml, re.S):
+        value = re.sub(r"\s+", " ", m.group(2)).strip()
+        value = (value.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+                 .replace("&quot;", '"').replace("&apos;", "'"))
+        props[m.group(1)] = value
+    return props
+
+
 def collect_headers_footers(document):
     headers, footers = [], []
     for i, sec in enumerate(document.sections):
@@ -211,21 +241,24 @@ def collect_headers_footers(document):
             except Exception:
                 continue
             fields = sorted(set(re.findall(r"\b(PAGE|NUMPAGES|SECTIONPAGES)\b", xml)))
+            # Fields that pull their text from a document property: the header
+            # shows the cached value until the fields are next updated.
+            property_fields = sorted(set(
+                m.strip() for m in re.findall(r"DOCPROPERTY\s+\"?([^\\\"<]+?)\"?\s*(?:\\|<)", xml)))
             # Cells whose text comes from a page field: their digits are page
             # numbers, never a revision.
             page_field_cells = []
             try:
-                for tbl in part.tables:
-                    for row in tbl.rows:
-                        for cell in row.cells:
-                            if re.search(r"\b(PAGE|NUMPAGES|SECTIONPAGES)\b", cell._tc.xml):
-                                page_field_cells.append(normalise(cell.text))
+                for tc in part._element.iter(qn("w:tc")):
+                    if re.search(r"\b(PAGE|NUMPAGES|SECTIONPAGES)\b", etree_xml(tc)):
+                        page_field_cells.append(normalise(cell_text(tc)))
             except Exception:
                 pass
             if t.strip() or fields:
                 bucket.append(
                     {"section": i, "type": kind, "text": t, "has_page_fields": bool(fields),
-                     "fields": fields, "page_field_cells": page_field_cells}
+                     "fields": fields, "page_field_cells": page_field_cells,
+                     "property_fields": property_fields}
                 )
     return headers, footers
 
@@ -240,7 +273,7 @@ def build_sections_docx(document):
                "paragraphs": [], "tables": []}
     for block in iter_block_items(document):
         if block.__class__.__name__ == "Paragraph":
-            text = normalise(block.text)
+            text = normalise(para_text(block))
             if not text:
                 continue
             lvl = heading_level(block, allow_text_fallback=allow_text_headings)
@@ -289,6 +322,7 @@ def read_docx(path):
         "sections": sections,
         "title_paragraph": title_paragraph,
         "core_title": core_title,
+        "custom_properties": custom_properties(path),
         "heading_number_source": number_source,
     }
 
@@ -563,6 +597,11 @@ def identify_document(raw):
                  and not re.fullmatch(r"(?:Page\s*)?\d+(\s*of\s*\d+)?", c.strip(), re.I)]
         if cands:
             header_title = max(cands, key=len)
+            # "WI-7.4.3-01 - VERIFICATION OF PURCHASED PRODUCT": the id leads the title.
+            stripped = re.sub(r"^\s*[\-–:|]\s*", "",
+                              DOC_ID_RE.sub("", header_title, count=1)).strip()
+            if stripped and DOC_ID_RE.match(header_title.strip()):
+                header_title = stripped
 
     return {
         "doc_ids": doc_ids,
@@ -699,6 +738,10 @@ def main():
     ap.add_argument("--strict-template", action="store_true",
                     help="the template requires a controlled-copy statement and a "
                          "template id in the footer: their absence is a FAIL, not a REVIEW")
+    ap.add_argument("--no-conventions", action="store_true",
+                    help="judge the document without the company conventions file "
+                         "(assets/pillar-conventions.json): for a document on another "
+                         "company's template")
     args = ap.parse_args()
     today = None
     if args.today:
@@ -730,7 +773,8 @@ def main():
     if doc_control:
         control = doc_control.run(raw, document, sections, today=today,
                                   filename=args.name or os.path.basename(path),
-                                  strict_template=args.strict_template)
+                                  strict_template=args.strict_template,
+                                  conventions=False if args.no_conventions else None)
     # A bare header value the revision history corroborates is a revision.
     if (control and control["header_revision_confidence"] == "inferred-corroborated"
             and document["revision_confidence"] in ("uncorroborated", "not found")):
@@ -771,6 +815,9 @@ def main():
         "headers": raw["headers"],
         "footers": raw["footers"],
         "heading_number_source": raw["heading_number_source"],
+        "custom_properties": {k: v for k, v in (raw.get("custom_properties") or {}).items()
+                              if k.strip("#").upper() in ("TITLE", "NUMBER", "REVISION", "STATUS",
+                                                          "DATE_PUBLISHED", "DATE_APPROVED")},
         "sections": [
             {
                 "number": s.get("number"),
