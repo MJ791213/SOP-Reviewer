@@ -52,7 +52,7 @@ and the SOP is never modified.
 ```
 
 ```bash
-/plugin install sop-qa-review@sop-reviewer
+/plugin install sop-qa-review@sop-qa-review
 ```
 
 Then upload an SOP and ask for a review, or invoke it directly:
