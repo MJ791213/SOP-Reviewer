@@ -1,0 +1,821 @@
+{
+  "schema": "device-type-modules/1",
+  "note": "What a quality system procedure has to cover so that it works for each kind of medical device. Used to judge whether a generic SOP is universal. Standards are named without editions: take the edition and its confidence from standards-register.json. Every regulatory pointer is a pointer to open, not quoted text; clause paraphrases are written for review. 'by_subject' is keyed by the subject ids of sop-type-map.json.",
+  "universal": "A universal SOP states its core requirement once for every device, then adds the device-type requirement as a conditional clause ('Where the device is supplied sterile, ...') or routes it to a named procedure. It never silently assumes one device type.",
+  "modules": [
+    {
+      "id": "ivd",
+      "name": "In vitro diagnostic devices (reagents, kits, calibrators, controls, IVD instruments, IVD software)",
+      "applies_when": "The company makes, or may make, a product that examines specimens taken from the human body.",
+      "keywords": [
+        "in vitro diagnostic",
+        "ivd",
+        "reagent",
+        "assay",
+        "specimen",
+        "calibrator",
+        "control material",
+        "analytical performance",
+        "clinical performance",
+        "performance evaluation",
+        "lot release",
+        "limit of detection",
+        "ivdr",
+        "809.10"
+      ],
+      "standards": [
+        [
+          "ISO 18113 series",
+          "Information supplied by the manufacturer (labels, IFU) for IVD reagents and instruments"
+        ],
+        [
+          "ISO 15223-1",
+          "Symbols on labels"
+        ],
+        [
+          "ISO 20916",
+          "Clinical performance studies using human specimens"
+        ],
+        [
+          "ISO 23640",
+          "Stability evaluation of IVD reagents"
+        ],
+        [
+          "ISO 17511",
+          "Metrological traceability of calibrators and control materials"
+        ],
+        [
+          "CLSI EP series",
+          "Analytical performance study designs (precision, linearity, detection capability, interference, stability)"
+        ],
+        [
+          "IEC 61010-1 and IEC 61010-2-101",
+          "Safety of IVD instruments (not IEC 60601-1)"
+        ],
+        [
+          "ISO/TR 24971",
+          "Guidance on ISO 14971, including IVD-specific guidance"
+        ]
+      ],
+      "regulations": [
+        [
+          "Regulation (EU) 2017/746 (IVDR)",
+          "EU IVDs: classes A-D, performance evaluation, PMPF"
+        ],
+        [
+          "21 CFR Part 809",
+          "US IVD labelling and RUO / IUO statements"
+        ],
+        [
+          "21 CFR Parts 862, 864, 866",
+          "US IVD classification regulations"
+        ]
+      ],
+      "by_subject": {
+        "design-control": [
+          "Design inputs include intended use, specimen types, analyte, measuring range and performance claims.",
+          "Design verification and validation are the analytical and clinical performance studies; the SOP names performance evaluation (scientific validity, analytical performance, clinical performance) rather than clinical evaluation.",
+          "Stability (shelf-life, in-use, transport) and calibrator traceability are design outputs."
+        ],
+        "risk-management": [
+          "Harm is usually indirect: an incorrect, delayed or missing result. The SOP's hazard identification covers false positive, false negative and misinterpretation.",
+          "Risk to the operator from specimens and reagents (biohazard, chemical) is covered."
+        ],
+        "method-validation": [
+          "Analytical performance characteristics are listed and each has an acceptance criterion set before testing."
+        ],
+        "stability": [
+          "Shelf-life, in-use (open vial, on-board) and transport stability are each covered, with real-time data required to confirm accelerated claims."
+        ],
+        "clinical-performance-study": [
+          "Studies with human specimens follow ISO 20916 (not ISO 14155); specimen consent, leftover specimens and ethics review are addressed."
+        ],
+        "labeling-udi": [
+          "Label and IFU content for IVDs: intended purpose, specimen, storage, limitations, performance characteristics.",
+          "RUO / IUO labelling is controlled where such products exist."
+        ],
+        "production-process-control": [
+          "Batch / lot records, in-process and final QC release testing against specifications, and reference material or QC panel control.",
+          "Lot-to-lot consistency of critical reagents."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "Acceptance of critical biological raw materials (antibodies, enzymes, oligonucleotides) by functional testing, not only a certificate."
+        ],
+        "supplier-control": [
+          "Critical biological raw material suppliers are identified and changes at the supplier are notified."
+        ],
+        "storage-distribution": [
+          "Temperature-controlled storage and shipping; excursions are evaluated against stability data."
+        ],
+        "identification-traceability": [
+          "Kit, component lot and expiry traceability; expiry of a kit derives from its shortest-dated component."
+        ],
+        "complaint-handling": [
+          "Complaints about erroneous results are evaluated with retained samples and lot QC data."
+        ],
+        "vigilance-reporting": [
+          "Reportability considers indirect harm from an incorrect result."
+        ],
+        "post-market-surveillance": [
+          "Post-market performance follow-up (PMPF) or a justification for not doing it; external quality assessment and literature as data sources."
+        ],
+        "change-control": [
+          "Changes to raw materials, calibrator value assignment or cut-offs trigger performance re-verification."
+        ]
+      },
+      "usually_not_relevant_to": [
+        "sterilization"
+      ],
+      "note": "Biocompatibility (ISO 10993) rarely applies to IVD reagents; it can apply to specimen collection devices that contact the patient."
+    },
+    {
+      "id": "active",
+      "name": "Active / electrical and electronic devices (electromedical equipment, instruments, hardware with firmware)",
+      "applies_when": "The device depends on an electrical or other power source: mains or battery powered equipment, instruments, wearables.",
+      "keywords": [
+        "electrical safety",
+        "60601",
+        "61010",
+        "emc",
+        "electromagnetic",
+        "essential performance",
+        "leakage current",
+        "hipot",
+        "dielectric",
+        "firmware",
+        "battery",
+        "preventive maintenance",
+        "servicing",
+        "type test",
+        "electrostatic"
+      ],
+      "standards": [
+        [
+          "IEC 60601-1 and collaterals (-1-2 EMC, -1-6 usability, -1-8 alarms, -1-11 home use) and the -2-x particular standards",
+          "Basic safety and essential performance of medical electrical equipment"
+        ],
+        [
+          "IEC 61010-1 (and -2-101 for IVD instruments)",
+          "Safety of laboratory and IVD equipment"
+        ],
+        [
+          "IEC 62304",
+          "Software and firmware life cycle"
+        ],
+        [
+          "IEC 62366-1",
+          "Usability engineering"
+        ],
+        [
+          "IEC 62353",
+          "Recurrent test and test after repair"
+        ]
+      ],
+      "regulations": [
+        [
+          "21 CFR Subchapter J (Parts 1000-1050)",
+          "US radiation-emitting electronic products, where the device emits radiation (laser, X-ray, ultrasound)"
+        ],
+        [
+          "MDR / IVDR Annex I",
+          "General safety and performance requirements for devices with an energy source"
+        ]
+      ],
+      "by_subject": {
+        "design-control": [
+          "Design inputs include the applicable safety standards, essential performance, EMC environment and intended use environment (hospital, home, transport).",
+          "Verification includes type testing to the safety and EMC standards, by a competent test laboratory, on a unit representative of production.",
+          "Hardware, firmware and mechanical design outputs are each covered: schematics, bill of materials, firmware version."
+        ],
+        "risk-management": [
+          "Hazard identification covers energy hazards (electrical, thermal, mechanical, radiation), single-fault conditions and loss of essential performance."
+        ],
+        "production-process-control": [
+          "Routine production safety tests on every unit (protective earth, leakage, dielectric strength) with records per serial number.",
+          "ESD control and firmware loading / version control at production."
+        ],
+        "equipment-calibration": [
+          "Test equipment used for production safety tests and final functional test is calibrated and its failure triggers a review of product tested with it."
+        ],
+        "servicing-installation": [
+          "Installation, commissioning, preventive maintenance and repair are documented with acceptance criteria and records; a serviced unit is safety-tested before return.",
+          "Service reports are reviewed as possible complaints."
+        ],
+        "identification-traceability": [
+          "Serial-number traceability, including critical components and firmware version."
+        ],
+        "supplier-control": [
+          "Critical components (power supplies, batteries, safety-relevant parts) are controlled, with component obsolescence and change notification."
+        ],
+        "change-control": [
+          "A hardware, component or firmware change is assessed for re-testing to the safety and EMC standards."
+        ],
+        "labeling-udi": [
+          "Marking required by the safety standard (ratings, symbols, warnings) and the accompanying documents."
+        ],
+        "storage-distribution": [
+          "Transport and storage conditions (temperature, humidity, shock) and battery shipping rules."
+        ],
+        "complaint-handling": [
+          "Field failures, service events and returned units feed complaint evaluation and failure analysis."
+        ],
+        "process-validation": [
+          "Special processes (soldering, welding, bonding, potting) are validated where the result cannot be fully verified."
+        ],
+        "cybersecurity": [
+          "Connected hardware: interfaces, update mechanism and physical ports are in scope."
+        ]
+      },
+      "usually_not_relevant_to": [
+        "sterilization",
+        "stability"
+      ],
+      "note": "IVD instruments follow IEC 61010, not IEC 60601-1. Editions of the IEC 60601 and 61010 families are marked Unverified in the register: confirm before citing an edition."
+    },
+    {
+      "id": "software",
+      "name": "Software: software as a medical device (SaMD), software in a device, health software, AI-enabled functions",
+      "applies_when": "The device is, contains or is driven by software, including mobile apps, cloud services and firmware.",
+      "keywords": [
+        "software",
+        "samd",
+        "62304",
+        "soup",
+        "source code",
+        "version control",
+        "cybersecurity",
+        "sbom",
+        "vulnerability",
+        "security patch",
+        "algorithm",
+        "machine learning",
+        "cloud",
+        "configuration management",
+        "regression test"
+      ],
+      "standards": [
+        [
+          "IEC 62304",
+          "Software life cycle: safety classification, development, maintenance, problem resolution, configuration management"
+        ],
+        [
+          "IEC 82304-1",
+          "Health software products: product-level requirements for standalone software"
+        ],
+        [
+          "IEC 81001-5-1",
+          "Security activities in the health software life cycle"
+        ],
+        [
+          "IEC 62366-1",
+          "Usability engineering for the user interface"
+        ],
+        [
+          "IEC/TR 80002-1",
+          "Guidance on applying ISO 14971 to software"
+        ],
+        [
+          "IMDRF SaMD documents (N10, N12, N23, N41)",
+          "Definitions, risk categorization, QMS and clinical evaluation of SaMD (guidance)"
+        ]
+      ],
+      "regulations": [
+        [
+          "FD&C Act section 524B and FDA premarket cybersecurity guidance",
+          "US cyber devices: secure development, SBOM, vulnerability management plan"
+        ],
+        [
+          "FDA guidance on premarket submissions for device software functions",
+          "US documentation level for software"
+        ],
+        [
+          "MDR Annex VIII Rule 11 / IVDR classification rules; MDCG 2019-11, MDCG 2019-16",
+          "EU qualification, classification and cybersecurity guidance"
+        ],
+        [
+          "Regulation (EU) 2024/1689 (AI Act)",
+          "AI-enabled devices in the EU: confirm applicability and dates"
+        ]
+      ],
+      "by_subject": {
+        "design-control": [
+          "The SOP either contains or points to a software development procedure: planning, requirements, architecture, implementation, unit / integration / system testing, release.",
+          "Software safety classification drives the rigour of each activity.",
+          "Third-party and open-source components (SOUP / OTS) are identified, evaluated and tracked.",
+          "Design transfer means a controlled build and release, not a transfer to manufacturing."
+        ],
+        "software-lifecycle": [
+          "Maintenance and problem resolution run after release; each release has a known configuration and regression testing scope."
+        ],
+        "risk-management": [
+          "Software failure is treated as systematic (probability of failure is not estimated by frequency); security risks that can affect safety are in the risk file."
+        ],
+        "cybersecurity": [
+          "Threat modelling, security requirements, security testing, SBOM, vulnerability monitoring, coordinated disclosure and a patching timeline."
+        ],
+        "change-control": [
+          "Every software change is assessed for regression scope, safety class impact and regulatory significance before release.",
+          "Emergency patches have a defined expedited path that still records review and approval."
+        ],
+        "production-process-control": [
+          "For software-only products 'production' is build, release and deployment: the build is reproducible, the released artefact is verified (checksum, signature) and deployment is controlled.",
+          "Clauses about work environment, contamination and physical handling are stated as not applicable, with the reason."
+        ],
+        "identification-traceability": [
+          "Version identification rules; each version is traceable to its source, build and test records; a new version that changes the UDI is identified."
+        ],
+        "labeling-udi": [
+          "Labelling is electronic (about screen, release notes, electronic IFU); UDI for standalone software."
+        ],
+        "storage-distribution": [
+          "Distribution is by download or hosted service: integrity of the delivered copy, access control, and withdrawal of obsolete versions."
+        ],
+        "servicing-installation": [
+          "Installation, configuration, updates and remote support are controlled; update deployment records are kept."
+        ],
+        "supplier-control": [
+          "Cloud, hosting, software component and development service providers are suppliers, with agreements covering availability, security and change notification."
+        ],
+        "complaint-handling": [
+          "Bug reports and support tickets are screened as complaints."
+        ],
+        "post-market-surveillance": [
+          "Vulnerability feeds, usage analytics and real-world performance are PMS data sources; AI-enabled functions are monitored for performance drift."
+        ],
+        "computer-system-validation": [
+          "The SOP distinguishes software that is the device (IEC 62304) from software used in the QMS or production (ISO 13485 4.1.6, 7.5.6, 7.6)."
+        ],
+        "usability": [
+          "User interface of the software, including alerts and displayed results, is in the usability file."
+        ],
+        "nonconforming-product": [
+          "A software defect found after release is handled as nonconforming product with a decision on field action."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "Acceptance activities are code review, automated tests and release testing with documented pass criteria."
+        ]
+      },
+      "usually_not_relevant_to": [
+        "sterilization",
+        "equipment-calibration",
+        "stability"
+      ],
+      "note": "IEC 62304 edition 2 is still in draft: the current edition is 2006 + AMD1:2015."
+    },
+    {
+      "id": "patient-contact",
+      "name": "Devices with patient contact (biocompatibility)",
+      "applies_when": "Any part of the device or its accessories touches the patient or the user's body, directly or through a fluid or gas path.",
+      "keywords": [
+        "biocompatib",
+        "10993",
+        "biological evaluation",
+        "cytotoxic",
+        "sensitization",
+        "irritation",
+        "patient contact",
+        "extractables",
+        "leachables",
+        "material characteri",
+        "chemical characteri",
+        "residue"
+      ],
+      "standards": [
+        [
+          "ISO 10993-1",
+          "Biological evaluation within a risk management process"
+        ],
+        [
+          "ISO 10993-18 and ISO 10993-17",
+          "Chemical characterization and toxicological risk assessment"
+        ],
+        [
+          "ISO 10993-5, -10, -23, -11 and others",
+          "Individual biological endpoints"
+        ],
+        [
+          "ISO 10993-7",
+          "Ethylene oxide sterilization residuals"
+        ],
+        [
+          "ISO 18562 series",
+          "Breathing gas pathways"
+        ]
+      ],
+      "regulations": [
+        [
+          "FDA guidance on the use of ISO 10993-1",
+          "US expectations for biological evaluation"
+        ],
+        [
+          "MDR Annex I Chapter II (10.4)",
+          "EU: substances that are carcinogenic, mutagenic, toxic to reproduction or endocrine-disrupting"
+        ]
+      ],
+      "by_subject": {
+        "design-control": [
+          "A biological evaluation plan and report are design outputs for every patient-contacting device, categorised by nature and duration of contact.",
+          "Materials, colourants, adhesives and processing aids are specified and characterised."
+        ],
+        "risk-management": [
+          "Biological hazards are assessed in the risk file; testing is justified by a gap analysis, not done by default."
+        ],
+        "supplier-control": [
+          "Material suppliers must notify formulation, source and process changes; material certificates state the grade."
+        ],
+        "change-control": [
+          "A change to material, supplier, manufacturing process, cleaning, sterilization or packaging triggers a documented reassessment of biological safety."
+        ],
+        "production-process-control": [
+          "Process residues (lubricants, mould release, cleaning agents) are controlled; product cleanliness requirements are defined (ISO 13485 7.5.2)."
+        ],
+        "process-validation": [
+          "Cleaning processes are validated with residue limits."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "Incoming materials are verified against the characterised material specification."
+        ],
+        "labeling-udi": [
+          "Presence of substances of concern (for example latex, phthalates) is declared where required."
+        ],
+        "post-market-surveillance": [
+          "Adverse tissue reactions are trended and fed back into the biological evaluation."
+        ]
+      },
+      "usually_not_relevant_to": [],
+      "note": "ISO 10993-1:2025 was published in November 2025 and replaces the 2018 edition. Regulator recognition of the 2025 edition was not confirmed: a universal SOP should cite the standard and leave the edition to the controlled standards list."
+    },
+    {
+      "id": "sterile",
+      "name": "Devices supplied sterile, or with a sterile barrier",
+      "applies_when": "The device is supplied sterile, or is terminally sterilized or aseptically processed by or for the company.",
+      "keywords": [
+        "steril",
+        "sterile barrier",
+        "bioburden",
+        "ethylene oxide",
+        "gamma",
+        "e-beam",
+        "steam",
+        "sterility assurance",
+        "cleanroom",
+        "aseptic",
+        "endotoxin",
+        "11135",
+        "11137",
+        "17665",
+        "11607",
+        "environmental monitoring",
+        "packaging validation"
+      ],
+      "standards": [
+        [
+          "ISO 11135",
+          "Ethylene oxide sterilization"
+        ],
+        [
+          "ISO 11137-1, -2, -3",
+          "Radiation sterilization"
+        ],
+        [
+          "ISO 17665",
+          "Moist heat sterilization"
+        ],
+        [
+          "ISO 11607-1 and -2",
+          "Packaging for terminally sterilized devices; packaging process validation"
+        ],
+        [
+          "ISO 11737-1 and -2",
+          "Bioburden; tests of sterility"
+        ],
+        [
+          "ISO 14644 series",
+          "Cleanrooms and controlled environments"
+        ],
+        [
+          "ISO 13408 series",
+          "Aseptic processing"
+        ],
+        [
+          "ISO 10993-7",
+          "Ethylene oxide residuals"
+        ],
+        [
+          "EN 556-1",
+          "Requirements for a device to be labelled STERILE (EU)"
+        ]
+      ],
+      "regulations": [
+        [
+          "ISO 13485:2016 clauses 6.4.2, 7.5.2, 7.5.5, 7.5.7, 7.5.11",
+          "Contamination control, cleanliness, sterile device records, validation of sterilization and sterile barrier systems, preservation"
+        ],
+        [
+          "MDR / IVDR Annex I",
+          "Devices delivered sterile: packaging, validated methods, controlled conditions"
+        ]
+      ],
+      "by_subject": {
+        "sterilization": [
+          "Validation, routine control, requalification and release (parametric or by indicators) for each sterilization method used; records of process parameters for each sterilization batch."
+        ],
+        "process-validation": [
+          "Sterilization and sterile barrier system processes are validated before implementation and after changes, with defined requalification intervals.",
+          "Packaging process validation (sealing) and shelf-life / transport validation of the sterile barrier."
+        ],
+        "production-process-control": [
+          "Environmental control and monitoring of manufacturing areas, bioburden monitoring, gowning and personnel hygiene.",
+          "Each sterilization batch is traceable to the production batches it contains."
+        ],
+        "supplier-control": [
+          "Contract sterilizers and test laboratories are controlled by a quality agreement that fixes responsibilities for validation, release and change notification."
+        ],
+        "nonconforming-product": [
+          "Sterility failures, breached barriers and failed cycles; re-sterilization is allowed only where validated and limited."
+        ],
+        "change-control": [
+          "A change to the product, packaging, load configuration or steriliser is assessed for requalification."
+        ],
+        "labeling-udi": [
+          "Sterile symbol with the method, expiry date, 'do not use if package is damaged', single-use or re-sterilization statements."
+        ],
+        "storage-distribution": [
+          "Storage and transport conditions preserve the sterile barrier; damaged packs are quarantined."
+        ],
+        "stability": [
+          "Shelf-life of the sterile barrier by accelerated and real-time ageing."
+        ],
+        "identification-traceability": [
+          "Sterilization lot recorded in the batch record and traceable to distribution."
+        ],
+        "training-competence": [
+          "Cleanroom behaviour, gowning and aseptic technique are trained and requalified."
+        ],
+        "equipment-calibration": [
+          "Sterilizer, sealer and environmental monitoring instruments are calibrated."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "Packaging materials are accepted against specification; seal integrity is tested in process."
+        ],
+        "design-control": [
+          "Sterilization method, sterility assurance level, packaging and shelf life are design inputs and outputs; material compatibility with the method is verified."
+        ]
+      },
+      "usually_not_relevant_to": [
+        "software-lifecycle",
+        "cybersecurity"
+      ],
+      "note": "ISO 11137-1:2025 and ISO 17665:2024 are recent editions; ISO 11135's amendment status was not confirmed."
+    },
+    {
+      "id": "implantable",
+      "name": "Implantable devices",
+      "applies_when": "The device is intended to be totally or partially introduced into the body and to remain there after the procedure.",
+      "keywords": [
+        "implant",
+        "explant",
+        "implant card",
+        "patient registry",
+        "consignee",
+        "device tracking",
+        "fatigue",
+        "magnetic resonance"
+      ],
+      "standards": [
+        [
+          "ISO 14630",
+          "Non-active surgical implants: general requirements"
+        ],
+        [
+          "ISO 14708 series",
+          "Active implantable devices"
+        ],
+        [
+          "ISO 10993-1 and related parts",
+          "Long-term contact biological evaluation"
+        ],
+        [
+          "ISO 14155",
+          "Clinical investigation of medical devices"
+        ],
+        [
+          "ASTM F2503",
+          "Marking for safety in the MR environment"
+        ]
+      ],
+      "regulations": [
+        [
+          "ISO 13485:2016 clauses 7.5.9.2 and 8.2.6",
+          "Implant traceability records and distribution records; identity of personnel performing inspection or testing"
+        ],
+        [
+          "MDR Article 18, Article 32, Article 10(8)",
+          "Implant card and patient information; summary of safety and clinical performance; longer retention for implantable devices"
+        ],
+        [
+          "21 CFR Part 821",
+          "US medical device tracking, where FDA has ordered it"
+        ]
+      ],
+      "by_subject": {
+        "identification-traceability": [
+          "Traceability records include components, materials and work environment conditions where these could cause the device not to meet requirements; distribution records name the consignee."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "The identity of the person performing each inspection or test is recorded."
+        ],
+        "document-record-control": [
+          "Retention period reflects the lifetime of an implant and the longer regulatory minimum for implantable devices."
+        ],
+        "labeling-udi": [
+          "Implant card and information to be supplied to the patient; MR safety information."
+        ],
+        "design-control": [
+          "Long-term performance (fatigue, wear, corrosion, degradation), MR safety and long-term biological safety; clinical investigation is usually needed."
+        ],
+        "complaint-handling": [
+          "Explanted and returned devices are handled as biohazardous and analysed."
+        ],
+        "vigilance-reporting": [
+          "Revision surgery and explant are considered in the reportability decision."
+        ],
+        "post-market-surveillance": [
+          "Post-market clinical follow-up with long-term data sources (registries); periodic safety update reports at the frequency for the class."
+        ],
+        "storage-distribution": [
+          "Distribution records reach the implanting facility where regulations require device tracking."
+        ],
+        "production-process-control": [
+          "Cleanliness of product and control of particulate and biological contamination."
+        ],
+        "clinical-performance-study": [
+          "Clinical investigations follow ISO 14155."
+        ]
+      },
+      "usually_not_relevant_to": [
+        "servicing-installation"
+      ],
+      "note": "Retention and periodic reporting periods for implantable devices differ by jurisdiction: a universal SOP states the rule and points to the regulatory requirements register for the number."
+    },
+    {
+      "id": "reusable",
+      "name": "Reusable devices that are cleaned, disinfected or sterilized between uses",
+      "applies_when": "The device, or an accessory, is used on more than one patient or more than once and is processed by the user between uses.",
+      "keywords": [
+        "reusable",
+        "reprocess",
+        "cleaning validation",
+        "disinfection",
+        "17664",
+        "washer",
+        "number of cycles",
+        "decontamination",
+        "loaner",
+        "returned device"
+      ],
+      "standards": [
+        [
+          "ISO 17664-1 and ISO 17664-2",
+          "Information the manufacturer provides for processing of devices"
+        ],
+        [
+          "ISO 15883 series",
+          "Washer-disinfectors"
+        ],
+        [
+          "ISO 17665, ISO 11135",
+          "Sterilization methods referenced in processing instructions"
+        ]
+      ],
+      "regulations": [
+        [
+          "FDA guidance on reprocessing medical devices in health care settings",
+          "US validation and labelling of reprocessing instructions"
+        ],
+        [
+          "MDR Annex I Chapter III (23.4) and class I reusable surgical instruments",
+          "EU information on processing; notified body involvement for the reuse aspects"
+        ]
+      ],
+      "by_subject": {
+        "design-control": [
+          "Design for cleanability; the reprocessing instructions are validated (cleaning, disinfection, sterilization) and the number of reuse cycles or end-of-life criteria is established."
+        ],
+        "labeling-udi": [
+          "Processing instructions are part of the labelling and are controlled as such."
+        ],
+        "process-validation": [
+          "Validation of the processing instructions is planned and reported like any other validation."
+        ],
+        "risk-management": [
+          "Cross-contamination and degradation from repeated processing are in the risk file."
+        ],
+        "servicing-installation": [
+          "Returned and loaned devices are decontaminated before handling; decontamination status is recorded."
+        ],
+        "complaint-handling": [
+          "Returned goods handling protects staff; infection-related complaints are escalated."
+        ],
+        "post-market-surveillance": [
+          "Reprocessing failures and infection reports are trended."
+        ],
+        "usability": [
+          "Processing instructions are part of the usability evaluation: the users are reprocessing staff."
+        ],
+        "identification-traceability": [
+          "Direct marking for UDI where the device is reprocessed and the label does not stay with it."
+        ]
+      },
+      "usually_not_relevant_to": [],
+      "note": null
+    },
+    {
+      "id": "combination",
+      "name": "Combination products (device with a drug or biologic constituent)",
+      "applies_when": "The product combines a device with a medicinal product or biologic: prefilled syringe, drug-eluting device, co-packaged kit.",
+      "keywords": [
+        "combination product",
+        "drug constituent",
+        "medicinal",
+        "prefilled",
+        "drug-eluting",
+        "cgmp",
+        "cfr part 4",
+        "211.",
+        "reserve sample",
+        "primary mode of action"
+      ],
+      "standards": [
+        [
+          "ISO 11040 series",
+          "Prefilled syringes"
+        ],
+        [
+          "ISO 11608 series",
+          "Needle-based injection systems"
+        ],
+        [
+          "ICH Q8, Q9, Q10",
+          "Pharmaceutical development, quality risk management, pharmaceutical quality system (guidance)"
+        ],
+        [
+          "ICH Q1 series",
+          "Stability testing of the drug constituent"
+        ]
+      ],
+      "regulations": [
+        [
+          "21 CFR Part 4 Subpart A",
+          "US cGMP for combination products: a QMSR-based system must also satisfy 21 CFR 211.84, 211.103, 211.132, 211.137, 211.165, 211.166, 211.167 and 211.170 (section 4.4(b)(2), verified against the eCFR)"
+        ],
+        [
+          "21 CFR Part 4 Subpart B",
+          "US postmarketing safety reporting for combination products"
+        ],
+        [
+          "21 CFR Part 3",
+          "US product jurisdiction"
+        ],
+        [
+          "MDR Article 117 and Annex I",
+          "EU integral drug-device products and devices incorporating a medicinal substance"
+        ]
+      ],
+      "by_subject": {
+        "quality-manual-planning": [
+          "The quality manual states which cGMP operating system the company uses for combination products and where the additional drug or device provisions are met."
+        ],
+        "design-control": [
+          "Design controls cover the combination as a whole: drug-device compatibility, dose delivery performance, extractables and leachables."
+        ],
+        "incoming-inprocess-final-inspection": [
+          "Testing and approval or rejection of drug components, containers and closures; testing and release of each batch for distribution."
+        ],
+        "production-process-control": [
+          "Yield calculation, expiration dating and, for OTC products, tamper-evident packaging."
+        ],
+        "stability": [
+          "A stability programme for the drug constituent in the final presentation, with reserve samples retained."
+        ],
+        "supplier-control": [
+          "Quality agreements with the drug constituent manufacturer define cGMP responsibilities."
+        ],
+        "vigilance-reporting": [
+          "The reporting procedure covers the report types and clocks of both constituent parts and information sharing between applicants."
+        ],
+        "complaint-handling": [
+          "Complaints are evaluated for both device malfunction and adverse drug experience."
+        ],
+        "change-control": [
+          "Changes are assessed against both the device and the drug regulatory pathways."
+        ],
+        "labeling-udi": [
+          "Labelling meets both the drug and the device requirements."
+        ]
+      },
+      "usually_not_relevant_to": [],
+      "note": "The other direction (a drug-cGMP-based system adding device provisions) is in 21 CFR 4.4(b)(1). The EU pathway depends on the principal mode of action: confirm with regulatory affairs."
+    }
+  ]
+}

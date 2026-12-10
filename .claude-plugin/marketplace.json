@@ -1,14 +1,21 @@
 {
-  "name": "sop-qa-review",
+  "name": "sop-reviewer",
   "owner": {
     "name": "MJ791213"
   },
-  "description": "SOP QA review for medical device / IVD quality systems: document control and standards alignment.",
+  "description": "Two SOP review skills for medical device quality systems: a pre-publication QA review for Pillar Biosciences SOPs, and a compliance and content review for draft, generic device SOPs.",
   "plugins": [
     {
       "name": "sop-qa-review",
-      "source": "./",
-      "description": "QA review of an SOP before approval. Checks the page header, page footer and revision history table (document id, title and revision in every header part, header revision against the latest revision entry, page x of y, controlled-copy statement, template id, revision sequence, dates, completeness, change-order reference, claimed changes present in the body). Then reviews the SOP against the standards and regulations that apply to its subject: ISO 13485:2016 always, ISO 14971 for risk management, 21 CFR 820 (QMSR) and the related FDA parts for the US, IVDR / MDR for the EU, and IEC, ICH, IMDRF and the IVD-specific standards where the subject calls for them. Returns a document control table, an applicability table, a clause-by-clause gap table, and errors and recommendations.",
+      "source": "./plugins/sop-qa-review",
+      "description": "Pre-publication QA review of a Pillar Biosciences SOP. Checks the file name against the page header, the header revision against the revision history table, every update the revision history lists against the content, the SOP for internal contradictions, and every cited standard and regulation against the controlled standards list.",
+      "category": "documentation",
+      "strict": true
+    },
+    {
+      "name": "sop-compliance-content-review",
+      "source": "./plugins/sop-compliance-content-review",
+      "description": "Compliance and content review of a draft or generic medical device SOP. Clause-by-clause gap analysis against ISO 13485:2016 and the subject's standards and regulations, coverage of each device type (IVD, electrical, software, patient-contacting, sterile, implantable, reusable, combination), and proposed wording.",
       "category": "documentation",
       "strict": true
     }

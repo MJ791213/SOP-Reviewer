@@ -1,0 +1,20 @@
+{
+  "name": "sop-qa-review",
+  "version": "1.0.0",
+  "description": "Pre-publication QA review of a Pillar Biosciences SOP: file name against header, header revision against the revision history, every listed update verified in the content, no internal contradictions, and every cited standard and regulation checked against the controlled standards list.",
+  "author": {
+    "name": "MJ791213"
+  },
+  "repository": "https://github.com/MJ791213/SOP-Reviewer",
+  "license": "MIT",
+  "keywords": [
+    "sop",
+    "qa",
+    "document-control",
+    "revision-history",
+    "ivd",
+    "iso-13485",
+    "medical-device"
+  ],
+  "homepage": "https://github.com/MJ791213/SOP-Reviewer"
+}

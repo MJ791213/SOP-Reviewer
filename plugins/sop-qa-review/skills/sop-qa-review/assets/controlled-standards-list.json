@@ -1,0 +1,16 @@
+{
+  "schema": "controlled-standards-list/1",
+  "name": "Pillar Biosciences controlled standards list",
+  "status": "NOT PROVIDED",
+  "source_document": null,
+  "source_revision": null,
+  "loaded": null,
+  "how_to_fill": "Replace 'entries' with the rows of Pillar's controlled list of applicable standards and regulations, or pass the list file to check_citations.py with --controlled-list. One entry per standard or regulation: designation without the year, the edition Pillar works to, the title, and status (active / withdrawn). Set source_document and source_revision to the list's own document number and revision, and status to PROVIDED.",
+  "example_entry": {
+    "designation": "ISO 13485",
+    "edition": "2016",
+    "title": "Medical devices - Quality management systems - Requirements for regulatory purposes",
+    "status": "active"
+  },
+  "entries": []
+}

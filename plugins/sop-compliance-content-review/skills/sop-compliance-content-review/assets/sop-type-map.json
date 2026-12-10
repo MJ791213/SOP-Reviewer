@@ -1,0 +1,380 @@
+{
+  "schema": "sop-type-map/1",
+  "note": "Maps what an SOP is about to the requirement sets that must be screened against it. Clause numbers are ISO 13485:2016 sub-clauses unless prefixed. 'conditional' items only apply when their condition is true for the company, the product or the market; the condition must be confirmed, never assumed.",
+  "always": {
+    "requirement_sets": ["sop-structure"],
+    "iso13485_clauses": ["4.2.3", "4.2.4", "4.2.5", "6.2"],
+    "rationale": "Every controlled SOP is itself a document under 4.2.4, creates records under 4.2.5, is part of the QMS documentation under 4.2.3 (incl. 4.2.1 documented procedures), and needs competent people under 6.2. These are screened for every SOP whatever its subject."
+  },
+  "conditional_global": [
+    {
+      "id": "qmsr",
+      "set": "qmsr-21cfr820",
+      "condition": "The device is marketed in the US, or the QMS is held out as compliant with 21 CFR Part 820.",
+      "note": "QMSR incorporates ISO 13485:2016 by reference and retains FDA-specific provisions. Effective 2 February 2026."
+    },
+    {
+      "id": "ivdr",
+      "set": "ivdr-2017-746",
+      "condition": "The product is an IVD placed on the EU market (Regulation (EU) 2017/746).",
+      "note": "For non-IVD devices use MDR 2017/745 instead; the article numbers differ."
+    },
+    {
+      "id": "mdr",
+      "set": null,
+      "reference": "references/eu-ivdr-mdr.md",
+      "condition": "The product is a medical device, not an IVD, placed on the EU market (Regulation (EU) 2017/745)."
+    },
+    {
+      "id": "mdsap",
+      "set": null,
+      "reference": "references/iec-ich-imdrf.md",
+      "condition": "The site is audited under MDSAP (Australia, Brazil, Canada, Japan, US).",
+      "note": "MDSAP is an audit model, not a requirements standard: it adds the national requirements of the participating regulators, not new QMS clauses."
+    },
+    {
+      "id": "part11",
+      "set": null,
+      "reference": "references/us-qmsr.md",
+      "condition": "The SOP's records or signatures are kept electronically in a system used to satisfy a predicate rule, and the company relies on 21 CFR Part 11 / EU GMP Annex 11."
+    },
+    {
+      "id": "iso15189",
+      "set": null,
+      "reference": "references/ivd-and-lab-standards.md",
+      "condition": "The SOP is for an accredited medical laboratory or an LDT-style service, not a device manufacturer."
+    }
+  ],
+  "types": [
+    {
+      "id": "document-record-control",
+      "name": "Document and Records Control",
+      "keywords": ["document control", "controlled document", "obsolete", "document approval", "record retention", "retention period", "archiv", "master list", "document numbering", "external document", "distribution list", "effective date", "superseded", "legibility", "record control", "document change"],
+      "iso13485_clauses": ["4.2.1", "4.2.2", "4.2.3", "4.2.4", "4.2.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "part11", "ivdr"],
+      "guidance": ["21 CFR 820.35 (records, incl. complaint / servicing / UDI record content)", "IVDR Annex IX 2.2 and Art. 10(8) technical documentation retention", "ISO/TS 23485 (guidance on applying ISO 13485)"],
+      "watch_for": "A retention period stated as a flat number of years with no link to device lifetime. ISO 13485 4.2.5 requires at least the lifetime of the device as defined by the organization, and not less than 2 years from release, or longer where regulations require. IVDR technical documentation runs 10 years (15 for implantables, not applicable to IVDs) after the last device is placed on the market."
+    },
+    {
+      "id": "management-review",
+      "name": "Management Review",
+      "keywords": ["management review", "review input", "review output", "quality objective", "quality policy", "top management", "management representative", "suitability", "adequacy", "effectiveness of the quality management system", "resource adequacy"],
+      "iso13485_clauses": ["5.1", "5.2", "5.3", "5.4.1", "5.4.2", "5.5.1", "5.5.2", "5.5.3", "5.6.1", "5.6.2", "5.6.3", "6.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["MDSAP Audit Model Chapter 1 (Management)", "IVDR Art. 10(8) QMS elements"],
+      "watch_for": "ISO 13485 5.6.2 lists the required review inputs explicitly (feedback, complaint handling, reporting to regulatory authorities, audits, monitoring and measurement of processes, product conformity, corrective and preventive action, follow-up from previous reviews, changes that could affect the QMS, recommendations for improvement, new or revised regulatory requirements). An SOP that lists fewer inputs than the clause is a gap. A documented procedure is required by 5.6.1."
+    },
+    {
+      "id": "training-competence",
+      "name": "Training and Competence",
+      "keywords": ["training", "competence", "competency", "qualification of personnel", "job description", "awareness", "on-the-job", "trainer", "read and understand", "training record", "effectiveness of training", "retraining"],
+      "iso13485_clauses": ["6.2", "4.2.5", "5.5.1", "7.5.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR 820.10 / ISO 13485 6.2 under QMSR", "MDSAP Audit Model Chapter 1"],
+      "watch_for": "6.2 requires the organization to document the process for establishing competence, providing needed training and ensuring awareness of personnel; and to check the effectiveness of the training, in proportion to the risk of the work. An SOP that records attendance but never evaluates effectiveness is a gap."
+    },
+    {
+      "id": "internal-audit",
+      "name": "Internal Audit",
+      "keywords": ["internal audit", "audit programme", "audit program", "audit schedule", "auditor", "audit criteria", "audit scope", "audit finding", "lead auditor", "audit report", "independence of auditor", "audit plan"],
+      "iso13485_clauses": ["8.2.4", "8.5.2", "8.5.3", "5.6.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 19011:2018 (guidelines for auditing management systems)", "MDSAP Audit Model Chapter 1"],
+      "watch_for": "8.2.4 requires a documented procedure, auditor independence from the area audited, and that corrective action from audit findings be taken without undue delay. FDA no longer uses QSIT but still expects audit records to be available, with the auditor's conclusions withheld from investigators only to the extent the regulation allows; do not write that internal audit records are unavailable to any authority without checking the national requirement."
+    },
+    {
+      "id": "capa",
+      "name": "Corrective and Preventive Action",
+      "keywords": ["corrective action", "preventive action", "capa", "root cause", "containment", "effectiveness check", "effectiveness verification", "recurrence", "problem statement", "action plan", "escalation", "verification of corrective action", "5 why", "fishbone"],
+      "iso13485_clauses": ["8.5.1", "8.5.2", "8.5.3", "8.4", "8.3.3", "4.2.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ICH Q9(R1) for risk-based prioritisation of actions", "MDSAP Audit Model Chapter 3 (CAPA)", "IMDRF / GHTF SG3 N18 on CAPA"],
+      "watch_for": "8.5.2 and 8.5.3 each require a documented procedure and both require verification that the action does not adversely affect the ability to meet applicable regulatory requirements or the safety and performance of the device. 8.5.2 also requires action without undue delay. An SOP that merges corrective and preventive action into one flow must still cover both sets of steps, including the preventive side being driven by potential rather than actual nonconformity. 8.5.2 f) requires review of the effectiveness of the corrective action taken."
+    },
+    {
+      "id": "nonconforming-product",
+      "name": "Nonconforming Product",
+      "keywords": ["nonconforming", "nonconformity", "nonconformance", "disposition", "rework", "concession", "use as is", "scrap", "quarantine", "segregat", "material review board", "mrb", "deviation", "reject", "ncr"],
+      "iso13485_clauses": ["8.3.1", "8.3.2", "8.3.3", "8.3.4", "8.5.2", "7.5.8", "8.2.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["MDSAP Audit Model Chapter 6 (Production and Service Controls)"],
+      "watch_for": "8.3.1 requires a documented procedure. 8.3.3 covers nonconforming product detected after delivery, including the actions needed when advisory notices are issued, and 8.3.4 requires rework to be done under a documented instruction with the same review and approval as the original work, plus a determination of any adverse effect of the rework. Concession / use-as-is must record the justification, the authorisation and the identity of the person authorising it."
+    },
+    {
+      "id": "complaint-handling",
+      "name": "Complaint Handling and Customer Feedback",
+      "keywords": ["complaint", "customer feedback", "feedback", "customer satisfaction", "complaint file", "complaint investigation", "triage", "reportab", "adverse event decision", "customer communication", "returned product"],
+      "iso13485_clauses": ["8.2.1", "8.2.2", "8.2.3", "8.5.2", "7.2.3", "5.6.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR 820.35(b) complaint record content", "21 CFR 803 (MDR)", "IVDR Art. 78-82 vigilance", "IMDRF adverse event terminology (IMDRF/AE WG) for coding"],
+      "watch_for": "8.2.2 requires a documented procedure for complaint handling, and requires a justification to be recorded when a complaint is not investigated. Under QMSR, 820.35(b) adds content requirements to the complaint record (incl. whether the device failed to meet specifications, whether it was used in treatment or diagnosis, the device's relationship to the reported incident). The feedback process under 8.2.1 must feed risk management and product realisation, not just customer satisfaction."
+    },
+    {
+      "id": "vigilance-reporting",
+      "name": "Regulatory Reporting, Vigilance and Field Actions",
+      "keywords": ["adverse event", "mdr report", "medical device report", "serious incident", "vigilance", "field safety corrective action", "fsca", "field safety notice", "advisory notice", "recall", "correction and removal", "reportable", "30 day", "5 day", "trend report", "competent authority", "notified body notification", "manufacturer incident report"],
+      "iso13485_clauses": ["8.2.3", "8.3.3", "8.5.1", "4.1.1", "5.6.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR 803 (MDR), 21 CFR 806 (corrections and removals), 21 CFR 7 (recalls)", "IVDR Art. 82 serious incident reporting, Art. 83 trend reporting, Art. 84 FSCA", "IMDRF adverse event terminology; MDCG vigilance guidance", "MDSAP Audit Model Chapter 4 (Adverse events and advisory notices)"],
+      "watch_for": "ISO 13485 8.2.3 requires a documented procedure for notifying regulatory authorities of adverse events meeting reporting criteria, and 8.3.3 requires a documented procedure for issuing advisory notices. Reporting clocks differ by jurisdiction and are the most common defect: confirm every number in the SOP against the current regulation rather than accepting it. Do not state a clock in a finding unless it was confirmed."
+    },
+    {
+      "id": "post-market-surveillance",
+      "name": "Post-Market Surveillance",
+      "keywords": ["post-market surveillance", "postmarket surveillance", "pms plan", "pms report", "psur", "periodic safety update", "pmpf", "post-market performance follow-up", "trend", "data collection", "literature review", "proactive", "surveillance data"],
+      "iso13485_clauses": ["8.2.1", "8.2.3", "8.4", "8.5.1", "7.3.3", "5.6.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["ivdr", "qmsr", "mdsap"],
+      "guidance": ["ISO/TR 20416:2020 (post-market surveillance for manufacturers)", "IVDR Art. 78-81 and Annex III (PMS plan, PMS report, PSUR); Art. 70 and Annex XIII Part B (PMPF)", "ISO 14971:2019 clause 10 (production and post-production information)"],
+      "watch_for": "The link to risk management is the usual gap: ISO 14971 clause 10 requires post-production information to be reviewed for relevance to safety and fed back into the risk management file, and ISO 13485 8.2.1 requires feedback to be an input to risk management. PSUR frequency under IVDR depends on class (annually for class C and D, at least every two years for class B); confirm before citing."
+    },
+    {
+      "id": "risk-management",
+      "name": "Risk Management",
+      "keywords": ["risk management", "risk management plan", "risk management file", "risk management report", "hazard", "hazardous situation", "harm", "severity", "probability of occurrence", "risk control", "residual risk", "benefit-risk", "risk acceptability", "fmea", "risk analysis", "risk evaluation", "overall residual risk", "production and post-production", "risk control option analysis", "verification of risk control"],
+      "iso13485_clauses": ["4.1.2", "7.1", "7.3.3", "7.3.4", "7.3.9", "8.2.1", "8.5.1"],
+      "requirement_sets": ["iso14971-2019", "sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO/TR 24971:2020 (guidance on the application of ISO 14971)", "EN ISO 14971:2019/A11:2021 Annex Z where the file supports EU conformity", "ICH Q9(R1) quality risk management, where the SOP also covers process or quality risk", "IEC 62304 clause 7 (software risk management) and IEC 62366-1 where software or use-related risk is in scope", "IMDRF/MDCG benefit-risk and SaMD risk categorisation documents"],
+      "watch_for": "The most frequent defects: no risk management plan requirement with criteria for risk acceptability established before analysis (14971 4.4, 4.5); risk acceptability defined by a matrix with no stated basis; no requirement to verify both the implementation and the effectiveness of each risk control (14971 7.2); no risk control option analysis in the order required by 7.1 (inherently safe design, protective measures, information for safety); no evaluation of overall residual risk against the plan's criteria (14971 8); no requirement for a risk management review and report before release (14971 9); and clause 10 production and post-production information treated as optional. Note that ISO 14971:2019 does not require ALARP and does not permit risk acceptability to be based on economic considerations alone."
+    },
+    {
+      "id": "design-control",
+      "name": "Design and Development Control",
+      "keywords": ["design and development", "design control", "design input", "design output", "design review", "design verification", "design validation", "design transfer", "design history file", "dhf", "design plan", "design change", "user need", "intended use", "traceability matrix", "design freeze", "clinical evaluation", "performance evaluation"],
+      "iso13485_clauses": ["7.3.1", "7.3.2", "7.3.3", "7.3.4", "7.3.5", "7.3.6", "7.3.7", "7.3.8", "7.3.9", "7.3.10", "7.1", "4.2.3"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 14971:2019 (risk management as a design input and output)", "IEC 62304 where the device contains software; IEC 62366-1 for usability engineering", "IVDR Annex I (GSPR), Annex II (technical documentation), Annex XIII (performance evaluation); ISO 20916 for clinical performance studies", "IMDRF SaMD documents (N10, N12, N23) and the FDA/IMDRF PCCP concept for AI/ML", "ISO 13485 7.3.3 e) requires risk management outputs as a design input"],
+      "watch_for": "7.3.1 requires documented procedures for design and development. 7.3.6 and 7.3.7 require verification and validation plans with methods, acceptance criteria and, where appropriate, statistical techniques with a rationale for sample size; validation must be on representative product and completed before release. 7.3.8 design transfer and 7.3.9 design change control are separate requirements that SOPs often leave implicit; 7.3.9 also requires the change's effect on constituent parts, product in process or delivered, risk management inputs/outputs and product realisation to be determined. 7.3.10 requires a design and development file per device type or family."
+    },
+    {
+      "id": "software-lifecycle",
+      "name": "Software Life Cycle (device software / SaMD)",
+      "keywords": ["software development", "software life cycle", "software lifecycle", "software safety classification", "soup", "software of unknown provenance", "software item", "software unit", "software architecture", "unit verification", "integration testing", "software release", "anomal", "software maintenance", "software configuration management", "samd", "firmware", "algorithm", "machine learning", "bioinformatics pipeline"],
+      "iso13485_clauses": ["7.3.1", "7.3.2", "7.3.3", "7.3.6", "7.3.7", "7.3.9", "4.1.6", "7.5.6"],
+      "requirement_sets": ["iec62304", "sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IEC 62304:2006/AMD1:2015 (current edition; Edition 2 is still in draft)", "IEC 82304-1 for health software products; IEC 81001-5-1 for health software security", "IEC 62366-1:2015/AMD1:2020 where there is a user interface", "ISO 14971:2019 for the risk basis of the safety classification", "IMDRF SaMD N10/N12/N23; IMDRF cybersecurity N60/N70; FDA premarket cybersecurity and PCCP guidances", "ISO 13485 4.1.6 for validation of software used in the QMS, which is a different requirement from device software"],
+      "watch_for": "Confusing the three software requirements: device software (IEC 62304), software used in production or service provision (ISO 13485 7.5.6), and software used in the QMS (4.1.6). Each needs its own validation requirement in the SOP. IEC 62304 requires a documented software development plan, a safety class per software system and item with the classification rationale, SOUP identification with its own risk evaluation, and a software release with documented residual anomalies evaluated for risk. The safety classification drives which 62304 activities are required, so an SOP that applies one set of activities to every project is either over- or under-specified; say which."
+    },
+    {
+      "id": "usability",
+      "name": "Usability / Human Factors Engineering",
+      "keywords": ["usability", "human factors", "use error", "user interface", "formative evaluation", "summative evaluation", "use specification", "primary operating function", "task analysis", "user profile", "usability engineering file", "abnormal use"],
+      "iso13485_clauses": ["7.3.3", "7.3.6", "7.3.7", "7.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IEC 62366-1:2015/AMD1:2020; the amendment requires primary operating functions to be identified and used as input to the usability engineering process", "IEC/TR 62366-2:2016 for guidance", "ISO 14971:2019 for use-related hazards; FDA human factors guidance for US submissions", "IVDR Annex I 5 and 20 (risk from use error; information for lay users / self-testing)"],
+      "watch_for": "An SOP that treats usability as a validation activity only. IEC 62366-1 runs across the design process: use specification, user interface characteristics related to safety, known use problems, hazard-related use scenarios, then formative evaluation during design and summative evaluation of the hazard-related use scenarios. Self-testing and near-patient IVDs have extra requirements in IVDR Annex I 20."
+    },
+    {
+      "id": "computer-system-validation",
+      "name": "Computer System / QMS Software Validation",
+      "keywords": ["computer system validation", "csv", "software validation", "qms software", "intended use of the software", "user requirement specification", "installation qualification", "operational qualification", "performance qualification", "iq oq pq", "audit trail", "electronic signature", "electronic record", "access control", "data integrity", "part 11", "annex 11", "spreadsheet validation", "cloud", "saas"],
+      "iso13485_clauses": ["4.1.6", "7.5.6", "4.2.4", "4.2.5", "6.3"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["part11", "qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR Part 11 (electronic records and signatures) and the FDA guidance on electronic systems/records in clinical investigations where applicable; EU GMP Annex 11 for EU pharma-side systems", "FDA guidance 'Computer Software Assurance for Production and Quality System Software' (CSA) for a risk-based approach", "ISO 13485 4.1.6: the approach and activities must be proportionate to the risk associated with the use of the software", "GAMP 5 (2nd ed.) as an industry method, not a regulation"],
+      "watch_for": "4.1.6 requires documented procedures for the validation of application of computer software used in the QMS, validation before initial use and after changes, and a proportionate, risk-based approach. If the SOP relies on Part 11 it must cover audit trails, record copies, access control and signature manifestations; if it does not intend to rely on Part 11, the SOP should say what predicate rule the records satisfy rather than leave it unstated."
+    },
+    {
+      "id": "supplier-control",
+      "name": "Purchasing and Supplier Control",
+      "keywords": ["supplier", "vendor", "purchasing", "approved supplier list", "asl", "supplier evaluation", "supplier qualification", "supplier audit", "supplier agreement", "quality agreement", "purchasing information", "verification of purchased product", "incoming inspection", "outsourced process", "subcontract", "supplier performance", "re-evaluation", "supplier scorecard", "critical supplier"],
+      "iso13485_clauses": ["7.4.1", "7.4.2", "7.4.3", "4.1.5", "8.2.4", "8.5.2", "7.5.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 13485 4.1.5 for outsourced processes and the written quality agreement", "IVDR Art. 10(9)(i) and Annex IX for supplier and subcontractor control; Art. 11 for authorised representatives", "MDSAP Audit Model Chapter 7 (Purchasing)", "IMDRF / GHTF SG3 N17 on supplier control"],
+      "watch_for": "7.4.1 requires criteria for evaluation and selection proportionate to the risk of the purchased product to the device, monitoring and re-evaluation of suppliers, and documented records of the results. 7.4.2 requires purchasing information to include, where appropriate, product specifications, requirements for product acceptance, personnel qualification and the QMS, plus a written agreement that the supplier notifies the organization of changes to purchased product before they are implemented. That change-notification agreement is the single most commonly missing requirement in supplier SOPs."
+    },
+    {
+      "id": "production-process-control",
+      "name": "Production and Process Control",
+      "keywords": ["production control", "work order", "batch record", "manufacturing instruction", "in-process", "process parameter", "line clearance", "cleanliness", "contamination control", "work environment", "personnel hygiene", "installation", "servicing", "process monitoring", "equipment used in production", "production planning", "yield"],
+      "iso13485_clauses": ["7.5.1", "7.5.2", "7.5.3", "7.5.4", "7.5.5", "7.5.6", "7.5.11", "6.3", "6.4.1", "6.4.2", "7.1", "8.2.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 14644 series for cleanrooms where a controlled environment is claimed", "ISO 13485 6.4.2 contamination control, including for sterile devices", "MDSAP Audit Model Chapter 6"],
+      "watch_for": "7.5.1 requires production to be planned, carried out, monitored and controlled with documented procedures, documented requirements for infrastructure, process parameters, product characteristics, monitoring and measurement, and the records of the batch to be retained per 7.5.1. 8.2.5 requires monitoring and measurement of processes. Where the SOP claims a clean or controlled environment, it must state the requirement and how it is monitored (6.4.1)."
+    },
+    {
+      "id": "process-validation",
+      "name": "Process Validation",
+      "keywords": ["process validation", "iq", "oq", "pq", "installation qualification", "operational qualification", "performance qualification", "revalidation", "validation master plan", "worst case", "challenge", "process capability", "cpk", "ppk", "statistical rationale", "validation protocol", "validation report", "sterilization validation", "aseptic", "cleaning validation", "software used in production"],
+      "iso13485_clauses": ["7.5.6", "7.5.7", "7.5.1", "7.6", "8.2.5", "7.3.7"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["GHTF/SG3/N99-10:2004 process validation guidance (still the reference most QMS SOPs cite)", "ISO 11135 (EO) / ISO 11137 series (radiation) / ISO 17665 (moist heat) where the process is sterilization; ISO 11607 for sterile barrier systems", "ISO 13485 7.5.7 requires documented procedures for validation of sterilization and sterile barrier systems and validation before first use"],
+      "watch_for": "7.5.6 requires validation of any process whose output cannot be verified by subsequent monitoring or measurement, with documented procedures covering criteria for review and approval, equipment qualification and personnel qualification, methods, procedures and acceptance criteria, statistical techniques with a rationale for sample size, record requirements, revalidation criteria and approval of changes. An SOP that lists IQ/OQ/PQ but no revalidation trigger and no statistical rationale for sample size is a partial gap against this clause."
+    },
+    {
+      "id": "equipment-calibration",
+      "name": "Equipment, Calibration and Maintenance",
+      "keywords": ["calibration", "calibrat", "maintenance", "preventive maintenance", "equipment qualification", "monitoring and measuring equipment", "traceable to", "national standard", "out of tolerance", "oot", "measurement uncertainty", "equipment log", "calibration interval", "calibration label", "equipment identification", "verification of equipment"],
+      "iso13485_clauses": ["7.6", "6.3", "7.5.1", "8.3.1", "4.2.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO/IEC 17025 for the competence of external calibration providers", "ISO 17511:2020 for metrological traceability of IVD measurement values (a different requirement from equipment calibration)", "ISO 15189:2022 clause 6.5 where the SOP is for a laboratory"],
+      "watch_for": "7.6 requires calibration or verification at specified intervals or before use, against measurement standards traceable to international or national standards (with the basis recorded where no such standard exists), identification of calibration status, safeguarding from adjustments that would invalidate the result, and an assessment of the validity of previous measuring results plus appropriate action when the equipment is found out of specification. That last requirement, the retrospective impact assessment on product already released, is the one SOPs most often omit."
+    },
+    {
+      "id": "sterilization",
+      "name": "Sterilization and Sterile Barrier",
+      "keywords": ["sterilization", "sterilisation", "sterile", "ethylene oxide", "gamma", "e-beam", "moist heat", "autoclave", "bioburden", "sal", "sterility assurance level", "dose audit", "sterile barrier", "packaging validation", "seal strength", "aseptic processing", "endotoxin", "parametric release"],
+      "iso13485_clauses": ["7.5.5", "7.5.7", "7.5.6", "6.4.2", "8.2.6", "7.5.11"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 11135 (ethylene oxide), ISO 11137-1/-2/-3 (radiation), ISO 17665 (moist heat), ISO 14937 (general), ISO 11737-1/-2 (bioburden and sterility testing), ISO 11607-1/-2 (sterile barrier systems)", "ISO 13485 7.5.5 requires records of the sterilization process parameters for each sterilization batch, traceable to the device"],
+      "watch_for": "7.5.7 requires documented procedures for the validation of sterilization and sterile barrier systems, validation before implementation and after product or process changes. Confirm the edition of every sterilization standard cited; this family is amended often."
+    },
+    {
+      "id": "labeling-udi",
+      "name": "Labeling, IFU and UDI",
+      "keywords": ["label", "labeling", "labelling", "ifu", "instructions for use", "udi", "unique device identification", "di", "pi", "gudid", "eudamed", "symbol", "artwork", "label proof", "label reconciliation", "label inspection", "package insert", "language requirement", "translation", "basic udi-di"],
+      "iso13485_clauses": ["7.5.1", "7.5.8", "7.5.9.1", "7.5.9.2", "7.5.11", "7.2.1", "4.2.4"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 15223-1:2021 + Amd 1:2025 (symbols); ISO 18113 series (IVD information supplied by the manufacturer: -1:2022 terms and general requirements, plus the part for the product type); ISO 20417 (information supplied by the manufacturer, general)", "21 CFR 801 (device labeling), 21 CFR 809.10 (IVD labeling), 21 CFR 830 + GUDID for UDI", "IVDR Art. 24 and Annex I Chapter III (information supplied with the device), Art. 24-28 and Annex VI Part C for UDI, EUDAMED registration"],
+      "watch_for": "7.5.1 j) requires defined operations for labelling and packaging. QMSR 820.45 adds US-specific labeling and packaging control requirements on top of ISO 13485, including label integrity, inspection for correct content, and labeling storage and operations controls - do not assume ISO 13485 alone covers the US requirement. Label and UDI record content under 820.35(d) and 820.45 is also commonly missed."
+    },
+    {
+      "id": "identification-traceability",
+      "name": "Identification and Traceability",
+      "keywords": ["traceability", "lot number", "batch number", "serial number", "unique identification", "identification of product", "status identification", "distribution record", "consignee", "shipping record", "recall traceability", "genealogy", "component traceability"],
+      "iso13485_clauses": ["7.5.8", "7.5.9.1", "7.5.9.2", "7.5.3", "7.5.11", "8.3.3"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR 821 (tracking) where the device is subject to tracking; 21 CFR 820.35(c)/(d) for servicing and UDI records", "IVDR Art. 25 (traceability within the supply chain)"],
+      "watch_for": "7.5.9.1 requires a documented procedure for traceability defining its extent and the records required. 7.5.9.2 adds specific requirements for implantable devices, including the records of components, materials and work environment conditions and the distribution records that allow traceability - check whether the SOP claims these and whether they apply to the product at all."
+    },
+    {
+      "id": "storage-distribution",
+      "name": "Preservation, Storage, Shipping and Distribution",
+      "keywords": ["preservation", "storage condition", "shelf life", "expiry", "expiration", "fifo", "first expiry", "shipping", "distribution", "cold chain", "temperature excursion", "transport validation", "packaging", "handling", "warehouse", "inventory", "quarantine area", "release for distribution"],
+      "iso13485_clauses": ["7.5.11", "7.5.1", "7.5.8", "7.5.9.1", "8.2.6", "6.3", "6.4.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 23640 (stability evaluation of IVD reagents) and ISO 18113 for stated storage conditions on the label", "ISO 11607-1/-2 where a sterile barrier system is shipped", "IVDR Annex I 10 and 11 for storage, transport and stability claims"],
+      "watch_for": "7.5.11 requires documented procedures or documented requirements for preserving conformity during processing, storage, handling and distribution, including protection from the conditions the product is sensitive to, and the special conditions required where ordinary packaging cannot provide preservation. Cold-chain SOPs must state the excursion limits and the disposition path for an excursion; an SOP that logs temperature with no acceptance limit and no excursion decision is a gap."
+    },
+    {
+      "id": "incoming-inprocess-final-inspection",
+      "name": "Inspection, Test and Product Release",
+      "keywords": ["incoming inspection", "receiving inspection", "in-process inspection", "final inspection", "acceptance activities", "release of product", "certificate of analysis", "coa", "lot release", "qc testing", "acceptance criteria", "sampling plan", "aql", "skip lot", "dock to stock", "release authority", "test record"],
+      "iso13485_clauses": ["8.2.6", "7.4.3", "8.1", "7.5.1", "8.3.1", "7.6", "4.2.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 2859 / ANSI-ASQ Z1.4 sampling plans where attribute sampling is used; ISO 3951 for variables", "ISO 13485 8.1 requires documented procedures for monitoring, measurement, analysis and improvement, including the statistical techniques used and the extent of their use", "MDSAP Audit Model Chapter 6"],
+      "watch_for": "8.2.6 requires records to identify the person authorising the release of product, and product release not to proceed until the planned arrangements are satisfactorily completed. 7.4.3 requires the extent of verification of purchased product to be based on the supplier evaluation results and proportionate to the risk. A sampling plan with no statistical rationale is a gap against 8.1, not just a recommendation."
+    },
+    {
+      "id": "method-validation",
+      "name": "Test Method / Assay Performance Validation",
+      "keywords": ["method validation", "method verification", "analytical validation", "analytical performance", "clinical performance", "limit of detection", "lod", "loq", "linearity", "precision", "repeatability", "reproducibility", "accuracy", "trueness", "interference", "cross-reactivity", "sensitivity", "specificity", "reference interval", "cut-off", "carryover", "matrix comparison", "sample stability", "clsi"],
+      "iso13485_clauses": ["7.3.6", "7.3.7", "7.6", "8.1", "8.2.6"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["ivdr", "qmsr", "mdsap"],
+      "guidance": ["CLSI guidelines: EP05 (precision), EP06 (linearity), EP07 (interference), EP09 (method comparison), EP17 (detection capability), EP25 (stability), EP28 (reference intervals) - confirm the current edition of each before citing", "ISO 17511:2020 metrological traceability; ISO 15193/15194 for reference measurement procedures", "IVDR Annex I 9 (analytical and clinical performance characteristics) and Annex XIII Part A (performance evaluation); ISO 20916:2019 for clinical performance studies", "FDA guidance on analytical and clinical validation for the specific device type"],
+      "watch_for": "The SOP must state acceptance criteria and the statistical basis, not just the experiment. IVDR Annex I 9.1 lists the performance characteristics that must be addressed; an SOP for assay validation that does not require each applicable characteristic to be addressed or justified as not applicable is a gap. Where the SOP cites CLSI, confirm the edition - CLSI dropped the -A suffixes, so EP05-A3 style citations are usually outdated naming, not necessarily the wrong document."
+    },
+    {
+      "id": "stability",
+      "name": "Stability and Shelf-Life",
+      "keywords": ["stability", "shelf life", "shelf-life", "real-time stability", "accelerated stability", "in-use stability", "open-vial", "on-board stability", "transport stability", "arrhenius", "expiry dating", "stability protocol", "stability study", "claim period"],
+      "iso13485_clauses": ["7.3.6", "7.3.7", "7.5.11", "8.2.6", "7.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["ivdr", "qmsr", "mdsap"],
+      "guidance": ["ISO 23640:2011 (stability evaluation of IVD reagents; a revision is in progress - confirm status)", "CLSI EP25 (evaluation of stability of IVD reagents)", "IVDR Annex I 10 and Annex I 20.4 for stability and shelf-life claims; ISO 18113 for how the claim appears on the label", "ICH Q1A(R2) only where the product is a medicinal product or a companion pharmaceutical, not for IVD reagents"],
+      "watch_for": "Accelerated data used to support the labelled shelf life with no real-time confirmation requirement and no commitment to ongoing real-time study. The SOP should require the claim to be supported by real-time data on the final product in its final container, with accelerated data as a provisional basis only."
+    },
+    {
+      "id": "clinical-performance-study",
+      "name": "Clinical Performance Study / Clinical Evidence",
+      "keywords": ["clinical performance study", "clinical study", "clinical trial", "clinical evaluation", "performance evaluation", "informed consent", "ethics committee", "irb", "investigator", "monitoring plan", "study protocol", "case report form", "crf", "leftover specimen", "biobank", "subject", "pmpf", "clinical evidence", "scientific validity"],
+      "iso13485_clauses": ["7.3.7", "7.3.3", "7.1", "4.1.5"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["ivdr", "qmsr", "mdsap"],
+      "guidance": ["ISO 20916:2019 (clinical performance studies using specimens from human subjects - good study practice) for IVDs; ISO 14155:2026 for medical device clinical investigations", "IVDR Art. 56-77 and Annex XIII (performance evaluation and performance studies), Annex XIV", "ICH E6(R3) GCP where the study is a clinical trial subject to GCP; ICH E8(R1) for study design", "21 CFR 812 (IDE), 21 CFR 50 (informed consent), 21 CFR 56 (IRB), 21 CFR 809.10(c) for IUO labelling; FDA guidance on IVD studies using leftover specimens"],
+      "watch_for": "The legal basis for specimen use is the usual gap: the SOP must require ethics approval and informed consent, or require a documented justification for the exemption route it relies on (de-identified leftover specimens), and must state which regulation that route comes from. Also check for IUO/RUO labelling requirements on devices used in the study, and the requirement to report serious adverse events within the study's clocks."
+    },
+    {
+      "id": "change-control",
+      "name": "Change Control / Document Change (DCR)",
+      "keywords": ["change control", "change request", "change order", "dcr", "eco", "ecn", "impact assessment", "change implementation", "change approval", "effective date of change", "notification of change", "regulatory impact of change", "validation impact", "change classification", "significant change"],
+      "iso13485_clauses": ["4.1.4", "4.2.4", "7.3.9", "7.5.6", "8.5.1", "7.4.2", "8.3.4"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IVDR Art. 10(9) and Annex IX 2.4 / 4.10 for changes requiring notified body notification or approval; MDCG guidance on significant change", "21 CFR 807.81(a)(3) for changes requiring a new 510(k); 21 CFR 814.39 for PMA supplements; FDA guidance 'Deciding When to Submit a 510(k) for a Change to an Existing Device'", "ISO 14971:2019 clause 10 and ISO 13485 7.3.9 for the risk and design impact of a change"],
+      "watch_for": "4.1.4 requires changes to the QMS to be evaluated for their impact on the QMS and on the devices produced. 7.3.9 requires design changes to be reviewed, verified, validated as appropriate and approved before implementation, and the review to include the effect on constituent parts and product already delivered. The regulatory notification decision (new 510(k), PMA supplement, notified body notification) must have a documented decision record with the rationale, not just a yes/no box."
+    },
+    {
+      "id": "statistical-techniques",
+      "name": "Statistical Techniques and Data Analysis",
+      "keywords": ["statistical technique", "sample size", "confidence level", "reliability", "power", "trend analysis", "control chart", "spc", "capability", "data analysis", "statistical rationale", "attribute sampling", "variables sampling", "acceptance number"],
+      "iso13485_clauses": ["8.1", "8.4", "8.2.5", "8.2.6", "7.3.6", "7.3.7", "7.5.6"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "mdsap"],
+      "guidance": ["ISO 2859 series / ANSI-ASQ Z1.4, ISO 3951 series for sampling; ISO/TR 10017 for guidance on statistical techniques", "ISO 13485 8.4 analysis of data: feedback, product conformity, process and product characteristics and trends, suppliers, audits, service reports where appropriate"],
+      "watch_for": "8.4 requires a documented procedure to determine, collect and analyse appropriate data, and requires the records of the analysis. An SOP that defines sampling plans without a stated confidence and reliability basis, or that uses AQL tables with no rationale linking the AQL to risk, is a gap against 8.1."
+    },
+    {
+      "id": "servicing-installation",
+      "name": "Installation and Servicing",
+      "keywords": ["installation", "installation activities", "servicing", "service report", "field service", "repair", "preventive service", "service record", "installation verification", "customer site", "decontamination before service"],
+      "iso13485_clauses": ["7.5.3", "7.5.4", "8.2.1", "8.2.2", "7.2.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["21 CFR 820.35(c) servicing record content requirements under QMSR", "ISO 13485 7.5.4 requires servicing records to be analysed to determine whether the information should be handled as a complaint"],
+      "watch_for": "7.5.4 requires documented procedures, reference materials and reference measurements for servicing, where servicing is a specified requirement, and requires service records to be analysed for complaint and improvement input. The QMSR adds specific content for the servicing record; ISO 13485 alone does not list it."
+    },
+    {
+      "id": "regulatory-affairs-registration",
+      "name": "Regulatory Affairs, Registration and Submissions",
+      "keywords": ["regulatory submission", "510(k)", "pma", "de novo", "technical documentation", "declaration of conformity", "notified body", "ce mark", "registration", "listing", "establishment registration", "eudamed", "authorised representative", "importer", "distributor obligation", "regulatory strategy", "classification of the device", "country registration"],
+      "iso13485_clauses": ["4.1.1", "4.2.3", "5.1", "7.2.1", "7.3.3", "8.2.3"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IVDR Art. 5-11 (obligations), Art. 47-49 (classification), Annex II and III (technical documentation), Art. 26-28 (EUDAMED registration)", "21 CFR 807 (establishment registration and listing, 510(k)), 21 CFR 814 (PMA), 21 CFR 809 (IVD requirements)", "MDSAP Audit Model Chapter 2 (device marketing authorisation and facility registration)", "IMDRF table of contents (ToC) documents for submission structure"],
+      "watch_for": "ISO 13485 4.2.3 requires a medical device file per device type or family containing or referencing the device description, intended use, labelling, specifications, manufacturing, measuring and monitoring procedures and, as appropriate, installation and servicing requirements. An SOP for technical documentation that does not require the file to be kept current as the device changes is a gap."
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity / Health Software Security",
+      "keywords": ["cybersecurity", "security risk", "threat model", "vulnerability", "penetration test", "patch", "sbom", "software bill of materials", "coordinated disclosure", "security update", "authentication", "encryption", "intrusion", "incident response"],
+      "iso13485_clauses": ["7.3.3", "7.3.9", "4.1.6", "8.2.1", "8.5.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IEC 81001-5-1 (health software security activities in the life cycle); IEC/TR 60601-4-5 for security capabilities", "IMDRF/CYBER WG N60 (principles and practices for medical device cybersecurity) and N70 (legacy devices)", "FDA premarket cybersecurity guidance (SBOM, threat modelling, security risk management as distinct from safety risk management); MDCG 2019-16 for the EU", "ISO 14971 for safety risk; security risk is managed in a related but separate process - do not merge the two without saying how safety impact is assessed"],
+      "watch_for": "Security risk and safety risk being treated as the same assessment. The SOP should require the security risk assessment to feed the ISO 14971 safety risk file where a threat can cause harm, and should require an SBOM and a vulnerability monitoring and patch route for released product."
+    },
+    {
+      "id": "quality-manual-planning",
+      "name": "Quality Manual, QMS Planning and Process Control",
+      "keywords": ["quality manual", "scope of the quality management system", "process interaction", "exclusion", "non-application", "quality objective", "qms planning", "process approach", "risk-based approach", "regulatory role", "applicable regulatory requirements", "outsourced process"],
+      "iso13485_clauses": ["4.1.1", "4.1.2", "4.1.3", "4.1.4", "4.1.5", "4.1.6", "4.2.1", "4.2.2", "5.4.2"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["IVDR Art. 10(8) lists the QMS elements that must be addressed; Annex IX Chapter I for the QMS assessment", "QMSR 820.10 for the US QMS requirement and 820.1 for scope", "ISO 13485 4.2.2 requires the quality manual to document the scope with justification for any exclusion or non-application"],
+      "watch_for": "4.1.1 requires the organization to document its role(s) under the applicable regulatory requirements (manufacturer, authorised representative, importer, distributor) and to identify the applicable regulatory requirements for those roles. 4.2.2 requires any exclusion or non-application of a clause to be justified in the quality manual. A quality manual that claims full conformity while excluding clauses without justification is an error."
+    },
+    {
+      "id": "customer-related-processes",
+      "name": "Customer-Related Processes and Order Review",
+      "keywords": ["customer requirement", "order review", "contract review", "quotation", "customer communication", "ability to meet requirements", "customer property", "amendment to order", "user training", "customer notification"],
+      "iso13485_clauses": ["7.2.1", "7.2.2", "7.2.3", "7.5.10", "8.2.1"],
+      "requirement_sets": ["sop-structure"],
+      "conditional": ["qmsr", "ivdr", "mdsap"],
+      "guidance": ["ISO 13485 7.2.1 includes user training needs and applicable regulatory requirements as customer-related requirements"],
+      "watch_for": "7.2.1 d) requires user training needs to be considered as part of the product requirements, and 7.2.2 requires the review to confirm the organization has the ability to meet the defined requirements, with records of the review and of any amendment. 7.5.10 customer property is often missing where the SOP handles customer-supplied specimens."
+    }
+  ]
+}

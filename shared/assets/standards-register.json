@@ -1,0 +1,471 @@
+{
+ "schema": "standards-register/1",
+ "note": "The skill's own register of current editions: a convenience aid, NOT a controlled standards list. A row marked Unverified must never be used to call a citation superseded. When the company's controlled standards list is supplied it takes precedence over every row here. Human-readable detail is in references/regulatory-currency.md.",
+ "retired_wording": [
+  {
+   "pattern": "Quality System Regulation|\\bQSR\\b",
+   "why": "21 CFR Part 820 has been the Quality Management System Regulation (QMSR) since 2 February 2026."
+  },
+  {
+   "pattern": "\\b820\\.(?:20|22|25|30|40|50|60|65|70|72|75|80|86|90|100|120|130|140|150|160|170|180|181|184|186|198|200|250)\\b",
+   "why": "A Part 820 section number retired by the QMSR on 2 February 2026."
+  },
+  {
+   "pattern": "\\bQSIT\\b",
+   "why": "QSIT was retired with the QMSR."
+  },
+  {
+   "pattern": "98/79/EC|\\bIVDD\\b|IVD Directive",
+   "why": "The IVD Directive was replaced by Regulation (EU) 2017/746 (IVDR)."
+  },
+  {
+   "pattern": "93/42/EEC|\\bMDD\\b|90/385/EEC|\\bAIMDD\\b",
+   "why": "The device directives were replaced by Regulation (EU) 2017/745 (MDR)."
+  },
+  {
+   "pattern": "ISO 62366(?!-)|IEC 62366\\s*:\\s*2007",
+   "why": "IEC 62366:2007 was replaced by IEC 62366-1:2015."
+  }
+ ],
+ "entries": [
+  {
+   "designation": "ISO 13485",
+   "kind": "standard",
+   "current": "2016",
+   "amendments": [],
+   "superseded": [
+    "2003",
+    "1996",
+    "2012"
+   ],
+   "title": "Medical devices - quality management systems",
+   "confidence": "High",
+   "verified": "2026-12-09",
+   "note": "Confirmed by ISO/TC 210 systematic review, 31 October 2025."
+  },
+  {
+   "designation": "ISO 14971",
+   "kind": "standard",
+   "current": "2019",
+   "amendments": [],
+   "superseded": [
+    "2007",
+    "2000",
+    "2012"
+   ],
+   "title": "Medical devices - application of risk management",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": "EN ISO 14971:2019/A11:2021 is the EU adoption; A11 is a CEN amendment."
+  },
+  {
+   "designation": "ISO/TR 24971",
+   "kind": "standard",
+   "current": "2020",
+   "amendments": [],
+   "superseded": [],
+   "title": "Guidance on the application of ISO 14971",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 9001",
+   "kind": "standard",
+   "current": "2026",
+   "amendments": [],
+   "superseded": [
+    "2008"
+   ],
+   "title": "Quality management systems",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": "6th edition published 16 September 2026; a :2015 citation is in transition, not wrong."
+  },
+  {
+   "designation": "ISO/TR 20416",
+   "kind": "standard",
+   "current": "2020",
+   "amendments": [],
+   "superseded": [],
+   "title": "Post-market surveillance for manufacturers",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 19011",
+   "kind": "standard",
+   "current": "2018",
+   "amendments": [],
+   "superseded": [
+    "2011",
+    "2002"
+   ],
+   "title": "Auditing management systems",
+   "confidence": "Medium",
+   "verified": "2026-11-13",
+   "note": null
+  },
+  {
+   "designation": "IEC 62304",
+   "kind": "standard",
+   "current": "2006",
+   "amendments": [
+    "AMD1:2015"
+   ],
+   "superseded": [],
+   "title": "Medical device software - software life cycle processes",
+   "confidence": "High",
+   "verified": "2026-12-09",
+   "note": "Edition 2 is in draft; do not accept it as a current requirement."
+  },
+  {
+   "designation": "IEC 62366-1",
+   "kind": "standard",
+   "current": "2015",
+   "amendments": [
+    "AMD1:2020"
+   ],
+   "superseded": [],
+   "title": "Application of usability engineering to medical devices",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": "IEC 62366:2007 is superseded."
+  },
+  {
+   "designation": "IEC 82304-1",
+   "kind": "standard",
+   "current": "2016",
+   "amendments": [],
+   "superseded": [],
+   "title": "Health software - general requirements for product safety",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "IEC 81001-5-1",
+   "kind": "standard",
+   "current": "2021",
+   "amendments": [],
+   "superseded": [],
+   "title": "Health software and health IT systems security - product life cycle",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "IEC 60601-1",
+   "kind": "standard",
+   "current": "2005",
+   "amendments": [
+    "AMD1:2012",
+    "AMD2:2020"
+   ],
+   "superseded": [],
+   "title": "Medical electrical equipment - basic safety and essential performance",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": "Edition 3.2 is the consolidated text."
+  },
+  {
+   "designation": "IEC 60601-1-2",
+   "kind": "standard",
+   "current": "2014",
+   "amendments": [
+    "AMD1:2020"
+   ],
+   "superseded": [],
+   "title": "Medical electrical equipment - electromagnetic disturbances",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "IEC 61010-1",
+   "kind": "standard",
+   "current": "2010",
+   "amendments": [
+    "AMD1:2016"
+   ],
+   "superseded": [],
+   "title": "Safety of electrical equipment for measurement, control and laboratory use",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": "IEC 61010-2-101 covers IVD medical equipment."
+  },
+  {
+   "designation": "ISO 15189",
+   "kind": "standard",
+   "current": "2022",
+   "amendments": [],
+   "superseded": [
+    "2012",
+    "2007"
+   ],
+   "title": "Medical laboratories - quality and competence",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": null
+  },
+  {
+   "designation": "ISO 18113-1",
+   "kind": "standard",
+   "current": "2022",
+   "amendments": [],
+   "superseded": [
+    "2009"
+   ],
+   "title": "IVD - information supplied by the manufacturer - terms and general requirements",
+   "confidence": "High",
+   "verified": "2026-12-09",
+   "note": null
+  },
+  {
+   "designation": "ISO 17511",
+   "kind": "standard",
+   "current": "2020",
+   "amendments": [],
+   "superseded": [
+    "2003"
+   ],
+   "title": "IVD - metrological traceability of values",
+   "confidence": "Medium",
+   "verified": "2026-11-13",
+   "note": null
+  },
+  {
+   "designation": "ISO 20916",
+   "kind": "standard",
+   "current": "2019",
+   "amendments": [],
+   "superseded": [],
+   "title": "IVD - clinical performance studies using specimens from human subjects",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": null
+  },
+  {
+   "designation": "ISO 23640",
+   "kind": "standard",
+   "current": "2011",
+   "amendments": [],
+   "superseded": [],
+   "title": "IVD - evaluation of stability of IVD reagents",
+   "confidence": "Medium",
+   "verified": "2026-12-09",
+   "note": "A revision is at draft stage; :2011 is still current."
+  },
+  {
+   "designation": "ISO 15223-1",
+   "kind": "standard",
+   "current": "2021",
+   "amendments": [
+    "Amd 1:2025"
+   ],
+   "superseded": [
+    "2016",
+    "2012"
+   ],
+   "title": "Symbols to be used with information supplied by the manufacturer",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": null
+  },
+  {
+   "designation": "ISO 20417",
+   "kind": "standard",
+   "current": "2021",
+   "amendments": [],
+   "superseded": [],
+   "title": "Information to be supplied by the manufacturer",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 14155",
+   "kind": "standard",
+   "current": "2026",
+   "amendments": [],
+   "superseded": [
+    "2011",
+    "2003"
+   ],
+   "title": "Clinical investigation of medical devices for human subjects - GCP",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": "4th edition published March 2026, replacing :2020. A :2020 citation needs updating; check any transition the regulator allows."
+  },
+  {
+   "designation": "ISO 10993-1",
+   "kind": "standard",
+   "current": "2025",
+   "amendments": [],
+   "superseded": [
+    "2009",
+    "2003"
+   ],
+   "title": "Biological evaluation of medical devices - requirements and general principles within a risk management process",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": "6th edition published November 2025, replacing :2018. Regulators' recognition of the 2025 edition was not confirmed: check before requiring it."
+  },
+  {
+   "designation": "ISO 11135",
+   "kind": "standard",
+   "current": "2014",
+   "amendments": [
+    "Amd 1:2018"
+   ],
+   "superseded": [],
+   "title": "Sterilization - ethylene oxide",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 11137-1",
+   "kind": "standard",
+   "current": "2025",
+   "amendments": [],
+   "superseded": [],
+   "title": "Sterilization - radiation - requirements",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": "2nd edition published April 2025."
+  },
+  {
+   "designation": "ISO 17665",
+   "kind": "standard",
+   "current": "2024",
+   "amendments": [],
+   "superseded": [],
+   "title": "Sterilization - moist heat",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": "Published March 2024; replaces ISO 17665-1:2006 and ISO/TS 17665-2 and -3."
+  },
+  {
+   "designation": "ISO 11607-1",
+   "kind": "standard",
+   "current": "2019",
+   "amendments": [
+    "Amd 1:2023"
+   ],
+   "superseded": [
+    "2006"
+   ],
+   "title": "Packaging for terminally sterilized medical devices - materials, sterile barrier systems",
+   "confidence": "High",
+   "verified": "2026-12-10",
+   "note": null
+  },
+  {
+   "designation": "ISO 11607-2",
+   "kind": "standard",
+   "current": "2019",
+   "amendments": [
+    "Amd 1:2023"
+   ],
+   "superseded": [
+    "2006"
+   ],
+   "title": "Packaging for terminally sterilized medical devices - validation of forming, sealing and assembly",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 11737-1",
+   "kind": "standard",
+   "current": "2018",
+   "amendments": [
+    "Amd 1:2021"
+   ],
+   "superseded": [],
+   "title": "Sterilization - microbiological methods - bioburden",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "ISO 17664-1",
+   "kind": "standard",
+   "current": "2021",
+   "amendments": [],
+   "superseded": [],
+   "title": "Processing of health care products - information to be provided by the manufacturer",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "21 CFR 820",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Quality Management System Regulation (QMSR), effective 2 February 2026",
+   "confidence": "High",
+   "verified": "2026-12-09",
+   "note": "Incorporates ISO 13485:2016. Active sections 820.1, 820.3, 820.7, 820.10, 820.35, 820.45."
+  },
+  {
+   "designation": "21 CFR 803",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Medical device reporting",
+   "confidence": "High",
+   "verified": "2026-12-09",
+   "note": null
+  },
+  {
+   "designation": "21 CFR 806",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Reports of corrections and removals",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "21 CFR 11",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Electronic records; electronic signatures",
+   "confidence": "Unverified",
+   "verified": null,
+   "note": null
+  },
+  {
+   "designation": "IVDR",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Regulation (EU) 2017/746, amended by Regulation (EU) 2024/1860",
+   "confidence": "High",
+   "verified": "2026-11-13",
+   "note": null
+  },
+  {
+   "designation": "MDR",
+   "kind": "regulation",
+   "current": null,
+   "amendments": [],
+   "superseded": [],
+   "title": "Regulation (EU) 2017/745",
+   "confidence": "Medium",
+   "verified": "2026-11-13",
+   "note": null
+  }
+ ]
+}
