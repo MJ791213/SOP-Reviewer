@@ -6,7 +6,7 @@
   "description": "SOP QA review for medical device / IVD quality systems: document control and standards alignment.",
   "plugins": [
     {
-      "name": "sop-reviewer",
+      "name": "sop-qa-review",
       "source": "./",
       "description": "QA review of an SOP before approval. Checks the page header, page footer and revision history table (document id, title and revision in every header part, header revision against the latest revision entry, page x of y, controlled-copy statement, template id, revision sequence, dates, completeness, change-order reference, claimed changes present in the body). Then reviews the SOP against the standards and regulations that apply to its subject: ISO 13485:2016 always, ISO 14971 for risk management, 21 CFR 820 (QMSR) and the related FDA parts for the US, IVDR / MDR for the EU, and IEC, ICH, IMDRF and the IVD-specific standards where the subject calls for them. Returns a document control table, an applicability table, a clause-by-clause gap table, and errors and recommendations.",
       "category": "documentation",

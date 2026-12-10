@@ -1,5 +1,5 @@
 {
-  "name": "sop-reviewer",
+  "name": "sop-qa-review",
   "description": "QA review of a medical device / IVD SOP: document control (page header, page footer, revision history table) and alignment with the standards and regulations that apply to it \u2014 ISO 13485:2016 as the backbone, plus ISO 14971, the US QMSR, IVDR/MDR, IEC, ICH, IMDRF and the IVD-specific standards, selected by what the SOP is about.",
   "version": "0.2.0",
   "author": {
